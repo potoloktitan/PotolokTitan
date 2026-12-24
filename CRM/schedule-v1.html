@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C0A07">
+<title>ТИТАН · График выездов и монтажей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --am:#FFB03A; --or:#FF8A3D; --cy:#22D3EE; --mg:#FF3D8B;
+  --gr:#3DDC97; --rd:#FF4D5E; --sk:#5AA9FF; --vi:#A78BFA;
+  --topH:60px; --railW:242px; --tbH:96px; --dockW:318px; --fs:1;
+  --hh:56px; --ez:cubic-bezier(.22,.9,.28,1);
+  --fu:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --fd:'Unbounded','Manrope',sans-serif;
+  --fm:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0C0A07; --s1:#13100B; --s2:#1A1610; --s3:#221C14; --s4:#2C2418;
+  --tx:#FFF4E4; --t2:#CDBBA0; --t3:#8F8271;
+  --ln:rgba(255,214,150,.14); --l2:rgba(255,214,150,.27);
+  --fl:rgba(255,225,180,.045); --fh:rgba(255,225,180,.085);
+  --gl:rgba(19,16,11,.93); --sc:rgba(8,6,4,.78); --so:rgba(19,16,11,.98);
+  --tr:rgba(255,214,150,.11); --th:rgba(255,176,58,.42);
+  --grid:rgba(255,214,150,.09); --now:#FF3D8B;
+}
+html[data-theme="light"]{
+  --bg:#EDE6D9; --s1:#F7F2E8; --s2:#FFFFFF; --s3:#FBF7EF; --s4:#F1E9DA;
+  --tx:#1A1409; --t2:#5C5142; --t3:#8A7E6C;
+  --ln:rgba(60,44,20,.14); --l2:rgba(60,44,20,.26);
+  --fl:rgba(60,44,20,.04); --fh:rgba(60,44,20,.08);
+  --gl:rgba(247,242,232,.94); --sc:rgba(40,32,20,.44); --so:rgba(247,242,232,.98);
+  --tr:rgba(60,44,20,.08); --th:rgba(200,120,10,.5);
+  --grid:rgba(60,44,20,.1); --now:#D61E63;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--fu);background:var(--bg);color:var(--tx);
+  font-size:calc(14px*var(--fs));line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased;position:relative}
+.aura{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(84px);opacity:.4}
+html[data-theme="light"] .aura{opacity:.24}
+.aura i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+html[data-theme="light"] .aura i{mix-blend-mode:multiply;opacity:.45}
+.aura i:nth-child(1){width:56vw;height:56vw;left:-10vw;top:-16vw;background:radial-gradient(circle,var(--am),transparent 64%);animation:a1 42s var(--ez) infinite alternate}
+.aura i:nth-child(2){width:44vw;height:44vw;right:-10vw;top:-6vw;background:radial-gradient(circle,var(--mg),transparent 66%);animation:a2 49s var(--ez) infinite alternate}
+.aura i:nth-child(3){width:40vw;height:40vw;left:38vw;bottom:-20vw;background:radial-gradient(circle,var(--cy),transparent 68%);animation:a3 55s var(--ez) infinite alternate}
+@keyframes a1{to{transform:translate3d(10vw,8vh,0) scale(1.16)}}
+@keyframes a2{to{transform:translate3d(-9vw,10vh,0) scale(1.1)}}
+@keyframes a3{to{transform:translate3d(7vw,-9vh,0) scale(1.2)}}
+html[data-motion="off"] .aura i{animation:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.clocklines{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(90deg,var(--ln) 1px,transparent 1px),radial-gradient(circle,var(--l2) 1.3px,transparent 1.5px);
+  background-size:72px 100%,72px 24px;background-position:0 0,36px 12px;
+  -webkit-mask-image:radial-gradient(ellipse 94% 58% at 50% 0%,#000,transparent 80%);
+  mask-image:radial-gradient(ellipse 94% 58% at 50% 0%,#000,transparent 80%)}
+*{scrollbar-width:thin;scrollbar-color:var(--th) var(--tr)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--tr);border-radius:20px}
+::-webkit-scrollbar-thumb{background:var(--th);border-radius:20px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--am);background-clip:padding-box;border:2px solid transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+input,select,textarea{background:var(--fl);border:1px solid var(--ln);border-radius:9px;padding:9px 11px;outline:none;width:100%;transition:border-color .16s,box-shadow .16s}
+input:hover,select:hover,textarea:hover{background:var(--fh);border-color:var(--l2)}
+input:focus,select:focus,textarea:focus{border-color:var(--am);box-shadow:0 0 0 3px rgba(255,176,58,.2)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:28px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23BFA98A' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+input[type=number],input[type=time]{font-family:var(--fm)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+input[type=date],input[type=time]{color-scheme:dark}
+html[data-theme="light"] input[type=date],html[data-theme="light"] input[type=time]{color-scheme:light}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.dim{color:var(--t3)}
+#boot{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
+#boot.show{display:flex}
+#boot .bx{max-width:600px;border:1px solid var(--rd);border-radius:18px;padding:22px;background:var(--s2)}
+#boot h2{font-family:var(--fd);font-size:18px;color:var(--rd);margin-bottom:10px}
+#boot p{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:8px}
+#boot code{font-family:var(--fm);font-size:12px;background:var(--fl);padding:2px 6px;border-radius:5px;color:var(--am);word-break:break-word}
+.err{position:fixed;top:var(--topH);left:0;right:0;z-index:150;display:none;gap:10px;padding:10px 15px;
+  background:#3A1420;border-bottom:1px solid var(--rd);font-size:12.5px;line-height:1.45}
+.err.show{display:flex}
+.err b{color:var(--rd)}
+.err .x{margin-left:auto;flex-shrink:0}
+.top{position:fixed;top:0;left:0;right:0;height:var(--topH);z-index:60;display:flex;align-items:center;gap:9px;
+  padding:0 12px;background:var(--gl);backdrop-filter:blur(20px);border-bottom:1px solid var(--ln)}
+.top:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--am),var(--or),var(--mg),var(--cy),transparent);opacity:.9}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--s3);border:1px solid var(--l2);box-shadow:0 0 20px -6px var(--am)}
+.mark svg{width:20px;height:20px}
+.bn{font-family:var(--fd);font-weight:800;font-size:14px;letter-spacing:.1em;line-height:1}
+.bs{font-size:8.5px;letter-spacing:.2em;color:var(--t3);font-weight:700;margin-top:3px}
+.vtag{font-family:var(--fm);font-size:10px;padding:3px 6px;border-radius:6px;color:var(--am);
+  background:rgba(255,176,58,.16);border:1px solid rgba(255,176,58,.34);font-weight:600}
+.src{display:flex;align-items:center;gap:6px;height:31px;padding:0 10px;border-radius:9px;font-size:11px;
+  font-weight:800;white-space:nowrap;cursor:pointer;flex-shrink:0;border:1px solid var(--l2);background:var(--fl);color:var(--t2)}
+.src i{width:7px;height:7px;border-radius:50%;background:var(--sc2,var(--am));box-shadow:0 0 8px var(--sc2,var(--am))}
+.sbox{flex:1;max-width:280px;min-width:80px;position:relative;display:flex;align-items:center}
+.sbox>svg{position:absolute;left:11px;width:15px;height:15px;color:var(--t3);pointer-events:none}
+.sbox input{padding-left:33px;padding-right:44px;height:35px;border-radius:10px}
+.kbd{position:absolute;right:8px;font-family:var(--fm);font-size:9.5px;color:var(--t3);border:1px solid var(--l2);border-radius:5px;padding:2px 5px;pointer-events:none}
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:35px;padding:0 12px;border-radius:10px;
+  font-weight:700;font-size:12.5px;border:1px solid var(--l2);background:var(--fl);
+  transition:background .16s,border-color .16s,transform .16s;white-space:nowrap}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn:hover{background:var(--fh);border-color:var(--am);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.pri{background:linear-gradient(120deg,var(--am),var(--or) 55%,var(--mg));color:#231603;border-color:transparent}
+.btn.gh{border-color:transparent;background:transparent}
+.btn.gh:hover{background:var(--fh);border-color:var(--l2)}
+.btn.sm{height:29px;padding:0 10px;font-size:11.5px;border-radius:8px}
+.btn.xs{height:25px;padding:0 8px;font-size:11px;border-radius:7px}
+.btn.dg{color:var(--rd);border-color:rgba(255,77,94,.34)}
+.btn.gn{color:var(--gr);border-color:rgba(61,220,151,.34)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.ico{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  border:1px solid var(--l2);background:var(--fl);transition:.16s}
+.ico svg{width:16px;height:16px}
+.ico:hover{background:var(--fh);border-color:var(--am);color:var(--am)}
+.ico.mini{width:26px;height:26px;border-radius:7px}
+.ico.mini svg{width:13px;height:13px}
+.ico.on{background:rgba(255,176,58,.2);border-color:var(--am);color:var(--am)}
+.ico.hot{border-color:rgba(167,139,250,.45);color:var(--vi)}
+.shell{position:relative;z-index:5;display:flex;height:100vh;padding-top:var(--topH)}
+.rail{width:var(--railW);flex-shrink:0;border-right:1px solid var(--ln);background:var(--s1);display:flex;flex-direction:column;overflow:hidden}
+.rscroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 10px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px 8px;
+  font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--t3);text-transform:uppercase}
+.rhead b{font-family:var(--fm);color:var(--t2);letter-spacing:0}
+.nav{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:10px;cursor:pointer;position:relative;
+  border:1px solid transparent;margin-bottom:3px;transition:.15s}
+.nav:hover{background:var(--fh);border-color:var(--ln)}
+.nav.on{background:rgba(255,176,58,.12);border-color:var(--l2)}
+.nav.off{opacity:.42}
+.nav .bar{width:3px;height:22px;border-radius:3px;background:var(--nc,var(--am));flex-shrink:0}
+.nav .tx{flex:1;min-width:0}
+.nav .tx b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .tx small{display:block;font-size:10px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .n{font-family:var(--fm);font-size:10.5px;font-weight:700;color:var(--t2);background:var(--fl);padding:2px 6px;border-radius:6px;flex-shrink:0}
+.nav svg{width:14px;height:14px;flex-shrink:0;color:var(--nc,var(--am))}
+.rfoot{border-top:1px solid var(--ln);padding:10px;display:flex;flex-direction:column;gap:7px;flex-shrink:0;background:var(--s2)}
+.stor{font-size:10px;color:var(--t3);display:flex;justify-content:space-between;font-weight:600;gap:6px}
+.sbar{height:4px;border-radius:4px;background:var(--tr);overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--am),var(--mg));transition:width .5s var(--ez)}
+.srcbox{border:1px solid var(--ln);border-radius:10px;padding:8px 9px;background:var(--fl);font-size:11px}
+.srcbox .r{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--t2);padding:2px 0;gap:6px}
+.srcbox .r b{font-family:var(--fm)}
+.work{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;position:relative}
+.head{padding:14px 18px 0}
+.crumb{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--t3);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.crumb i{width:6px;height:6px;border-radius:50%;background:var(--am);flex-shrink:0}
+.crumb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h1{font-family:var(--fd);font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.14}
+h1 em{font-style:normal;color:var(--am)}
+.lede{color:var(--t2);font-size:12px;margin-top:6px;max-width:82ch;line-height:1.5}
+.tabs{display:flex;gap:3px;margin-top:11px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.tab{padding:8px 12px;font-size:12px;font-weight:700;color:var(--t3);border-bottom:2px solid transparent;margin-bottom:-1px;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;transition:.15s}
+.tab svg{width:14px;height:14px}
+.tab:hover{color:var(--t2)}
+.tab.on{color:var(--tx);border-bottom-color:var(--am)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;padding:11px 18px 0;min-height:62px}
+.kpi{border:1px solid var(--ln);border-radius:12px;padding:9px 11px;background:var(--s2);position:relative;overflow:hidden;
+  min-height:54px;cursor:pointer;transition:.18s}
+.kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k)}
+.kpi:hover{transform:translateY(-2px);border-color:var(--l2)}
+.kpi small{display:block;font-size:9px;color:var(--t3);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kpi .v{font-family:var(--fd);font-size:17px;font-weight:700;margin-top:3px;color:var(--k);line-height:1.15}
+.kpi .d{font-size:9.5px;color:var(--t2);margin-top:2px}
+.tbar{position:sticky;top:0;z-index:30;padding:10px 18px;border-bottom:1px solid var(--l2);background:var(--so);backdrop-filter:blur(14px)}
+.trow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.trow+.trow{margin-top:7px}
+.datenav{display:flex;align-items:center;gap:4px;border:1px solid var(--l2);border-radius:9px;background:var(--fl);height:31px;padding:0 4px;flex-shrink:0}
+.datenav b{font-family:var(--fd);font-size:12px;padding:0 8px;white-space:nowrap}
+.fld{position:relative;display:flex;align-items:center}
+.fld input,.fld select{height:31px;border-radius:8px;font-size:12px;font-weight:600;padding-top:0;padding-bottom:0}
+.fld label{position:absolute;top:-6px;left:8px;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--t3);background:var(--s1);padding:0 4px;border-radius:3px;pointer-events:none;white-space:nowrap}
+.w1{width:126px}.w2{width:152px}
+.seg{display:flex;border:1px solid var(--l2);border-radius:8px;overflow:hidden;height:31px;background:var(--fl);flex-shrink:0}
+.seg button{padding:0 10px;font-size:11px;font-weight:700;color:var(--t3);transition:.15s;display:flex;align-items:center;gap:4px}
+.seg button svg{width:13px;height:13px}
+.seg button:hover{background:var(--fh);color:var(--t2)}
+.seg button.on{background:var(--am);color:#231603}
+.tgl{display:flex;align-items:center;gap:7px;height:31px;padding:0 10px;border:1px solid var(--l2);border-radius:8px;
+  background:var(--fl);cursor:pointer;font-size:11.5px;font-weight:700;color:var(--t2);flex-shrink:0;user-select:none}
+.tgl:hover{background:var(--fh)}
+.tgl .sw{width:27px;height:15px;border-radius:20px;background:var(--tr);position:relative;transition:.2s;flex-shrink:0}
+.tgl .sw:after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--t3);transition:.2s}
+.tgl.on{color:var(--am);border-color:var(--am)}
+.tgl.on .sw{background:rgba(255,176,58,.4)}
+.tgl.on .sw:after{left:14px;background:var(--am)}
+.count{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--t3);font-weight:600;flex-shrink:0}
+.count b{font-family:var(--fm);color:var(--am);font-size:13px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) var(--dockW);gap:12px;padding:11px 18px 150px;align-items:start}
+.pane{min-width:0}
+.dock{position:sticky;top:calc(var(--tbH) + 10px);border:1px solid var(--l2);border-radius:16px;background:var(--s2);
+  display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - var(--topH) - var(--tbH) - 30px)}
+.dhead{padding:10px 12px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:8px;flex-shrink:0;background:var(--s3)}
+.dhead svg{width:15px;height:15px;color:var(--am);flex-shrink:0}
+.dhead b{font-family:var(--fd);font-size:12px;font-weight:700;flex:1;min-width:0}
+.dbody{flex:1;overflow-y:auto;padding:10px 12px}
+.dfoot{border-top:1px solid var(--l2);padding:10px 12px;flex-shrink:0;background:var(--s3)}
+.dg{margin-bottom:11px}
+.dg>h5{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.dg>h5:after{content:'';flex:1;height:1px;background:var(--ln)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.df label{font-size:8.5px;font-weight:800;color:var(--t3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df input,.df select{height:28px;font-size:12px;font-weight:700;padding-top:0;padding-bottom:0;font-family:var(--fm)}
+.df.calc input{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3);color:var(--vi)}
+.tr2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;font-size:11.5px}
+.tr2 span{color:var(--t2);font-weight:600;display:flex;align-items:center;gap:6px}
+.tr2 span i{width:6px;height:6px;border-radius:2px;flex-shrink:0}
+.tr2 b{font-family:var(--fm);font-weight:700;font-size:12.5px}
+.tr2.big{padding-top:7px;margin-top:5px;border-top:1px dashed var(--l2)}
+.tr2.big b{font-family:var(--fd);font-size:17px;color:var(--am)}
+.sld{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:var(--tr);border:0;padding:0;cursor:pointer}
+.sld::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--am);border:3px solid var(--s2);cursor:grab}
+.sld::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--am);border:3px solid var(--s2);cursor:grab}
+.sld.hue{background:linear-gradient(90deg,#ff4d4d,#ffd24d,#4dff88,#4de1ff,#4d6bff,#c44dff,#ff4dc4,#ff4d4d)}
+
+/* ── доска ── */
+.board{border:1px solid var(--l2);border-radius:16px;background:var(--s1);overflow:hidden}
+.bscroll{overflow:auto;max-height:calc(100vh - 300px)}
+.wgrid{display:grid;min-width:min-content}
+.wcell{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px;min-height:76px;
+  display:flex;flex-direction:column;gap:5px;position:relative;transition:background .14s}
+.wcell.drop{background:rgba(255,176,58,.14);box-shadow:inset 0 0 0 2px var(--am)}
+.wcell.offday{background:var(--fl)}
+.whead{position:sticky;top:0;z-index:6;background:var(--so);border-right:1px solid var(--ln);border-bottom:1px solid var(--l2);
+  padding:8px 8px;text-align:center}
+.whead b{display:block;font-family:var(--fd);font-size:13px;font-weight:700}
+.whead small{display:block;font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;margin-top:2px}
+.whead.today b{color:var(--am)}
+.whead.today{box-shadow:inset 0 -2px 0 var(--am)}
+.wcorner{position:sticky;top:0;left:0;z-index:8;background:var(--so);border-right:1px solid var(--l2);border-bottom:1px solid var(--l2);padding:8px}
+.wcorner small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-weight:800}
+.wrow{position:sticky;left:0;z-index:5;background:var(--so);border-right:1px solid var(--l2);border-bottom:1px solid var(--ln);padding:8px}
+.wrow .cn{display:flex;align-items:center;gap:7px}
+.wrow .cd{width:9px;height:9px;border-radius:50%;background:var(--cc);flex-shrink:0;box-shadow:0 0 8px var(--cc)}
+.wrow b{font-size:12px;font-weight:700;display:block;line-height:1.2}
+.wrow small{font-size:9.5px;color:var(--t3);display:block;margin-top:2px}
+.loadbar{height:4px;border-radius:3px;background:var(--tr);overflow:hidden;margin-top:6px}
+.loadbar i{display:block;height:100%;border-radius:3px;transition:width .4s var(--ez)}
+.chip{border:1px solid var(--l2);border-left:3px solid var(--vc);border-radius:9px;padding:6px 7px;background:var(--s2);
+  cursor:grab;position:relative;transition:transform .14s,box-shadow .14s;touch-action:none}
+.chip:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.chip.sel{box-shadow:0 0 0 2px var(--am)}
+.chip.conf{border-color:var(--rd);border-left-color:var(--rd)}
+.chip.dragging{opacity:.3}
+.chip .ct{display:flex;align-items:center;gap:5px}
+.chip .ct b{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--vc);flex-shrink:0}
+.chip .ct .st{width:6px;height:6px;border-radius:50%;background:var(--sc);flex-shrink:0;margin-left:auto}
+.chip .nm{font-size:11.5px;font-weight:700;line-height:1.25;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .ad{font-size:10px;color:var(--t3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .chk{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:4px;border:1.4px solid var(--l2);
+  background:var(--fl);display:grid;place-items:center;opacity:0;transition:.14s}
+.chip:hover .chk,.chip.sel .chk{opacity:1}
+.chip.sel .chk{background:var(--am);border-color:var(--am)}
+.chip.sel .chk:after{content:'';width:7px;height:3.5px;border-left:1.8px solid #231603;border-bottom:1.8px solid #231603;transform:rotate(-45deg) translate(1px,-1px)}
+.ghost{position:fixed;z-index:190;pointer-events:none;opacity:.94;transform:rotate(-1.5deg) scale(1.03);
+  box-shadow:0 22px 50px -12px rgba(0,0,0,.8);border-radius:9px}
+.emptycell{font-size:10px;color:var(--t3);text-align:center;padding:10px 4px;opacity:.5}
+
+/* день */
+.daywrap{position:relative}
+.druler{display:grid;position:sticky;top:0;z-index:6;background:var(--so);border-bottom:1px solid var(--l2)}
+.druler .rc{position:sticky;left:0;z-index:7;background:var(--so);border-right:1px solid var(--l2);padding:6px 8px}
+.druler .rc small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-weight:800}
+.dhour{border-right:1px solid var(--ln);padding:5px 6px;font-family:var(--fm);font-size:10.5px;font-weight:700;color:var(--t3)}
+.drow{display:grid;border-bottom:1px solid var(--ln);position:relative}
+.dlabel{position:sticky;left:0;z-index:5;background:var(--so);border-right:1px solid var(--l2);padding:8px}
+.dtrack{position:relative;grid-column:2/-1;min-height:64px;
+  background-image:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px var(--hh))}
+.dtrack.drop{background-color:rgba(255,176,58,.1)}
+.blk{position:absolute;top:6px;border:1px solid var(--l2);border-left:3px solid var(--vc);border-radius:9px;
+  background:var(--s3);padding:5px 7px;overflow:hidden;cursor:grab;touch-action:none;transition:box-shadow .14s}
+.blk:hover{box-shadow:0 8px 20px -10px rgba(0,0,0,.7);z-index:3}
+.blk.sel{box-shadow:0 0 0 2px var(--am);z-index:4}
+.blk.conf{border-color:var(--rd)}
+.blk.dragging{opacity:.3}
+.blk b{display:block;font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{display:block;font-size:10px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.blk .tm{font-family:var(--fm);font-size:10px;font-weight:700;color:var(--vc)}
+.blk .rz{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:ew-resize;background:linear-gradient(90deg,transparent,var(--l2))}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--now);z-index:5;pointer-events:none;box-shadow:0 0 10px var(--now)}
+.nowline:before{content:'';position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--now)}
+
+/* месяц */
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead{padding:7px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--t3);border-bottom:1px solid var(--l2);background:var(--so)}
+.mcell{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);min-height:88px;padding:6px;cursor:pointer;
+  transition:background .14s;position:relative}
+.mcell:hover{background:var(--fh)}
+.mcell.out{opacity:.4}
+.mcell.today{box-shadow:inset 0 0 0 2px var(--am)}
+.mcell.drop{background:rgba(255,176,58,.16)}
+.mcell .dn{font-family:var(--fd);font-size:13px;font-weight:700}
+.mcell .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}
+.mcell .dots i{width:7px;height:7px;border-radius:2px}
+.mcell .mc{font-family:var(--fm);font-size:10px;color:var(--t3);margin-top:5px}
+.heat{position:absolute;right:5px;top:5px;width:20px;height:5px;border-radius:3px;background:var(--tr);overflow:hidden}
+.heat i{display:block;height:100%}
+
+/* маршруты */
+.route{border:1px solid var(--ln);border-radius:14px;background:var(--s2);padding:13px;margin-bottom:11px}
+.route .rh{display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+.route .rh .cd{width:10px;height:10px;border-radius:50%;background:var(--cc);box-shadow:0 0 9px var(--cc)}
+.route .rh b{font-family:var(--fd);font-size:13px;flex:1;min-width:110px}
+.stop{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--ln)}
+.stop .no{width:24px;height:24px;border-radius:8px;background:var(--fl);border:1px solid var(--l2);display:grid;place-items:center;
+  font-family:var(--fm);font-size:11px;font-weight:700;color:var(--am);flex-shrink:0}
+.stop .sb{flex:1;min-width:0}
+.stop .sb b{display:block;font-size:12.5px;font-weight:700}
+.stop .sb small{display:block;font-size:11px;color:var(--t3);margin-top:2px}
+.stop .sr{text-align:right;flex-shrink:0}
+.stop .sr b{font-family:var(--fm);font-size:12px;color:var(--vc)}
+.stop .sr small{display:block;font-size:10px;color:var(--t3)}
+.leg{display:flex;align-items:center;gap:7px;padding:4px 0 4px 34px;font-size:10.5px;color:var(--t3);font-family:var(--fm)}
+.leg svg{width:12px;height:12px}
+
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800;
+  white-space:nowrap;border:1px solid var(--pc);color:var(--pc)}
+.pill svg{width:10px;height:10px}
+.tag{display:inline-flex;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;background:var(--fl);
+  border:1px solid var(--l2);color:var(--t2);white-space:nowrap;font-family:var(--fm)}
+.note{display:flex;gap:9px;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.5;border:1px solid var(--l2);background:var(--fl);color:var(--t2)}
+.note svg{width:15px;height:15px;flex-shrink:0;margin-top:1px;color:var(--sk)}
+.note.w{border-color:rgba(255,176,58,.34)}.note.w svg{color:var(--am)}
+.note.o{border-color:rgba(61,220,151,.34)}.note.o svg{color:var(--gr)}
+.note.e{border-color:rgba(255,77,94,.34)}.note.e svg{color:var(--rd)}
+.hint{font-size:11px;color:var(--t3);line-height:1.55;margin-top:6px}
+.card{border:1px solid var(--ln);border-radius:14px;background:var(--s2);padding:14px;margin-bottom:11px}
+.card h4{font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:4px}
+.card p.d{font-size:11px;color:var(--t3);margin-bottom:11px}
+.empty{padding:40px 20px;text-align:center;color:var(--t3)}
+.empty svg{width:100px;height:76px;margin:0 auto 14px;opacity:.55}
+.empty h3{font-family:var(--fd);font-size:17px;color:var(--t2);margin-bottom:7px}
+.empty p{font-size:12px;margin-bottom:13px;max-width:54ch;margin-inline:auto}
+.brow{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;margin-bottom:7px;font-size:11.5px}
+.brow .bl{color:var(--t2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btr{height:18px;border-radius:6px;background:var(--tr);overflow:hidden}
+.bfl{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;transition:width .6s var(--ez)}
+.bfl span{font-size:9.5px;font-weight:800;color:#231603;font-family:var(--fm)}
+.brow .bv{text-align:right;font-family:var(--fm);font-weight:700;font-size:11.5px}
+.issue{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;margin-bottom:5px;
+  cursor:pointer;background:var(--fl);transition:.15s}
+.issue:hover{border-color:var(--rd);transform:translateX(3px)}
+.issue .ii{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex-shrink:0;color:var(--c)}
+.issue .ii svg{width:13px;height:13px}
+.issue .it{flex:1;min-width:0}
+.issue .it b{display:block;font-size:12px;font-weight:700}
+.issue .it small{display:block;font-size:10.5px;color:var(--t3);margin-top:2px}
+.ptbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.ptbl th{text-align:left;padding:7px 8px;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);
+  font-weight:800;border-bottom:1px solid var(--l2)}
+.ptbl td{padding:6px 8px;border-bottom:1px solid var(--ln)}
+.ptbl td.n{font-family:var(--fm);text-align:right;font-weight:600}
+.bulk{position:fixed;left:50%;bottom:16px;transform:translate(-50%,220%);z-index:70;display:flex;align-items:center;gap:8px;
+  padding:10px 12px;border-radius:15px;background:var(--gl);backdrop-filter:blur(20px);border:1px solid var(--l2);
+  transition:transform .32s var(--ez);max-width:calc(100vw - 20px);flex-wrap:wrap}
+.bulk.show{transform:translate(-50%,0)}
+.bulk .n{display:flex;align-items:center;gap:7px;font-weight:800;font-size:12.5px;padding-right:10px;border-right:1px solid var(--ln)}
+.bulk .n b{font-family:var(--fd);font-size:16px;color:var(--am)}
+.scrim{position:fixed;inset:0;z-index:78;background:var(--sc);opacity:0;pointer-events:none;transition:opacity .26s}
+.scrim.show{opacity:1;pointer-events:auto}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(496px,100vw);z-index:80;background:var(--s1);border-left:1px solid var(--l2);
+  transform:translateX(102%);transition:transform .34s var(--ez);display:flex;flex-direction:column}
+.dw.show{transform:none}
+.dwh{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:flex-start;gap:10px;flex-shrink:0;background:var(--s2)}
+.dwh .t{flex:1;min-width:0}
+.dwh .t small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--vc,var(--am));font-weight:800}
+.dwh .t h3{font-family:var(--fd);font-size:16px;font-weight:700;margin-top:4px;line-height:1.25;word-break:break-word}
+.dwh .t .a{font-family:var(--fm);font-size:10.5px;color:var(--t3);margin-top:4px}
+.saved{font-size:10px;font-weight:800;color:var(--gr);opacity:0;transition:.3s;white-space:nowrap}
+.saved.show{opacity:1}
+.dwb{flex:1;overflow-y:auto;padding:14px 16px 20px}
+.dwf{padding:10px 16px;border-top:1px solid var(--ln);display:flex;gap:7px;flex-shrink:0;background:var(--s2);flex-wrap:wrap}
+.grp{margin-bottom:15px}
+.grp>h4{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.grp>h4:after{content:'';flex:1;height:1px;background:var(--ln)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.f label{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;display:block}
+.f input,.f select,.f textarea{font-size:12.5px;font-weight:600}
+.f textarea{min-height:52px;resize:vertical;font-weight:500;line-height:1.5}
+.tline{position:relative;padding-left:20px}
+.tline:before{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:var(--l2);border-radius:2px}
+.tl{position:relative;padding-bottom:11px}
+.tl:before{content:'';position:absolute;left:-18px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--tc,var(--am));box-shadow:0 0 0 3px var(--s1)}
+.tl b{display:block;font-size:12px;font-weight:700}
+.tl small{display:block;font-size:10px;color:var(--t3);font-family:var(--fm);margin-top:2px}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:14px;background:var(--sc)}
+.modal.show{display:flex}
+.mc{width:100%;max-width:880px;max-height:min(90vh,880px);background:var(--s1);border:1px solid var(--l2);border-radius:20px;
+  display:flex;flex-direction:column;overflow:hidden}
+.mc.sm{max-width:540px}.mc.md{max-width:720px}
+.mh{padding:15px 18px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:11px;flex-shrink:0;background:var(--s2)}
+.mh h3{font-family:var(--fd);font-size:16px;font-weight:700}
+.mh p{font-size:11.5px;color:var(--t3);margin-top:3px}
+.mb{flex:1;overflow-y:auto;padding:16px 18px}
+.mf{padding:11px 18px;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--s2);flex-wrap:wrap}
+.stabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.stabs button{height:30px;padding:0 11px;border-radius:8px;font-size:11.5px;font-weight:700;border:1px solid var(--l2);background:var(--fl);color:var(--t2)}
+.stabs button.on{background:var(--am);color:#231603;border-color:transparent}
+.rc{border:1px solid var(--ln);border-radius:12px;padding:10px;background:var(--fl);margin-bottom:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sw2{width:29px;height:29px;border-radius:9px;border:2px solid var(--l2);background:var(--sw);flex-shrink:0;cursor:pointer}
+.rcn{flex:1;min-width:120px}
+.rcn input{height:30px;font-size:12.5px;font-weight:700;padding-top:0;padding-bottom:0}
+.rcn2{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--t2);background:var(--fl);padding:4px 8px;border-radius:7px}
+.pgrid{display:flex;flex-wrap:wrap;gap:6px}
+.psw{width:31px;height:31px;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:.15s}
+.psw:hover{transform:scale(1.1)}
+.psw.on{border-color:var(--tx)}
+.slot{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;margin-bottom:5px;
+  cursor:pointer;background:var(--fl);transition:.15s}
+.slot:hover{border-color:var(--am);transform:translateX(3px)}
+.slot .sd{font-family:var(--fd);font-size:12px;font-weight:700;min-width:78px}
+.slot .st2{font-family:var(--fm);font-size:12px;color:var(--am);min-width:88px}
+.slot .sn{flex:1;font-size:11.5px;color:var(--t2)}
+.toasts{position:fixed;right:14px;bottom:14px;z-index:160;display:flex;flex-direction:column-reverse;gap:8px;max-width:min(380px,calc(100vw - 28px))}
+.toast{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:12px;background:var(--gl);
+  backdrop-filter:blur(18px);border:1px solid var(--l2);animation:tin .3s var(--ez)}
+.toast.out{animation:tout .24s var(--ez) forwards}
+@keyframes tin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateX(26px)}}
+.toast .ti{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex-shrink:0;color:var(--c)}
+.toast .ti svg{width:14px;height:14px}
+.toast .tt{flex:1;min-width:0}
+.toast .tt b{display:block;font-size:12.5px;font-weight:700}
+.toast .tt small{display:block;font-size:11px;color:var(--t3);margin-top:2px;line-height:1.4}
+.toast .ta{font-size:11.5px;font-weight:800;color:var(--am);padding:4px 8px;border-radius:7px;border:1px solid var(--am);white-space:nowrap}
+.pop{position:absolute;top:calc(100% + 7px);right:0;z-index:100;min-width:256px;background:var(--s2);border:1px solid var(--l2);
+  border-radius:12px;padding:5px;display:none}
+.pop.show{display:block}
+.pop button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:8px;text-align:left;font-size:12.5px;font-weight:600}
+.pop button:hover{background:var(--fh)}
+.pop button svg{width:15px;height:15px;color:var(--am);flex-shrink:0}
+.pop button small{display:block;font-size:10px;color:var(--t3);font-weight:500;margin-top:1px}
+.pop hr{border:0;border-top:1px solid var(--ln);margin:4px 0}
+.rel{position:relative}
+.fab{display:none;position:fixed;right:14px;bottom:76px;z-index:65;width:54px;height:54px;border-radius:18px;place-items:center;
+  background:linear-gradient(135deg,var(--am),var(--or) 55%,var(--mg));color:#231603;box-shadow:0 14px 32px -10px var(--am);border:0}
+.fab svg{width:25px;height:25px}
+.mobnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:66;height:62px;padding-bottom:env(safe-area-inset-bottom);
+  background:var(--gl);backdrop-filter:blur(20px);border-top:1px solid var(--l2)}
+.mobnav .mn{display:flex;height:62px}
+.mobnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--t3);font-size:9.5px;font-weight:800}
+.mobnav button svg{width:19px;height:19px}
+.mobnav button.on{color:var(--am)}
+.hidden{display:none!important}
+@media (max-height:900px){
+  h1{font-size:20px}.lede{display:none}.head{padding-top:11px}.tabs{margin-top:8px}
+  .kpis{padding-top:9px;min-height:56px}.kpi{padding:8px 10px;min-height:50px}.kpi .v{font-size:16px}.kpi .d{display:none}
+}
+@media (max-width:1400px){:root{--dockW:292px}.sbox{max-width:170px}}
+@media (max-width:1240px){
+  .panes{grid-template-columns:1fr}
+  .dock{order:-1;position:sticky;top:var(--tbH);max-height:40vh;z-index:22}
+  .dgrid{grid-template-columns:1fr 1fr 1fr}
+  .bscroll{max-height:none}
+}
+@media (max-width:1100px){
+  :root{--railW:0px}
+  .rail{position:fixed;top:var(--topH);bottom:0;left:0;width:264px;z-index:79;transform:translateX(-102%);transition:transform .3s var(--ez)}
+  .rail.show{transform:none}
+  .rt{display:grid!important}.bs{display:none}
+}
+.rt{display:none}
+@media (max-width:840px){
+  .top{gap:6px;padding:0 8px}.sbox{max-width:none;flex:1}.kbd{display:none}
+  .btn .lb{display:none}.btn{padding:0 10px}.src .lb{display:none}
+  .head,.kpis,.tbar,.panes{padding-left:11px;padding-right:11px}
+  h1{font-size:18px}.kpis{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+  .mobnav{display:block}.fab{display:grid}
+  .panes{padding-bottom:190px}
+  .dock{max-height:36vh}.dgrid{grid-template-columns:1fr 1fr}
+  .dw{width:100vw}.g3{grid-template-columns:1fr 1fr}.mc{max-height:94vh}
+  .toasts{right:9px;left:9px;bottom:74px;max-width:none}
+  .bulk{left:9px;right:9px;bottom:72px;transform:translateY(260%);max-width:none}
+  .bulk.show{transform:none}
+  .brow{grid-template-columns:78px 1fr 44px;font-size:11px}
+  .mcell{min-height:66px;padding:4px}
+  .mcell .dn{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html[data-motion="off"] *{animation-duration:.01ms!important;transition-duration:.05s!important}
+</style>
+</head>
+<body>
+
+<div class="aura"><i></i><i></i><i></i></div>
+<div class="clocklines"></div>
+<div class="grain"></div>
+
+<div id="boot"><div class="bx">
+  <h2>График не запустился</h2>
+  <p>Оболочка на месте, модуль расчёта не стартовал. Причина ниже — пришли её.</p>
+  <p><code id="bootmsg">уточняется…</code></p>
+  <p>Данные целы. Обнови страницу клавишей F5.</p>
+</div></div>
+
+<div class="err" id="err"><div style="flex:1" id="errtx"></div><button class="btn xs x" id="errx">Скрыть</button></div>
+
+<header class="top">
+  <button class="ico rt" id="railBtn" title="Меню"></button>
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="#FFB03A" stroke-width="1.6"/>
+        <path d="M3 10h18M8 3v4M16 3v4" stroke="#FF8A3D" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="9" cy="14.5" r="1.6" fill="#22D3EE"/><circle cx="15" cy="17" r="1.6" fill="#FF3D8B"/>
+      </svg>
+    </div>
+    <div><div class="bn">ТИТАН</div><div class="bs">ГРАФИК · CRM</div></div>
+    <span class="vtag">v1</span>
+  </div>
+  <button class="src" id="srcChip"><i></i><span class="lb" id="srcTx">загрузка…</span></button>
+  <div class="sbox">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Клиент, адрес, номер заказа…" autocomplete="off">
+    <span class="kbd">/</span>
+  </div>
+  <div class="tools">
+    <button class="ico" id="sndBtn" title="Звук"></button>
+    <button class="ico hot" id="setBtn" title="Настройки"></button>
+    <button class="ico" id="themeBtn" title="Тема"></button>
+    <div class="rel">
+      <button class="btn" id="expBtn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lb">Экспорт</span></button>
+      <div class="pop" id="expPop"></div>
+    </div>
+    <button class="btn pri" id="addBtn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lb">Выезд</span></button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="rscroll">
+      <div class="rhead"><span>Виды</span></div>
+      <div id="viewList"></div>
+      <div class="rhead" style="margin-top:13px"><span>Бригады</span><b id="crewN">0</b></div>
+      <div id="crewList"></div>
+      <div class="rhead" style="margin-top:13px"><span>Типы работ</span></div>
+      <div id="typeList"></div>
+      <div class="rhead" style="margin-top:13px"><span>Быстрые</span></div>
+      <div id="quickList"></div>
+      <div class="rhead" style="margin-top:13px"><span>Мои виды</span><button class="btn xs gh" id="saveView">+</button></div>
+      <div id="savedList"></div>
+    </div>
+    <div class="rfoot">
+      <div class="srcbox" id="srcBox"></div>
+      <div class="stor"><span id="stL">Хранилище</span><span id="stV">—</span></div>
+      <div class="sbar"><i id="stB" style="width:2%"></i></div>
+      <div style="display:flex;gap:5px">
+        <button class="btn sm" id="backupBtn" style="flex:1">Копия</button>
+        <button class="btn sm" id="restoreBtn" style="flex:1">Вернуть</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="work" id="work">
+    <div class="head">
+      <div class="crumb"><i></i><span id="crumb">Диспетчерская</span></div>
+      <h1 id="title">График <em>загружается…</em></h1>
+      <p class="lede" id="lede">Тащи карточку на другой день или бригаду — время и загрузка пересчитаются.</p>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tbar" id="tbar">
+      <div class="trow">
+        <div class="seg" id="horSeg"></div>
+        <div class="datenav">
+          <button class="ico mini" id="dPrev" title="Назад"></button>
+          <b id="dLabel">—</b>
+          <button class="ico mini" id="dNext" title="Вперёд"></button>
+        </div>
+        <button class="btn sm" id="dToday">Сегодня</button>
+        <div class="fld w1"><label>Дата</label><input type="date" id="dPick"></div>
+        <div class="fld w2"><label>Статус</label><select id="fStatus"></select></div>
+        <button class="tgl" id="fConf"><span class="sw"></span>Конфликты</button>
+        <button class="btn sm gh" id="resetF">Сброс</button>
+      </div>
+      <div class="trow">
+        <div class="fld w2"><label>Сортировка</label><select id="fSort"></select></div>
+        <div class="seg" id="colorSeg"></div>
+        <button class="btn sm gn" id="autoBtn">Подобрать слот</button>
+        <div class="count"><span>Показано</span><b id="resN">0</b><span id="resT"></span></div>
+      </div>
+    </div>
+    <div class="panes">
+      <div class="pane" id="pane"><div class="empty"><h3>Загрузка…</h3><p>Если текст не исчезает — модуль не стартовал, причина в красной плашке сверху.</p></div></div>
+      <aside class="dock" id="dock">
+        <div class="dhead">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="7" cy="18" r="2.2" fill="currentColor"/></svg>
+          <b>Пульт графика</b>
+          <button class="ico mini" id="ctlReset" title="Сбросить вид"></button>
+        </div>
+        <div class="dbody" id="dockBody"></div>
+        <div class="dfoot" id="dockFoot"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="bulk" id="bulk"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw"><div class="dwh" id="dwh"></div><div class="dwb" id="dwb"></div><div class="dwf" id="dwf"></div></aside>
+<button class="fab" id="fab" title="Новый выезд"></button>
+<nav class="mobnav"><div class="mn" id="mobnav"></div></nav>
+<div class="modal" id="modal"><div class="mc" id="mc"></div></div>
+<div class="toasts" id="toasts"></div>
+<input type="file" id="fJson" accept=".json" class="hidden">
+
+<script>
+(function(){
+"use strict";
+
+/* ═════ утилиты ═════ */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var nf=new Intl.NumberFormat('ru-RU');
+var n1=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function nu(v){ var n=parseFloat(String(v==null?'':v).replace(',','.')); return isFinite(n)?n:0; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function norm(s){ return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim(); }
+function digits(s){ return String(s==null?'':s).replace(/\D/g,''); }
+function uid(p){ return (p||'id')+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+function deb(fn,ms){ var t; return function(){ var a=arguments,c=this; clearTimeout(t); t=setTimeout(function(){ fn.apply(c,a); },ms); }; }
+function plural(n,f){ n=Math.abs(n||0)%100; var x=n%10; if(n>10&&n<20) return f[2]; if(x>1&&x<5) return f[1]; if(x===1) return f[0]; return f[2]; }
+function fmtPhone(s){
+  var d=digits(s);
+  if(d.length===11&&(d[0]==='8'||d[0]==='7')) d='7'+d.slice(1);
+  if(d.length===10) d='7'+d;
+  if(d.length!==11) return String(s||'');
+  return '+7 '+d.slice(1,4)+' '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9,11);
+}
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var MONN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var MONS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+var WD=['вс','пн','вт','ср','чт','пт','сб'];
+var WDF=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+function pad(n){ return String(n).padStart(2,'0'); }
+function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseISO(s){ var p=String(s||'').split('-'); if(p.length<3) return null;
+  var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+function today(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+function addD(s,n){ var d=parseISO(s)||today(); d.setDate(d.getDate()+n); return iso(d); }
+function weekStart(s){ var d=parseISO(s)||today(); var w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return iso(d); }
+function monthStart(s){ var d=parseISO(s)||today(); return iso(new Date(d.getFullYear(),d.getMonth(),1)); }
+function fmtD(s){ var d=parseISO(s); return d?d.getDate()+' '+MON[d.getMonth()]:'—'; }
+function fmtDS(s){ var d=parseISO(s); return d?WD[d.getDay()]+' '+d.getDate()+' '+MONS[d.getMonth()]:'—'; }
+function fmtRange(a,b){ var x=parseISO(a),y=parseISO(b); if(!x||!y) return '—';
+  if(x.getMonth()===y.getMonth()) return x.getDate()+'–'+y.getDate()+' '+MON[x.getMonth()];
+  return x.getDate()+' '+MONS[x.getMonth()]+' – '+y.getDate()+' '+MONS[y.getMonth()]; }
+function hm(m){ m=Math.round(m); return pad(Math.floor(m/60)%24)+':'+pad(m%60); }
+function hrs(m){ return n1.format(m/60)+' ч'; }
+function toMin(t){ var p=String(t||'').split(':'); return (nu(p[0])*60+nu(p[1]))||0; }
+function dtStamp(s,m){ var d=parseISO(s); if(!d) return ''; return iso(d).replace(/-/g,'')+'T'+hm(m).replace(':','')+'00'; }
+
+/* ═════ иконки ═════ */
+var ICONS={
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  week:'<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M9 10v11M15 10v11" stroke="currentColor" stroke-width="1.5"/>',
+  day:'<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.7"/><rect x="6" y="13" width="7" height="3" rx="1" fill="currentColor"/>',
+  month:'<rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/>',
+  route:'<circle cx="6" cy="6" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M6 8.6V13a5 5 0 0 0 5 5h4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  chart:'<path d="M4 20V10m5 10V4m5 16v-7m5 7V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  ruler:'<rect x="2" y="8" width="20" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  tools:'<path d="M20 5a5 5 0 0 1-6.5 6.5L6 19l-2-2 7.5-7.5A5 5 0 0 1 18 3l-3 3 2 2 3-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  broom:'<path d="M14 4l6 6-8 8-6-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 12l-3 8 8-3" stroke="currentColor" stroke-width="1.7"/>',
+  truck:'<rect x="2" y="7" width="12" height="9" rx="1.6" stroke="currentColor" stroke-width="1.7"/><path d="M14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.5"/>',
+  shield:'<path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  users:'<circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 20c0-2.4-.9-4.2-2.4-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  user:'<circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/>',
+  phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  wa:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 9c.5 3 3.4 5.9 6.4 6.4l1-1.5-2-1-1 .7c-1-.5-1.9-1.4-2.4-2.4l.7-1-1-2z" fill="currentColor"/>',
+  clock:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  check:'<path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  check2:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  trash:'<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/>',
+  chev:'<path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  left:'<path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  warn:'<path d="M12 4 2.5 20h19z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/>',
+  info:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="currentColor"/>',
+  undo:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  star:'<path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  sun:'<circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  gear:'<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  pen:'<path d="M4 20h4L20 8l-4-4L4 16z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  dl:'<path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8"/>',
+  up:'<path d="M12 15V3m0 0 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/>',
+  eyeoff:'<path d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.5 5.8A9.7 9.7 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.3 4M6.3 7.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.2 0 2.3-.2 3.3-.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  snd:'<path d="M4 9h3l5-4v14l-5-4H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  mute:'<path d="M4 9h3l5-4v14l-5-4H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  magic:'<path d="M5 19 17 7M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-1.4-1-1.7-1-2.7 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4-4-7-9-7z" stroke="currentColor" stroke-width="1.6"/>',
+  db:'<ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" stroke="currentColor" stroke-width="1.7"/>',
+  note:'<path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  rand:'<path d="M4 7h4l8 10h4M4 17h4l2-2.5M16 7h4M18 5l2 2-2 2M18 15l2 2-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  home:'<path d="M4 20V9l8-5 8 5v11" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-6h4v6" stroke="currentColor" stroke-width="1.7"/>'
+};
+function ic(n,s){ return '<svg viewBox="0 0 24 24" fill="none"'+(s?' style="'+s+'"':'')+'>'+(ICONS[n]||ICONS.cal)+'</svg>'; }
+var SWATCH=['#FFB03A','#FF8A3D','#22D3EE','#FF3D8B','#3DDC97','#5AA9FF','#A78BFA','#FF4D5E','#FFD98F','#2BB3A3','#C9BBA0','#7CFF4D'];
+
+/* ═════ справочники ═════ */
+var CREWS=[
+  {id:'c1',name:'Бригада А · Игорь',short:'А',color:'#FFB03A',cap:480,skills:['measure','install','demo','service'],phone:'79161234501',base:'Москва'},
+  {id:'c2',name:'Бригада Б · Марат',short:'Б',color:'#22D3EE',cap:480,skills:['install','demo','service'],phone:'79161234502',base:'Москва'},
+  {id:'c3',name:'Бригада В · Сергей',short:'В',color:'#FF3D8B',cap:420,skills:['install','service'],phone:'79161234503',base:'Люберцы'},
+  {id:'c4',name:'Замерщик · Алексей',short:'З',color:'#3DDC97',cap:360,skills:['measure','service'],phone:'79161234504',base:'Москва'}
+];
+var TYPES=[
+  {id:'measure',name:'Замер',color:'#22D3EE',icon:'ruler',dur:60,skill:'measure'},
+  {id:'install',name:'Монтаж',color:'#FF3D8B',icon:'tools',dur:240,skill:'install'},
+  {id:'demo',name:'Демонтаж',color:'#FF8A3D',icon:'broom',dur:120,skill:'demo'},
+  {id:'service',name:'Сервис / гарантия',color:'#A78BFA',icon:'shield',dur:90,skill:'service'},
+  {id:'delivery',name:'Доставка',color:'#5AA9FF',icon:'truck',dur:45,skill:'install'}
+];
+var STATUS=[
+  {id:'plan',name:'План',color:'#8F8271'},
+  {id:'confirmed',name:'Подтверждён',color:'#FFB03A'},
+  {id:'enroute',name:'В пути',color:'#5AA9FF'},
+  {id:'onsite',name:'На объекте',color:'#22D3EE'},
+  {id:'done',name:'Выполнен',color:'#3DDC97'},
+  {id:'failed',name:'Сорван',color:'#FF4D5E'}
+];
+var CITY=[
+  {n:'Москва',zone:0},{n:'Люберцы',zone:1},{n:'Мытищи',zone:2},{n:'Химки',zone:3},
+  {n:'Балашиха',zone:1},{n:'Красногорск',zone:3},{n:'Подольск',zone:4},{n:'Одинцово',zone:4},
+  {n:'Реутов',zone:1},{n:'Котельники',zone:1}
+];
+var ZONE_MIN=[[25,45,50,50,55,50],[45,20,60,65,70,60],[50,60,20,45,75,65],[50,65,45,20,70,40],[55,70,75,70,25,35],[50,60,65,40,35,20]];
+function zoneOf(city){
+  for(var i=0;i<CITY.length;i++) if(norm(CITY[i].n)===norm(city)) return CITY[i].zone;
+  return 0;
+}
+function travelMin(a,b){
+  var za=zoneOf(a),zb=zoneOf(b);
+  var base=ZONE_MIN[za][zb];
+  var speed=Math.max(10,nu(CFG.params.speed));
+  return Math.round(base*40/speed);
+}
+function travelKm(a,b){
+  var za=zoneOf(a),zb=zoneOf(b);
+  return Math.round(ZONE_MIN[za][zb]*0.85);
+}
+function defaultCfg(){
+  return {
+    crews:CREWS.map(function(c){ return JSON.parse(JSON.stringify(c)); }),
+    types:TYPES.map(function(t){ return JSON.parse(JSON.stringify(t)); }),
+    statuses:STATUS.map(function(s){ return JSON.parse(JSON.stringify(s)); }),
+    params:{dayFrom:480,dayTo:1260,step:30,hourH:56,buffer:30,speed:40,capWarn:90,autoSlot:true},
+    view:{hor:'week',date:iso(today()),weekends:true,heat:true,conflicts:true,routes:true,
+      colorBy:'type',density:'cozy',showDone:true,labels:true},
+    ui:{theme:'dark',accent:38,fontScale:1,motion:true,sound:true}
+  };
+}
+var CFG=defaultCfg();
+var VISITS=[];
+var ADDR=[];
+var LS={v:'titan.schedule.v1.visits',c:'titan.schedule.v1.cfg',s:'titan.schedule.v1.views'};
+var CK='titan.clients.v1.clients',OK='titan.clients.v1.objects';
+var storeOK=true, addrSource='demo';
+function blankF(){ return {q:'',status:'',type:'',crew:'',conf:false,quick:null,viewId:null}; }
+var S={view:'week',f:blankF(),sort:'time',sel:{},selN:0,drawer:null,undo:[],views:[],setTab:'crews',
+  drag:null,booted:false,hidden:{},hiddenTypes:{}};
+
+function crewById(id){ for(var i=0;i<CFG.crews.length;i++) if(CFG.crews[i].id===id) return CFG.crews[i]; return null; }
+function typeById(id){ for(var i=0;i<CFG.types.length;i++) if(CFG.types[i].id===id) return CFG.types[i]; return CFG.types[0]; }
+function statById(id){ for(var i=0;i<CFG.statuses.length;i++) if(CFG.statuses[i].id===id) return CFG.statuses[i]; return CFG.statuses[0]; }
+function visitById(id){ for(var i=0;i<VISITS.length;i++) if(VISITS[i].id===id) return VISITS[i]; return null; }
+function V(){ return CFG.view; }
+function P(){ return CFG.params; }
+function colorOf(v){
+  var m=V().colorBy;
+  if(m==='crew'){ var c=crewById(v.crewId); return c?c.color:'#8F8271'; }
+  if(m==='status') return statById(v.status).color;
+  return typeById(v.type).color;
+}
+
+/* ═════ адреса из модуля Клиенты ═════ */
+function loadAddresses(){
+  try{
+    var rc=localStorage.getItem(CK), ro=localStorage.getItem(OK);
+    if(!rc) return false;
+    var cs=JSON.parse(rc); if(!cs||!cs.length) return false;
+    var os=ro?JSON.parse(ro):[];
+    var out=[];
+    for(var i=0;i<cs.length;i++){
+      var c=cs[i];
+      var mine=[];
+      for(var j=0;j<(os||[]).length;j++) if(os[j].clientId===c.id) mine.push(os[j]);
+      if(!mine.length){
+        out.push({clientId:c.id,name:c.name,phone:(c.phones&&c.phones[0])||'',city:'Москва',
+          address:'адрес не указан',area:0,rooms:0});
+        continue;
+      }
+      for(var k=0;k<mine.length;k++){
+        var o=mine[k], parts=[];
+        if(o.city) parts.push(o.city);
+        if(o.street) parts.push(o.street);
+        var tail='';
+        if(o.house) tail+='д. '+o.house;
+        if(o.bld) tail+=' к'+o.bld;
+        if(o.flat) tail+=' кв. '+o.flat;
+        if(tail) parts.push(tail);
+        out.push({clientId:c.id,name:c.name,phone:(c.phones&&c.phones[0])||'',city:o.city||'Москва',
+          address:parts.join(', '),area:nu(o.area),rooms:nu(o.rooms),access:o.access||''});
+      }
+    }
+    if(!out.length) return false;
+    ADDR=out; addrSource='clients';
+    return true;
+  }catch(e){ return false; }
+}
+function demoAddresses(){
+  var rows=[
+    ['Анна Соколова','79124342718','Москва','Люблинская, д. 76 к2 кв. 118',48,2],
+    ['Игорь Ветров','79221085531','Москва','Профсоюзная, д. 104 кв. 57',36,2],
+    ['Марина Ковалёва','79086321407','Москва','Ленинский пр-т, д. 88 кв. 43',72,3],
+    ['Дмитрий Лапин','79506419023','Люберцы','Победы пр-т, д. 4 к1 кв. 12',18,1],
+    ['Ольга Мельник','79122768340','Москва','Мира пр-т, д. 8 кв. 33',54,2],
+    ['Сергей Гусев','79961550277','Мытищи','Мира, д. 8 кв. 33',12,1],
+    ['Кафе «Веранда»','73432884190','Москва','Пресненская наб., д. 6 оф. 44',96,0],
+    ['Наталья Крылова','79024476158','Химки','Молодёжная, д. 12 к2 кв. 8',22,1],
+    ['Павел Смирнов','79193801246','Москва','Академика Янгеля, д. 5 кв. 61',44,2],
+    ['Татьяна Юдина','79049813362','Балашиха','Советская, д. 21 кв. 7',30,1],
+    ['Виктор Пахомов','79265179034','Москва','Варшавское ш., д. 141 к3 кв. 205',15,1],
+    ['Елена Фомина','79162087311','Красногорск','Павшинская пойма, д. 3 кв. 96',68,3],
+    ['Студия «Форма»','74951234567','Москва','Пресненская наб., д. 6 оф. 45',120,0],
+    ['Артём Ковалёв','79031122334','Подольск','Кирова, д. 44 кв. 19',9,1],
+    ['Ирина Баулина','79266789012','Одинцово','Можайское ш., д. 25 к1 кв. 52',58,2],
+    ['Роман Дейнека','79851119922','Москва','Открытое ш., д. 14 кв. 71',140,4],
+    ['Светлана Ким','79671234509','Реутов','Юбилейный пр-т, д. 8 кв. 27',33,1],
+    ['ООО «Гранит»','74957778899','Москва','Дмитровское ш., д. 107 оф. 3',210,0]
+  ];
+  ADDR=rows.map(function(r,i){
+    return {clientId:'demo-'+i,name:r[0],phone:fmtPhone(r[1]),city:r[2],address:r[3],area:r[4],rooms:r[5],access:''};
+  });
+  addrSource='demo';
+}
+
+/* ═════ посев ═════ */
+function seed(){
+  var out=[], base=weekStart(iso(today()));
+  var plan=[
+    [-3,'c1','install',540,240,0,'done'],[-3,'c2','install',600,240,4,'done'],
+    [-2,'c4','measure',600,60,1,'done'],[-2,'c1','install',540,300,2,'done'],
+    [-2,'c3','demo',660,120,3,'failed'],[-1,'c4','measure',540,60,5,'done'],
+    [-1,'c2','install',540,240,6,'done'],[-1,'c1','service',900,90,8,'done'],
+    [0,'c4','measure',540,60,10,'confirmed'],[0,'c4','measure',660,60,11,'plan'],
+    [0,'c1','install',540,300,0,'enroute'],[0,'c2','install',540,240,14,'confirmed'],
+    [0,'c3','install',600,240,3,'confirmed'],[0,'c1','measure',960,60,9,'plan'],
+    [1,'c4','measure',540,60,15,'confirmed'],[1,'c1','install',540,300,2,'confirmed'],
+    [1,'c2','install',540,240,7,'plan'],[1,'c3','service',720,90,16,'plan'],
+    [1,'c4','measure',780,60,17,'plan'],[2,'c1','install',540,300,12,'confirmed'],
+    [2,'c2','demo',540,120,5,'plan'],[2,'c2','install',720,240,5,'plan'],
+    [2,'c4','measure',600,60,8,'plan'],[2,'c3','install',600,240,9,'plan'],
+    [3,'c1','install',540,360,6,'confirmed'],[3,'c4','measure',540,60,13,'plan'],
+    [3,'c2','install',600,240,1,'plan'],[3,'c3','delivery',540,45,4,'plan'],
+    [3,'c3','install',660,240,4,'plan'],[4,'c1','install',540,300,14,'plan'],
+    [4,'c2','install',540,240,16,'plan'],[4,'c4','measure',600,60,7,'plan'],
+    [4,'c4','measure',720,60,10,'plan'],[5,'c1','install',600,240,11,'plan'],
+    [5,'c3','install',600,240,3,'plan'],[7,'c4','measure',540,60,15,'plan'],
+    [7,'c1','install',540,300,17,'plan'],[8,'c2','install',540,240,0,'plan'],
+    [8,'c4','measure',660,60,2,'plan'],[9,'c1','install',540,300,6,'plan'],
+    [9,'c3','service',600,90,9,'plan'],[10,'c2','install',540,240,12,'plan'],
+    [11,'c4','measure',600,60,8,'plan'],[12,'c1','install',540,300,14,'plan'],
+    [-5,'c1','install',540,240,4,'done'],[-6,'c4','measure',600,60,6,'done']
+  ];
+  for(var i=0;i<plan.length;i++){
+    var p=plan[i], a=ADDR[p[5]%ADDR.length], t=typeById(p[2]);
+    var d=addD(base,p[0]);
+    var v={id:'v-seed-'+i,clientId:a.clientId,clientName:a.name,phone:a.phone,city:a.city,address:a.address,
+      area:a.area,rooms:a.rooms,access:a.access||'',type:p[2],date:d,start:p[3],dur:p[4]||t.dur,
+      crewId:p[1],status:p[6],orderNo:'26-'+pad(i+1),note:'',
+      created:Date.now()-(20-i)*86400000,updated:Date.now()-(10-i)*3600000,
+      history:[{at:Date.now()-(20-i)*86400000,kind:'create',text:'Выезд создан'}]};
+    if(v.status==='done') v.history.unshift({at:v.updated,kind:'status',text:'Выполнен, фото приложены'});
+    if(v.status==='failed') v.history.unshift({at:v.updated,kind:'status',text:'Сорван: клиент не открыл'});
+    out.push(v);
+  }
+  return out;
+}
+
+/* ═════ конфиг ═════ */
+function ensureCfg(){
+  var d=defaultCfg();
+  if(!CFG||typeof CFG!=='object') CFG=d;
+  ['crews','types','statuses'].forEach(function(k){
+    if(!CFG[k]||!CFG[k].length) CFG[k]=d[k];
+    var clean=[];
+    for(var i=0;i<CFG[k].length;i++){
+      var x=CFG[k][i]; if(!x||!x.id) continue;
+      if(!x.name) x.name=String(x.id);
+      if(!x.color) x.color='#FFB03A';
+      if(k==='crews'){ x.cap=nu(x.cap)||480; if(!Array.isArray(x.skills)) x.skills=['install']; if(!x.short) x.short=x.name.slice(0,1); }
+      if(k==='types'){ x.dur=nu(x.dur)||60; if(!ICONS[x.icon]) x.icon='tools'; if(!x.skill) x.skill='install'; }
+      clean.push(x);
+    }
+    CFG[k]=clean.length?clean:d[k];
+  });
+  if(!CFG.params) CFG.params=d.params;
+  for(var p in d.params) if(CFG.params[p]===undefined) CFG.params[p]=d.params[p];
+  CFG.params.dayFrom=clamp(nu(CFG.params.dayFrom),0,1380);
+  CFG.params.dayTo=clamp(nu(CFG.params.dayTo),CFG.params.dayFrom+60,1440);
+  CFG.params.step=[15,30,60].indexOf(nu(CFG.params.step))>=0?nu(CFG.params.step):30;
+  CFG.params.hourH=clamp(nu(CFG.params.hourH),28,140);
+  CFG.params.buffer=clamp(nu(CFG.params.buffer),0,180);
+  CFG.params.speed=clamp(nu(CFG.params.speed),10,90);
+  if(!CFG.view) CFG.view=d.view;
+  for(var v in d.view) if(CFG.view[v]===undefined) CFG.view[v]=d.view[v];
+  if(['day','week','month'].indexOf(CFG.view.hor)<0) CFG.view.hor='week';
+  if(!parseISO(CFG.view.date)) CFG.view.date=iso(today());
+  if(!CFG.ui) CFG.ui=d.ui;
+  for(var u in d.ui) if(CFG.ui[u]===undefined) CFG.ui[u]=d.ui[u];
+  CFG.ui.accent=clamp(nu(CFG.ui.accent)||38,0,359);
+  CFG.ui.fontScale=clamp(nu(CFG.ui.fontScale)||1,.85,1.2);
+}
+function normVisits(){
+  var clean=[];
+  for(var i=0;i<VISITS.length;i++){
+    var v=VISITS[i]; if(!v||!v.id) continue;
+    if(!crewById(v.crewId)) v.crewId=CFG.crews[0].id;
+    if(!typeById(v.type)||v.type===undefined) v.type=CFG.types[0].id;
+    var okS=false;
+    for(var s=0;s<CFG.statuses.length;s++) if(CFG.statuses[s].id===v.status) okS=true;
+    if(!okS) v.status='plan';
+    if(!parseISO(v.date)) v.date=iso(today());
+    v.start=clamp(Math.round(nu(v.start)/CFG.params.step)*CFG.params.step,0,1439);
+    v.dur=clamp(Math.round(nu(v.dur)/CFG.params.step)*CFG.params.step||typeById(v.type).dur,CFG.params.step,720);
+    if(!v.clientName) v.clientName='Без имени';
+    if(!v.city) v.city='Москва';
+    if(!Array.isArray(v.history)) v.history=[];
+    if(!v.created) v.created=Date.now();
+    if(!v.updated) v.updated=v.created;
+    clean.push(v);
+  }
+  VISITS=clean;
+}
+function applyTheme(){
+  var h=CFG.ui.accent, dark=CFG.ui.theme==='dark';
+  var L=dark?62:44, Sat=dark?95:88;
+  function hs(x){ return 'hsl('+((x%360+360)%360)+','+Sat+'%,'+L+'%)'; }
+  var r=document.documentElement;
+  r.setAttribute('data-theme',dark?'dark':'light');
+  r.setAttribute('data-motion',CFG.ui.motion?'on':'off');
+  r.style.setProperty('--fs',CFG.ui.fontScale);
+  r.style.setProperty('--am',hs(h));
+  r.style.setProperty('--or',hs(h-14));
+  r.style.setProperty('--hh',CFG.params.hourH+'px');
+  var m=document.querySelector('meta[name=theme-color]');
+  if(m) m.content=dark?'#0C0A07':'#EDE6D9';
+}
+function showErr(w,m){
+  var b=$('#err'); if(!b) return;
+  $('#errtx').innerHTML='<b>Сбой «'+esc(w)+'».</b> '+esc(m)+' — данные целы, обнови (F5).';
+  b.classList.add('show');
+}
+function guard(n,fn,fb){ try{ return fn(); }catch(e){ showErr(n,e&&e.message?e.message:String(e)); return fb; } }
+window.addEventListener('error',function(e){
+  showErr('код',(e.message||'ошибка')+(e.lineno?' · стр.'+e.lineno:''));
+  if(!S.booted) bootFail((e.message||'ошибка')+(e.lineno?' · стр.'+e.lineno:''));
+});
+function bootFail(m){ var b=$('#boot'); if(!b) return; $('#bootmsg').textContent=m||'неизвестно'; b.classList.add('show'); }
+
+/* ═════ звук ═════ */
+var AC=null;
+function actx(){
+  if(AC) return AC;
+  try{ var C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C(); }catch(e){ AC=null; }
+  return AC;
+}
+function sfx(kind){
+  if(!CFG.ui.sound) return;
+  var c=actx(); if(!c) return;
+  if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+  var now=c.currentTime;
+  var seq={tick:[[880,.04,.05]],place:[[520,.06,.07],[780,.07,.06]],ok:[[660,.07,.07],[880,.08,.07],[1180,.1,.09]],
+    warn:[[220,.12,.09],[180,.14,.08]],del:[[300,.07,.07],[180,.1,.06]]}[kind]||[[660,.05,.05]];
+  for(var i=0;i<seq.length;i++){
+    var f=seq[i][0],d=seq[i][1],g=seq[i][2];
+    var o=c.createOscillator(), gn=c.createGain();
+    o.type=kind==='warn'?'sawtooth':'sine';
+    o.frequency.value=f;
+    var t0=now+i*0.055;
+    gn.gain.setValueAtTime(0,t0);
+    gn.gain.linearRampToValueAtTime(g,t0+0.008);
+    gn.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+    o.connect(gn); gn.connect(c.destination);
+    o.start(t0); o.stop(t0+d+0.02);
+  }
+}
+
+/* ═════ хранилище ═════ */
+function save(){
+  if(!storeOK) return;
+  try{
+    localStorage.setItem(LS.v,JSON.stringify(VISITS));
+    localStorage.setItem(LS.c,JSON.stringify(CFG));
+    localStorage.setItem(LS.s,JSON.stringify(S.views));
+  }catch(e){ storeOK=false; }
+  guard('хранилище',updStor);
+}
+function load(){
+  try{
+    localStorage.setItem('titan.probeS','1'); localStorage.removeItem('titan.probeS');
+    var a=localStorage.getItem(LS.v); if(a){ var x=JSON.parse(a); if(x&&x.length) VISITS=x; }
+    var c=localStorage.getItem(LS.c); if(c){ var y=JSON.parse(c); if(y) CFG=y; }
+    var s=localStorage.getItem(LS.s); if(s){ var z=JSON.parse(s); if(z&&z.length!==undefined) S.views=z; }
+  }catch(e){ storeOK=false; }
+  ensureCfg();
+  if(!loadAddresses()) demoAddresses();
+  if(!VISITS.length) VISITS=seed();
+  normVisits();
+}
+function refreshAddr(){
+  if(loadAddresses()){
+    var n=0;
+    for(var i=0;i<VISITS.length;i++){
+      var v=VISITS[i];
+      for(var j=0;j<ADDR.length;j++) if(ADDR[j].clientId===v.clientId){
+        v.clientName=ADDR[j].name; v.phone=ADDR[j].phone; v.city=ADDR[j].city;
+        v.address=ADDR[j].address; v.area=ADDR[j].area; v.rooms=ADDR[j].rooms; n++; break;
+      }
+    }
+    save(); renderAll();
+    toast('o','Адреса подтянуты',ADDR.length+' объектов · обновлено выездов '+n);
+  } else toast('w','Клиенты не найдены','Открой clients-v1.html в этом браузере или работай на демо-адресах.');
+}
+function snapshot(l){
+  S.undo.push({l:l,v:JSON.stringify(VISITS),c:JSON.stringify(CFG)});
+  if(S.undo.length>30) S.undo.shift();
+}
+function undo(){
+  var u=S.undo.pop();
+  if(!u){ toast('i','Отменять нечего',''); return; }
+  VISITS=JSON.parse(u.v); CFG=JSON.parse(u.c);
+  ensureCfg(); normVisits(); applyTheme(); clearSel(); closeDrawer(); save(); renderAll();
+  toast('o','Отменено: '+u.l,''); sfx('tick');
+}
+function updStor(){
+  var b=0; try{ b=JSON.stringify(VISITS).length+JSON.stringify(CFG).length; }catch(e){}
+  $('#stV').textContent=storeOK?Math.round(b/1024)+' КБ':'нет доступа';
+  $('#stL').textContent=VISITS.length+' '+plural(VISITS.length,['выезд','выезда','выездов']);
+  $('#stB').style.width=clamp(b/1024/1024*100,2,100)+'%';
+  var name=addrSource==='clients'?'Клиенты подключены':'Демо-адреса';
+  var col=addrSource==='clients'?'var(--gr)':'var(--am)';
+  $('#srcBox').innerHTML='<div class="r"><span style="color:'+col+'">'+name+'</span><b style="color:'+col+'">'+ADDR.length+'</b></div>'+
+    '<div class="r"><span>Бригад</span><b>'+CFG.crews.length+'</b></div>'+
+    '<button class="btn xs" id="srcRef" style="width:100%;margin-top:6px">'+ic('undo')+'Подтянуть адреса</button>';
+  var a=$('#srcRef'); if(a) a.onclick=refreshAddr;
+  $('#srcChip').style.setProperty('--sc2',col);
+  $('#srcTx').textContent=name+' · '+ADDR.length;
+}
+function logV(v,kind,text){ v.history.unshift({at:Date.now(),kind:kind,text:text}); if(v.history.length>40) v.history.pop(); v.updated=Date.now(); }
+
+/* ═════ конфликты и загрузка ═════ */
+function dayVisits(date,crewId){
+  var out=[];
+  for(var i=0;i<VISITS.length;i++){
+    var v=VISITS[i];
+    if(v.date!==date) continue;
+    if(crewId&&v.crewId!==crewId) continue;
+    if(v.status==='failed') continue;
+    out.push(v);
+  }
+  out.sort(function(a,b){ return a.start-b.start; });
+  return out;
+}
+function loadMin(date,crewId){
+  var l=dayVisits(date,crewId), s=0;
+  for(var i=0;i<l.length;i++) s+=l[i].dur;
+  return s;
+}
+function conflicts(){
+  var map={}, list=[];
+  var byKey={};
+  for(var i=0;i<VISITS.length;i++){
+    var v=VISITS[i]; if(v.status==='failed') continue;
+    var k=v.date+'|'+v.crewId;
+    (byKey[k]=byKey[k]||[]).push(v);
+  }
+  function add(v,k,t,s){
+    if(!map[v.id]) map[v.id]=[];
+    map[v.id].push(k);
+    list.push({id:v.id,k:k,t:t,s:s});
+  }
+  for(var key in byKey){
+    var arr=byKey[key].slice().sort(function(a,b){ return a.start-b.start; });
+    var crew=crewById(arr[0].crewId);
+    var total=0;
+    for(var j=0;j<arr.length;j++){
+      var v=arr[j]; total+=v.dur;
+      var t=typeById(v.type);
+      if(crew&&crew.skills.indexOf(t.skill)<0)
+        add(v,'skill','Бригада не умеет: '+t.name,crew.name+' · навык «'+t.name+'» не отмечен');
+      if(v.start<P().dayFrom||v.start+v.dur>P().dayTo)
+        add(v,'hours','Вне рабочего дня',hm(v.start)+'–'+hm(v.start+v.dur)+' при дне '+hm(P().dayFrom)+'–'+hm(P().dayTo));
+      if(j>0){
+        var p=arr[j-1];
+        var need=travelMin(p.city,v.city)+ (norm(p.address)===norm(v.address)?0:P().buffer);
+        var gap=v.start-(p.start+p.dur);
+        if(gap<0) add(v,'overlap','Пересечение по времени','С «'+p.clientName+'» '+hm(p.start)+'–'+hm(p.start+p.dur));
+        else if(gap<need) add(v,'travel','Не успеть доехать','Нужно '+need+' мин, есть '+gap+' мин · '+p.city+' → '+v.city);
+      }
+      var d=parseISO(v.date);
+      if(d&&d.getTime()<today().getTime()&&v.status!=='done')
+        add(v,'past','Прошедшая дата не закрыта',fmtD(v.date)+' · статус «'+statById(v.status).name+'»');
+      if(d&&v.status==='plan'){
+        var diff=Math.round((d.getTime()-today().getTime())/86400000);
+        if(diff>=0&&diff<=1) add(v,'unconf','Не подтверждён клиентом',diff===0?'Сегодня':'Завтра');
+      }
+    }
+    if(crew&&total>crew.cap)
+      for(var q=0;q<arr.length;q++) add(arr[q],'overload','Перегруз дня',hrs(total)+' при норме '+hrs(crew.cap));
+  }
+  return {map:map,list:list};
+}
+function freeSlots(date,typeId,dur,crewId){
+  var t=typeById(typeId), out=[];
+  var crews=crewId?[crewById(crewId)]:CFG.crews;
+  for(var c=0;c<crews.length;c++){
+    var cr=crews[c]; if(!cr) continue;
+    if(cr.skills.indexOf(t.skill)<0) continue;
+    if(loadMin(date,cr.id)+dur>cr.cap) continue;
+    var busy=dayVisits(date,cr.id);
+    for(var m=P().dayFrom;m+dur<=P().dayTo;m+=P().step){
+      var ok=true;
+      for(var b=0;b<busy.length;b++){
+        var v=busy[b];
+        var need=travelMin(v.city,'Москва')+P().buffer;
+        if(m<v.start+v.dur+need&&m+dur+need>v.start){ ok=false; break; }
+      }
+      if(ok) out.push({date:date,crewId:cr.id,start:m,dur:dur,crew:cr});
+      if(out.length>60) break;
+    }
+    if(out.length>60) break;
+  }
+  return out;
+}
+function bestSlots(typeId,dur,days){
+  var out=[], start=V().date;
+  for(var d=0;d<(days||10);d++){
+    var date=addD(start,d);
+    var wd=parseISO(date).getDay();
+    if(!V().weekends&&(wd===0||wd===6)) continue;
+    var s=freeSlots(date,typeId,dur,null);
+    for(var i=0;i<s.length&&out.length<24;i++) out.push(s[i]);
+    if(out.length>=24) break;
+  }
+  return out;
+}
+
+/* ═════ выборка ═════ */
+function inHorizon(v){
+  var h=V().hor, d=V().date;
+  if(h==='day') return v.date===d;
+  if(h==='week'){ var a=weekStart(d), b=addD(a,6); return v.date>=a&&v.date<=b; }
+  var ms=monthStart(d), md=parseISO(ms);
+  var end=iso(new Date(md.getFullYear(),md.getMonth()+1,0));
+  return v.date>=ms&&v.date<=end;
+}
+function filtered(){
+  var f=S.f, cf=conflicts().map, out=[];
+  for(var i=0;i<VISITS.length;i++){
+    var v=VISITS[i];
+    if(!inHorizon(v)) continue;
+    if(S.hidden[v.crewId]) continue;
+    if(S.hiddenTypes[v.type]) continue;
+    if(f.crew&&v.crewId!==f.crew) continue;
+    if(f.type&&v.type!==f.type) continue;
+    if(f.status&&v.status!==f.status) continue;
+    if(!V().showDone&&v.status==='done') continue;
+    if(f.conf&&!cf[v.id]) continue;
+    if(f.quick==='today'&&v.date!==iso(today())) continue;
+    if(f.quick==='tomorrow'&&v.date!==addD(iso(today()),1)) continue;
+    if(f.quick==='unconf'&&v.status!=='plan') continue;
+    if(f.quick==='failed'&&v.status!=='failed') continue;
+    if(f.quick==='conf'&&!cf[v.id]) continue;
+    if(f.q){
+      var q=norm(f.q);
+      var hay=norm(v.clientName+' '+v.address+' '+v.city+' '+(v.orderNo||'')+' '+(v.note||'')+' '+v.phone);
+      var words=q.split(' '), all=true;
+      for(var w=0;w<words.length;w++) if(hay.indexOf(words[w])<0) all=false;
+      var qd=digits(f.q);
+      var phoneHit=qd.length>=3&&digits(v.phone).indexOf(qd)>=0;
+      if(!all&&!phoneHit) continue;
+    }
+    out.push(v);
+  }
+  var cmp={
+    time:function(a,b){ return a.date.localeCompare(b.date)||a.start-b.start; },
+    timeD:function(a,b){ return b.date.localeCompare(a.date)||b.start-a.start; },
+    client:function(a,b){ return a.clientName.localeCompare(b.clientName,'ru'); },
+    dur:function(a,b){ return b.dur-a.dur; },
+    crew:function(a,b){ return a.crewId.localeCompare(b.crewId)||a.date.localeCompare(b.date)||a.start-b.start; },
+    status:function(a,b){ return a.status.localeCompare(b.status)||a.date.localeCompare(b.date); }
+  };
+  out.sort(cmp[S.sort]||cmp.time);
+  return out;
+}
+function selIds(){ var o=[]; for(var k in S.sel) if(S.sel[k]) o.push(k); return o; }
+function clearSel(){ S.sel={}; S.selN=0; }
+
+/* ═════ отрисовка ═════ */
+var VIEWS=[
+  {id:'week',n:'Неделя',i:'week',d:'бригады × дни'},
+  {id:'day',n:'День',i:'day',d:'часы по бригадам'},
+  {id:'month',n:'Месяц',i:'month',d:'загрузка месяца'},
+  {id:'routes',n:'Маршруты',i:'route',d:'порядок остановок'},
+  {id:'check',n:'Конфликты',i:'warn',d:'что не сходится'},
+  {id:'stats',n:'Аналитика',i:'chart',d:'часы и срывы'}
+];
+function renderAll(){
+  ensureCfg(); normVisits();
+  guard('меню',renderRail); guard('вкладки',renderTabs); guard('фильтры',renderFilters);
+  guard('заголовок',renderHead); guard('показатели',renderKPI); guard('панель',renderPane);
+  guard('пульт',renderDock); guard('выделение',renderBulk); guard('моб',renderMob);
+  guard('хранилище',updStor); meas();
+}
+function meas(){ var t=$('#tbar'); if(!t) return;
+  document.documentElement.style.setProperty('--tbH',(Math.round(t.getBoundingClientRect().height)||96)+'px'); }
+function renderTabs(){
+  var cf=conflicts().list.length, h='';
+  for(var i=0;i<VIEWS.length;i++){
+    var v=VIEWS[i];
+    var n=v.id==='check'?cf:'';
+    h+='<button class="tab'+(S.view===v.id?' on':'')+'" data-view="'+v.id+'">'+ic(v.i)+esc(v.n)+
+      (n!==''?' <span class="mono dim" style="font-size:10.5px">'+n+'</span>':'')+'</button>';
+  }
+  $('#tabs').innerHTML=h;
+}
+function renderRail(){
+  var h='';
+  for(var i=0;i<VIEWS.length;i++){
+    var v=VIEWS[i];
+    h+='<div class="nav'+(S.view===v.id?' on':'')+'" data-view="'+v.id+'" style="--nc:var(--am)">'+ic(v.i)+
+      '<span class="tx"><b>'+esc(v.n)+'</b><small>'+esc(v.d)+'</small></span></div>';
+  }
+  $('#viewList').innerHTML=h;
+  $('#crewN').textContent=CFG.crews.length;
+  var ch='';
+  for(var c=0;c<CFG.crews.length;c++){
+    var cr=CFG.crews[c];
+    var mins=0, cnt=0;
+    for(var k=0;k<VISITS.length;k++) if(VISITS[k].crewId===cr.id&&inHorizon(VISITS[k])&&VISITS[k].status!=='failed'){ mins+=VISITS[k].dur; cnt++; }
+    ch+='<div class="nav'+(S.hidden[cr.id]?' off':'')+(S.f.crew===cr.id?' on':'')+'" data-crew="'+cr.id+'" style="--nc:'+cr.color+'">'+
+      '<span class="bar"></span><span class="tx"><b>'+esc(cr.name)+'</b><small>'+hrs(mins)+' · '+cnt+' '+plural(cnt,['выезд','выезда','выездов'])+'</small></span>'+
+      '<button class="ico mini" data-creweye="'+cr.id+'" title="Скрыть/показать">'+ic(S.hidden[cr.id]?'eyeoff':'eye')+'</button></div>';
+  }
+  $('#crewList').innerHTML=ch;
+  var th='';
+  for(var t=0;t<CFG.types.length;t++){
+    var ty=CFG.types[t], n=0;
+    for(var j=0;j<VISITS.length;j++) if(VISITS[j].type===ty.id&&inHorizon(VISITS[j])) n++;
+    th+='<div class="nav'+(S.hiddenTypes[ty.id]?' off':'')+(S.f.type===ty.id?' on':'')+'" data-type="'+ty.id+'" style="--nc:'+ty.color+'">'+
+      ic(ty.icon)+'<span class="tx"><b>'+esc(ty.name)+'</b><small>'+hrs(ty.dur)+' по умолчанию</small></span><span class="n">'+n+'</span></div>';
+  }
+  $('#typeList').innerHTML=th;
+  var cf=conflicts();
+  var unconf=0, failed=0;
+  for(var q=0;q<VISITS.length;q++){ if(VISITS[q].status==='plan') unconf++; if(VISITS[q].status==='failed') failed++; }
+  var Q=[
+    {id:'today',n:'Сегодня',s:fmtD(iso(today())),c:'var(--am)',i:'cal',v:dayVisits(iso(today()),null).length},
+    {id:'tomorrow',n:'Завтра',s:fmtD(addD(iso(today()),1)),c:'var(--sk)',i:'cal',v:dayVisits(addD(iso(today()),1),null).length},
+    {id:'conf',n:'С конфликтами',s:'пересечения и перегруз',c:'var(--rd)',i:'warn',v:Object.keys(cf.map).length},
+    {id:'unconf',n:'Не подтверждены',s:'нужен звонок клиенту',c:'var(--or)',i:'phone',v:unconf},
+    {id:'failed',n:'Сорванные',s:'перенести или закрыть',c:'var(--rd)',i:'close',v:failed}
+  ];
+  var qh='';
+  for(var z=0;z<Q.length;z++){
+    var x=Q[z];
+    qh+='<div class="nav'+(S.f.quick===x.id?' on':'')+'" data-quick="'+x.id+'" style="--nc:'+x.c+'">'+ic(x.i)+
+      '<span class="tx"><b>'+esc(x.n)+'</b><small>'+esc(x.s)+'</small></span><span class="n">'+x.v+'</span></div>';
+  }
+  $('#quickList').innerHTML=qh;
+  var sh='';
+  for(var s=0;s<S.views.length;s++){
+    var sv=S.views[s];
+    sh+='<div class="nav'+(S.f.viewId===sv.id?' on':'')+'" data-uv="'+sv.id+'" style="--nc:var(--vi)">'+ic('star')+
+      '<span class="tx"><b>'+esc(sv.name)+'</b></span><button class="ico mini" data-delv="'+sv.id+'">'+ic('close')+'</button></div>';
+  }
+  $('#savedList').innerHTML=sh||'<span class="hint" style="padding:0 4px">Сохрани текущий вид кнопкой выше</span>';
+}
+function renderFilters(){
+  var H=[['day','День','day'],['week','Неделя','week'],['month','Месяц','month']];
+  var hh='';
+  for(var i=0;i<H.length;i++)
+    hh+='<button data-hor="'+H[i][0]+'" class="'+(V().hor===H[i][0]?'on':'')+'">'+ic(H[i][2])+H[i][1]+'</button>';
+  $('#horSeg').innerHTML=hh;
+  $('#dLabel').textContent=V().hor==='day'?fmtDS(V().date):V().hor==='week'?fmtRange(weekStart(V().date),addD(weekStart(V().date),6)):MONN[parseISO(V().date).getMonth()]+' '+parseISO(V().date).getFullYear();
+  $('#dPick').value=V().date;
+  $('#dPrev').innerHTML=ic('left'); $('#dNext').innerHTML=ic('chev');
+  var sh='<option value="">Все статусы</option>';
+  for(var s=0;s<CFG.statuses.length;s++)
+    sh+='<option value="'+CFG.statuses[s].id+'"'+(S.f.status===CFG.statuses[s].id?' selected':'')+'>'+esc(CFG.statuses[s].name)+'</option>';
+  $('#fStatus').innerHTML=sh;
+  var SO=[['time','Время ↑'],['timeD','Время ↓'],['client','Клиент А→Я'],['dur','Дольше сначала'],['crew','По бригаде'],['status','По статусу']];
+  var so='';
+  for(var k=0;k<SO.length;k++) so+='<option value="'+SO[k][0]+'"'+(S.sort===SO[k][0]?' selected':'')+'>'+SO[k][1]+'</option>';
+  $('#fSort').innerHTML=so;
+  var CB=[['type','По типу'],['crew','По бригаде'],['status','По статусу']];
+  var cb='';
+  for(var c=0;c<CB.length;c++) cb+='<button data-cb="'+CB[c][0]+'" class="'+(V().colorBy===CB[c][0]?'on':'')+'">'+CB[c][1]+'</button>';
+  $('#colorSeg').innerHTML=cb;
+  var q=$('#q'); if(q.value!==S.f.q) q.value=S.f.q;
+  $('#fConf').classList.toggle('on',S.f.conf);
+  $('#themeBtn').innerHTML=ic(CFG.ui.theme==='dark'?'sun':'moon');
+  $('#sndBtn').innerHTML=ic(CFG.ui.sound?'snd':'mute');
+  $('#sndBtn').classList.toggle('on',CFG.ui.sound);
+  $('#setBtn').innerHTML=ic('gear');
+  $('#railBtn').innerHTML=ic('menu');
+  $('#ctlReset').innerHTML=ic('undo');
+  $('#fab').innerHTML=ic('plus');
+  $('#tbar').style.display=(S.view==='stats')?'none':'';
+}
+function renderHead(){
+  var T={week:['Неделя','бригады по дням'],day:['День','часы и перетаскивание'],month:['Месяц','загрузка и окна'],
+    routes:['Маршруты','порядок остановок'],check:['Конфликты','что не сходится'],stats:['Аналитика','часы, срывы, города']};
+  var t=T[S.view]||T.week;
+  $('#title').innerHTML=esc(t[0])+' <em>'+esc(t[1])+'</em>';
+  var L={week:'Тащи карточку в другой день или на другую бригаду. Загрузка и конфликты пересчитываются сразу.',
+    day:'Тащи блок по времени, тяни правый край — меняешь длительность. Красная линия — сейчас.',
+    month:'Нажми на день, чтобы открыть его. Полоска сверху — загрузка относительно нормы бригад.',
+    routes:'Порядок остановок на выбранную дату с временем в пути. Копируй маршрут или отправь бригаде.',
+    check:'Пересечения, перегруз, нехватка времени на дорогу, прошедшие незакрытые даты. Нажми — откроется выезд.',
+    stats:'Кто загружен, какие работы съедают часы, где срывы и простои.'};
+  $('#lede').textContent=L[S.view]||'';
+  var list=filtered(), mins=0;
+  for(var i=0;i<list.length;i++) mins+=list[i].dur;
+  $('#crumb').textContent=VISITS.length+' выездов всего · '+CFG.crews.length+' бригад · '+hrs(mins)+' в выборке · '+
+    (V().hor==='day'?fmtD(V().date):V().hor==='week'?fmtRange(weekStart(V().date),addD(weekStart(V().date),6)):MONN[parseISO(V().date).getMonth()]);
+}
+function renderKPI(){
+  var list=filtered(), cf=conflicts();
+  var mins=0, done=0, failed=0, km=0;
+  for(var i=0;i<list.length;i++){
+    mins+=list[i].dur;
+    if(list[i].status==='done') done++;
+    if(list[i].status==='failed') failed++;
+  }
+  var cap=0;
+  var days=V().hor==='day'?1:V().hor==='week'?(V().weekends?7:5):22;
+  for(var c=0;c<CFG.crews.length;c++) if(!S.hidden[CFG.crews[c].id]) cap+=CFG.crews[c].cap*days;
+  var util=cap?Math.round(mins/cap*100):0;
+  var byDay={};
+  for(var j=0;j<list.length;j++){
+    var k=list[j].date+'|'+list[j].crewId;
+    (byDay[k]=byDay[k]||[]).push(list[j]);
+  }
+  for(var key in byDay){
+    var arr=byDay[key].slice().sort(function(a,b){ return a.start-b.start; });
+    for(var q=1;q<arr.length;q++) km+=travelKm(arr[q-1].city,arr[q].city);
+  }
+  var K=[
+    {k:'var(--am)',l:'Выездов в выборке',v:list.length,d:hrs(mins),a:'week'},
+    {k:'var(--cy)',l:'Загрузка бригад',v:util,d:'от нормы '+hrs(cap),a:'stats',pct:true},
+    {k:cf.list.length?'var(--rd)':'var(--gr)',l:'Конфликтов',v:cf.list.length,d:Object.keys(cf.map).length+' выездов задето',a:'check'},
+    {k:'var(--gr)',l:'Выполнено',v:done,d:list.length?Math.round(done/list.length*100)+'% выборки':'—',a:'stats'},
+    {k:failed?'var(--rd)':'var(--t3)',l:'Сорвано',v:failed,d:'перенести или закрыть',a:'stats'},
+    {k:'var(--mg)',l:'Пробег',v:km,d:'км по маршрутам',a:'routes',km:true}
+  ];
+  var h='';
+  for(var z=0;z<K.length;z++){
+    var x=K[z];
+    var val=x.pct?x.v+'%':x.km?nf.format(x.v):nf.format(x.v);
+    h+='<div class="kpi" style="--k:'+x.k+'" data-kpi="'+x.a+'"><small>'+esc(x.l)+'</small><div class="v">'+val+'</div><div class="d">'+esc(x.d)+'</div></div>';
+  }
+  $('#kpis').innerHTML=h;
+}
+function renderPane(){
+  var p=$('#pane');
+  if(S.view==='day'){ p.innerHTML=dayHTML(); return; }
+  if(S.view==='month'){ p.innerHTML=monthHTML(); return; }
+  if(S.view==='routes'){ p.innerHTML=routesHTML(); return; }
+  if(S.view==='check'){ p.innerHTML=checkHTML(); return; }
+  if(S.view==='stats'){ p.innerHTML=statsHTML(); $('#resN').textContent='—'; $('#resT').textContent=''; return; }
+  p.innerHTML=weekHTML();
+}
+function emptyBox(t,x,btn){
+  return '<div class="empty"><svg viewBox="0 0 120 90" fill="none">'+
+    '<rect x="18" y="20" width="84" height="56" rx="5" stroke="#FFB03A" stroke-width="2" opacity=".8"/>'+
+    '<path d="M18 34h84M36 14v12M84 14v12" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/>'+
+    '<circle cx="42" cy="48" r="5" fill="#22D3EE"/><circle cx="62" cy="60" r="5" fill="#FF3D8B"/><circle cx="82" cy="48" r="5" fill="#3DDC97"/></svg>'+
+    '<h3>'+esc(t)+'</h3><p>'+esc(x)+'</p><div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap">'+btn+'</div></div>';
+}
+function chipHTML(v,cf){
+  var t=typeById(v.type), st=statById(v.status), col=colorOf(v);
+  var conf=cf.map[v.id];
+  var pad=V().density==='compact'?'4px 6px':'6px 7px';
+  return '<div class="chip'+(S.sel[v.id]?' sel':'')+(conf&&V().conflicts?' conf':'')+'" data-vid="'+v.id+'" '+
+    'style="--vc:'+col+';--sc:'+st.color+';padding:'+pad+'" title="'+esc(conf?conf.join(' · '):t.name+' · '+st.name)+'">'+
+    '<div class="ct"><b>'+hm(v.start)+'</b><span class="mono dim" style="font-size:9.5px">'+hrs(v.dur)+'</span><span class="st"></span></div>'+
+    '<div class="nm">'+esc(v.clientName)+'</div>'+
+    (V().labels?'<div class="ad">'+esc(v.city)+' · '+esc(t.name)+'</div>':'')+
+    '<span class="chk" data-sel="'+v.id+'"></span></div>';
+}
+function weekHTML(){
+  var list=filtered(), cf=conflicts();
+  $('#resN').textContent=list.length; $('#resT').textContent='из '+VISITS.length;
+  var a=weekStart(V().date), days=[];
+  for(var i=0;i<7;i++){
+    var d=addD(a,i), wd=parseISO(d).getDay();
+    if(!V().weekends&&(wd===0||wd===6)) continue;
+    days.push(d);
+  }
+  var crews=CFG.crews.filter(function(c){ return !S.hidden[c.id]; });
+  if(!crews.length) return emptyBox('Все бригады скрыты','Включи хотя бы одну бригаду в меню слева.','<button class="btn" id="emShow">'+ic('eye')+'Показать все</button>');
+  var cols='140px repeat('+days.length+',minmax(148px,1fr))';
+  var h='<div class="board"><div class="bscroll"><div class="wgrid" style="grid-template-columns:'+cols+'">';
+  h+='<div class="wcorner"><small>Бригада</small></div>';
+  for(var d2=0;d2<days.length;d2++){
+    var dd=parseISO(days[d2]), isT=days[d2]===iso(today());
+    h+='<div class="whead'+(isT?' today':'')+'"><b>'+dd.getDate()+'</b><small>'+WD[dd.getDay()]+' '+MONS[dd.getMonth()]+'</small></div>';
+  }
+  for(var c=0;c<crews.length;c++){
+    var cr=crews[c];
+    var weekMin=0;
+    for(var q=0;q<days.length;q++) weekMin+=loadMin(days[q],cr.id);
+    var weekCap=cr.cap*days.length;
+    var pct=clamp(weekMin/weekCap*100,0,100);
+    h+='<div class="wrow" style="--cc:'+cr.color+'"><div class="cn"><span class="cd"></span><div><b>'+esc(cr.name)+'</b>'+
+      '<small>'+hrs(weekMin)+' / '+hrs(weekCap)+'</small></div></div>'+
+      '<div class="loadbar"><i style="width:'+pct+'%;background:'+(pct>P().capWarn?'var(--rd)':cr.color)+'"></i></div></div>';
+    for(var d3=0;d3<days.length;d3++){
+      var date=days[d3], wd2=parseISO(date).getDay();
+      var items=list.filter(function(v){ return v.date===date&&v.crewId===cr.id; });
+      var lm=loadMin(date,cr.id), lp=clamp(lm/cr.cap*100,0,140);
+      h+='<div class="wcell'+((wd2===0||wd2===6)?' offday':'')+'" data-cell="'+date+'|'+cr.id+'">';
+      if(V().heat&&lm>0)
+        h+='<div class="loadbar" style="margin:0 0 3px"><i style="width:'+clamp(lp,0,100)+'%;background:'+(lm>cr.cap?'var(--rd)':lp>P().capWarn?'var(--am)':cr.color)+'"></i></div>';
+      if(items.length) for(var k=0;k<items.length;k++) h+=chipHTML(items[k],cf);
+      else h+='<div class="emptycell">—</div>';
+      h+='</div>';
+    }
+  }
+  h+='</div></div></div>';
+  if(!list.length) h+='<div style="margin-top:12px">'+emptyBox('В этой неделе пусто','Смени дату, сбрось фильтры или создай выезд.','<button class="btn" id="emReset">'+ic('undo')+'Сбросить</button><button class="btn pri" id="emAdd">'+ic('plus')+'Выезд</button>')+'</div>';
+  return h;
+}
+function dayHTML(){
+  var list=filtered(), cf=conflicts();
+  $('#resN').textContent=list.length; $('#resT').textContent='из '+VISITS.length;
+  var crews=CFG.crews.filter(function(c){ return !S.hidden[c.id]; });
+  if(!crews.length) return emptyBox('Все бригады скрыты','Включи бригаду слева.','<button class="btn" id="emShow">'+ic('eye')+'Показать все</button>');
+  var from=P().dayFrom, to=P().dayTo, hours=Math.ceil((to-from)/60);
+  var hh=P().hourH, trackW=hours*hh;
+  var cols='140px '+trackW+'px';
+  var h='<div class="board"><div class="bscroll"><div class="daywrap" style="min-width:'+(140+trackW)+'px">';
+  h+='<div class="druler" style="grid-template-columns:'+cols+'"><div class="rc"><small>'+fmtDS(V().date)+'</small></div>';
+  for(var i=0;i<hours;i++) h+='<div class="dhour">'+pad(Math.floor((from+i*60)/60))+':00</div>';
+  h+='</div>';
+  for(var c=0;c<crews.length;c++){
+    var cr=crews[c], lm=loadMin(V().date,cr.id), lp=clamp(lm/cr.cap*100,0,140);
+    h+='<div class="drow" style="grid-template-columns:'+cols+';--hh:'+hh+'px">';
+    h+='<div class="dlabel" style="--cc:'+cr.color+'"><div class="cn" style="display:flex;align-items:center;gap:7px">'+
+      '<span style="width:9px;height:9px;border-radius:50%;background:'+cr.color+'"></span><div><b style="font-size:12px">'+esc(cr.name)+'</b>'+
+      '<small style="display:block;font-size:9.5px;color:var(--t3)">'+hrs(lm)+' / '+hrs(cr.cap)+'</small></div></div>'+
+      '<div class="loadbar"><i style="width:'+clamp(lp,0,100)+'%;background:'+(lm>cr.cap?'var(--rd)':cr.color)+'"></i></div></div>';
+    h+='<div class="dtrack" data-track="'+V().date+'|'+cr.id+'" style="min-height:'+Math.max(64,hh)+'px">';
+    var items=list.filter(function(v){ return v.crewId===cr.id; });
+    for(var k=0;k<items.length;k++){
+      var v=items[k], col=colorOf(v), st=statById(v.status), t=typeById(v.type);
+      var x=(v.start-from)/60*hh, w=Math.max(52,v.dur/60*hh-3);
+      var conf=cf.map[v.id];
+      h+='<div class="blk'+(S.sel[v.id]?' sel':'')+(conf&&V().conflicts?' conf':'')+'" data-vid="'+v.id+'" data-blk="1" '+
+        'style="--vc:'+col+';--sc:'+st.color+';left:'+x+'px;width:'+w+'px;height:'+(Math.max(52,hh)-12)+'px" '+
+        'title="'+esc(conf?conf.join(' · '):t.name)+'">'+
+        '<div class="tm">'+hm(v.start)+'–'+hm(v.start+v.dur)+'</div>'+
+        '<b>'+esc(v.clientName)+'</b>'+
+        (w>120?'<small>'+esc(v.city)+' · '+esc(t.name)+' · '+esc(st.name)+'</small>':'')+
+        '<span class="rz" data-rz="'+v.id+'"></span></div>';
+    }
+    if(!items.length) h+='<div class="emptycell" style="padding-top:20px">свободно · '+hrs(cr.cap)+'</div>';
+    if(V().date===iso(today())){
+      var now=new Date(), nm=now.getHours()*60+now.getMinutes();
+      if(nm>=from&&nm<=to) h+='<div class="nowline" style="left:'+((nm-from)/60*hh)+'px"></div>';
+    }
+    h+='</div></div>';
+  }
+  h+='</div></div></div>';
+  if(!list.length) h+='<div style="margin-top:12px">'+emptyBox('На этот день выездов нет','Выбери другую дату или создай выезд.','<button class="btn pri" id="emAdd">'+ic('plus')+'Выезд</button><button class="btn gn" id="emSlot">'+ic('magic')+'Подобрать слот</button>')+'</div>';
+  return h;
+}
+function monthHTML(){
+  var ms=monthStart(V().date), md=parseISO(ms);
+  var first=new Date(md.getFullYear(),md.getMonth(),1);
+  var start=new Date(first); start.setDate(start.getDate()-((first.getDay()+6)%7));
+  var cf=conflicts(), totalCap=0;
+  for(var c=0;c<CFG.crews.length;c++) if(!S.hidden[CFG.crews[c].id]) totalCap+=CFG.crews[c].cap;
+  var list=filtered();
+  $('#resN').textContent=list.length; $('#resT').textContent='в месяце';
+  var h='<div class="board"><div class="mgrid">';
+  var WN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  for(var w=0;w<7;w++) h+='<div class="mhead">'+WN[w]+'</div>';
+  for(var i=0;i<42;i++){
+    var d=new Date(start); d.setDate(d.getDate()+i);
+    var ds=iso(d), out=d.getMonth()!==md.getMonth();
+    var items=list.filter(function(v){ return v.date===ds; });
+    var mins=0, dots={};
+    for(var k=0;k<items.length;k++){ mins+=items[k].dur; dots[colorOf(items[k])]=1; }
+    var pct=totalCap?clamp(mins/totalCap*100,0,100):0;
+    h+='<div class="mcell'+(out?' out':'')+(ds===iso(today())?' today':'')+'" data-mcell="'+ds+'">';
+    if(V().heat&&mins>0) h+='<div class="heat"><i style="width:'+pct+'%;background:'+(pct>90?'var(--rd)':'var(--am)')+'"></i></div>';
+    h+='<div class="dn">'+d.getDate()+'</div>';
+    var dk=Object.keys(dots);
+    if(dk.length){ h+='<div class="dots">'; for(var q=0;q<Math.min(dk.length,8);q++) h+='<i style="background:'+dk[q]+'"></i>'; h+='</div>'; }
+    if(items.length) h+='<div class="mc">'+items.length+' · '+hrs(mins)+'</div>';
+    h+='</div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+function routesHTML(){
+  var date=V().hor==='month'?iso(today()):V().date;
+  var crews=CFG.crews.filter(function(c){ return !S.hidden[c.id]; });
+  var h='<div class="note" style="margin-bottom:11px">'+ic('route')+'<div>Маршруты на <b>'+fmtDS(date)+'</b>. Время в пути оценено по зонам и скорости '+P().speed+' км/ч, буфер '+P().buffer+' мин между адресами.</div></div>';
+  var any=false, totalKm=0;
+  for(var c=0;c<crews.length;c++){
+    var cr=crews[c];
+    var items=filtered().filter(function(v){ return v.date===date&&v.crewId===cr.id; });
+    if(!items.length) continue;
+    any=true;
+    items.sort(function(a,b){ return a.start-b.start; });
+    var km=0, drive=0;
+    h+='<div class="route" style="--cc:'+cr.color+'"><div class="rh"><span class="cd"></span><b>'+esc(cr.name)+'</b>'+
+      '<span class="tag">'+items.length+' '+plural(items.length,['остановка','остановки','остановок'])+'</span>';
+    var legs=[];
+    for(var i=0;i<items.length;i++){
+      var v=items[i], t=typeById(v.type), col=colorOf(v);
+      if(i>0){
+        var leg=travelMin(items[i-1].city,v.city), lk=travelKm(items[i-1].city,v.city);
+        km+=lk; drive+=leg;
+        legs.push('<div class="leg">'+ic('route')+'переезд '+leg+' мин · '+lk+' км · '+esc(items[i-1].city)+' → '+esc(v.city)+'</div>');
+      }
+      var stop='<div class="stop" data-vid="'+v.id+'" style="--vc:'+col+';cursor:pointer">'+
+        '<span class="no">'+(i+1)+'</span><div class="sb"><b>'+esc(v.clientName)+'</b>'+
+        '<small>'+esc(v.address)+'</small>'+
+        '<small>'+esc(t.name)+' · '+hrs(v.dur)+' · '+esc(statById(v.status).name)+(v.orderNo?' · заказ '+esc(v.orderNo):'')+'</small></div>'+
+        '<div class="sr"><b>'+hm(v.start)+'</b><small>до '+hm(v.start+v.dur)+'</small>'+
+        '<div style="display:flex;gap:4px;margin-top:5px;justify-content:flex-end">'+
+        (v.phone?'<a class="ico mini" href="tel:'+esc(digits(v.phone))+'" title="Позвонить">'+ic('phone')+'</a>':'')+
+        '<a class="ico mini" href="https://yandex.ru/maps/?text='+encodeURIComponent(v.city+', '+v.address)+'" target="_blank" rel="noopener" title="Карта">'+ic('pin')+'</a>'+
+        '</div></div></div>';
+      h+=(legs.length?legs.pop():'')+stop;
+    }
+    totalKm+=km;
+    h+='<div style="display:flex;gap:6px;margin-top:11px;flex-wrap:wrap;align-items:center">'+
+      '<span class="tag">'+km+' км</span><span class="tag">'+drive+' мин в пути</span>'+
+      '<span style="flex:1"></span>'+
+      '<button class="btn sm" data-route-copy="'+cr.id+'">'+ic('copy')+'Копировать</button>'+
+      (cr.phone?'<a class="btn sm gn" href="https://wa.me/'+digits(cr.phone)+'?text='+encodeURIComponent(routeText(cr,date))+'" target="_blank" rel="noopener">'+ic('wa')+'Бригаде</a>':'')+
+      '</div></div>';
+  }
+  if(!any) return h+emptyBox('На эту дату маршрутов нет','Выбери день с выездами или создай новый.','<button class="btn pri" id="emAdd">'+ic('plus')+'Выезд</button>');
+  $('#resN').textContent=filtered().filter(function(v){ return v.date===date; }).length;
+  $('#resT').textContent='остановок · '+totalKm+' км';
+  return h;
+}
+function routeText(cr,date){
+  var items=dayVisits(date,cr.id);
+  var L=['ТИТАН · маршрут на '+fmtDS(date),cr.name,''];
+  for(var i=0;i<items.length;i++){
+    var v=items[i];
+    L.push((i+1)+'. '+hm(v.start)+'–'+hm(v.start+v.dur)+' · '+typeById(v.type).name);
+    L.push('   '+v.clientName+(v.phone?' · '+fmtPhone(v.phone):''));
+    L.push('   '+v.city+', '+v.address);
+    if(v.access) L.push('   доступ: '+v.access);
+    if(v.note) L.push('   заметка: '+v.note);
+    if(i<items.length-1) L.push('   ↓ переезд ~'+travelMin(v.city,items[i+1].city)+' мин');
+    L.push('');
+  }
+  var mins=0; for(var j=0;j<items.length;j++) mins+=items[j].dur;
+  L.push('Итого: '+items.length+' '+plural(items.length,['остановка','остановки','остановок'])+', '+hrs(mins));
+  return L.join('\n');
+}
+function checkHTML(){
+  var cf=conflicts();
+  $('#resN').textContent=cf.list.length; $('#resT').textContent='замечаний';
+  if(!cf.list.length)
+    return '<div class="empty"><svg viewBox="0 0 120 90" fill="none"><circle cx="60" cy="45" r="26" stroke="#3DDC97" stroke-width="2.4"/><path d="m48 46 8 8 16-18" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+      '<h3>График чистый</h3><p>Пересечений нет, бригады в норме, время на дорогу хватает, прошедшие даты закрыты.</p>'+
+      '<button class="btn pri" id="emIcs">'+ic('dl')+'Выгрузить в календарь</button></div>';
+  var NAMES={overlap:'Пересечение по времени',travel:'Не успеть доехать',overload:'Перегруз дня',
+    skill:'Бригада без навыка',hours:'Вне рабочего дня',past:'Прошедшая дата не закрыта',unconf:'Не подтверждён клиентом'};
+  var COLORS={overlap:'var(--rd)',travel:'var(--or)',overload:'var(--rd)',skill:'var(--vi)',hours:'var(--am)',past:'var(--rd)',unconf:'var(--sk)'};
+  var groups={}, order=[];
+  for(var i=0;i<cf.list.length;i++){
+    var x=cf.list[i];
+    if(!groups[x.k]){ groups[x.k]=[]; order.push(x.k); }
+    groups[x.k].push(x);
+  }
+  var h='<div class="note w" style="margin-bottom:12px">'+ic('warn')+'<div style="flex:1">'+cf.list.length+' '+
+    plural(cf.list.length,['замечание','замечания','замечаний'])+' по '+Object.keys(cf.map).length+' выездам. Нажми на строку — откроется выезд, где это правится.'+
+    '<br><button class="btn sm pri" id="emAutoFix" style="margin-top:8px">'+ic('magic')+'Развести пересечения автоматически</button></div></div>';
+  for(var g=0;g<order.length;g++){
+    var key=order[g], arr=groups[key];
+    h+='<div class="card"><h4>'+esc(NAMES[key]||key)+' · '+arr.length+'</h4><p class="d">'+
+      (key==='overlap'?'Два выезда у одной бригады налезают друг на друга.':
+       key==='travel'?'Между адресами меньше времени, чем нужно на дорогу с буфером.':
+       key==='overload'?'Сумма часов за день выше нормы бригады.':
+       key==='skill'?'У бригады не отмечен нужный навык.':
+       key==='hours'?'Выезд начинается или кончается вне рабочего окна.':
+       key==='past'?'Дата прошла, а статус не «Выполнен» и не «Сорван».':'Клиент не подтвердил выезд на сегодня-завтра.')+'</p>';
+    for(var j=0;j<arr.length;j++){
+      var y=arr[j], v=visitById(y.id); if(!v) continue;
+      var cr=crewById(v.crewId);
+      h+='<div class="issue" data-fix="'+v.id+'" style="--c:'+COLORS[key]+'"><span class="ii">'+ic('warn')+'</span>'+
+        '<span class="it"><b>'+esc(v.clientName)+' · '+fmtDS(v.date)+' '+hm(v.start)+'</b><small>'+esc(y.s)+'</small></span>'+
+        '<span class="mono dim" style="font-size:10.5px">'+esc(cr?cr.short:'—')+'</span>'+ic('chev','width:13px;height:13px;color:var(--t3)')+'</div>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+function statsHTML(){
+  var list=filtered();
+  var byCrew={}, byType={}, byWd=[0,0,0,0,0,0,0], byCity={}, done=0, failed=0, mins=0;
+  for(var i=0;i<list.length;i++){
+    var v=list[i];
+    mins+=v.dur;
+    byCrew[v.crewId]=(byCrew[v.crewId]||0)+v.dur;
+    byType[v.type]=(byType[v.type]||0)+v.dur;
+    byWd[(parseISO(v.date).getDay()+6)%7]+=v.dur;
+    byCity[v.city]=(byCity[v.city]||0)+1;
+    if(v.status==='done') done++;
+    if(v.status==='failed') failed++;
+  }
+  var maxC=1; for(var c in byCrew) maxC=Math.max(maxC,byCrew[c]);
+  var h='<div class="card"><h4>Часы по бригадам</h4><p class="d">В выборке · справа доля от максимума</p>';
+  for(var k=0;k<CFG.crews.length;k++){
+    var cr=CFG.crews[k], m=byCrew[cr.id]||0;
+    h+='<div class="brow"><span class="bl">'+esc(cr.name)+'</span><span class="btr"><span class="bfl" style="width:'+
+      clamp(m/maxC*100,2,100)+'%;background:'+cr.color+'"><span>'+n1.format(m/60)+'</span></span></span>'+
+      '<span class="bv" style="color:'+cr.color+'">'+Math.round(m/maxC*100)+'%</span></div>';
+  }
+  h+='</div>';
+  var maxT=1; for(var t in byType) maxT=Math.max(maxT,byType[t]);
+  h+='<div class="card"><h4>Часы по типам работ</h4><p class="d">Что съедает время</p>';
+  for(var q=0;q<CFG.types.length;q++){
+    var ty=CFG.types[q], mm=byType[ty.id]||0;
+    h+='<div class="brow"><span class="bl">'+esc(ty.name)+'</span><span class="btr"><span class="bfl" style="width:'+
+      clamp(mm/maxT*100,2,100)+'%;background:'+ty.color+'"><span>'+n1.format(mm/60)+'</span></span></span>'+
+      '<span class="bv" style="color:'+ty.color+'">'+(mins?Math.round(mm/mins*100):0)+'%</span></div>';
+  }
+  h+='</div>';
+  var maxW=Math.max.apply(null,byWd.concat([1]));
+  var WN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  h+='<div class="card"><h4>Загрузка по дням недели</h4><p class="d">Где пик, где простой</p>';
+  for(var w=0;w<7;w++){
+    var col=w>=5?'var(--or)':'var(--am)';
+    h+='<div class="brow"><span class="bl">'+WDF[w]+'</span><span class="btr"><span class="bfl" style="width:'+
+      clamp(byWd[w]/maxW*100,2,100)+'%;background:'+col+'"><span>'+n1.format(byWd[w]/60)+'</span></span></span>'+
+      '<span class="bv">'+Math.round(byWd[w]/maxW*100)+'%</span></div>';
+  }
+  h+='</div>';
+  var cities=Object.keys(byCity).sort(function(a,b){ return byCity[b]-byCity[a]; }).slice(0,8);
+  var maxCity=1; for(var z=0;z<cities.length;z++) maxCity=Math.max(maxCity,byCity[cities[z]]);
+  h+='<div class="card"><h4>География выездов</h4><p class="d">Куда ездим чаще</p>';
+  for(var y=0;y<cities.length;y++){
+    var cc=SWATCH[y%SWATCH.length];
+    h+='<div class="brow"><span class="bl">'+esc(cities[y])+'</span><span class="btr"><span class="bfl" style="width:'+
+      clamp(byCity[cities[y]]/maxCity*100,3,100)+'%;background:'+cc+'"><span>'+byCity[cities[y]]+'</span></span></span>'+
+      '<span class="bv" style="color:'+cc+'">'+Math.round(byCity[cities[y]]/list.length*100)+'%</span></div>';
+  }
+  h+='</div>';
+  h+='<div class="card"><h4>Итоги выборки</h4><p class="d">'+list.length+' выездов · '+hrs(mins)+'</p>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--gr)">'+done+'</div><small class="dim">выполнено</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--rd)">'+failed+'</div><small class="dim">сорвано</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--am)">'+(list.length-done-failed)+'</div><small class="dim">в работе</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--cy)">'+(list.length?Math.round(done/list.length*100):0)+'%</div><small class="dim">доля выполнения</small></div></div>'+
+    '</div></div>';
+  return h;
+}
+
+/* ═════ пульт ═════ */
+function renderDock(){
+  var cf=conflicts(), list=filtered(), mins=0;
+  for(var i=0;i<list.length;i++) mins+=list[i].dur;
+  var h='<div class="dg"><h5>'+ic('cal','width:11px;height:11px')+'Горизонт и дата</h5><div class="dgrid">'+
+    '<div class="df" style="grid-column:1/-1"><label>Дата</label><input type="date" data-view="date" value="'+V().date+'"></div>'+
+    '<div class="df"><label>Шаг сетки</label><select data-par="step">'+
+    [15,30,60].map(function(s){ return '<option value="'+s+'"'+(P().step===s?' selected':'')+'>'+s+' мин</option>'; }).join('')+'</select></div>'+
+    '<div class="df"><label>Плотность</label><select data-view="density">'+
+    '<option value="cozy"'+(V().density==='cozy'?' selected':'')+'>Комфорт</option>'+
+    '<option value="compact"'+(V().density==='compact'?' selected':'')+'>Компакт</option></select></div>'+
+    '</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
+    '<button class="tgl'+(V().weekends?' on':'')+'" data-vt="weekends"><span class="sw"></span>Выходные</button>'+
+    '<button class="tgl'+(V().showDone?' on':'')+'" data-vt="showDone"><span class="sw"></span>Выполненные</button>'+
+    '<button class="tgl'+(V().labels?' on':'')+'" data-vt="labels"><span class="sw"></span>Подписи</button>'+
+    '</div></div>';
+  h+='<div class="dg"><h5>'+ic('clock','width:11px;height:11px')+'Рабочий день</h5><div class="dgrid">'+
+    '<div class="df"><label>Начало</label><input type="time" data-par="dayFrom" value="'+hm(P().dayFrom)+'" step="900"></div>'+
+    '<div class="df"><label>Конец</label><input type="time" data-par="dayTo" value="'+hm(P().dayTo)+'" step="900"></div>'+
+    '</div>'+
+    '<div class="df" style="margin-top:6px"><label>Высота часа · '+P().hourH+' px</label>'+
+    '<input type="range" class="sld" data-par="hourH" min="28" max="140" step="2" value="'+P().hourH+'"></div>'+
+    '<div class="df" style="margin-top:6px"><label>Буфер между адресами · '+P().buffer+' мин</label>'+
+    '<input type="range" class="sld" data-par="buffer" min="0" max="180" step="5" value="'+P().buffer+'"></div>'+
+    '<div class="df" style="margin-top:6px"><label>Скорость по городу · '+P().speed+' км/ч</label>'+
+    '<input type="range" class="sld" data-par="speed" min="10" max="90" step="5" value="'+P().speed+'"></div>'+
+    '<div class="df" style="margin-top:6px"><label>Порог перегруза · '+P().capWarn+'%</label>'+
+    '<input type="range" class="sld" data-par="capWarn" min="50" max="130" step="5" value="'+P().capWarn+'"></div>'+
+    '</div>';
+  h+='<div class="dg"><h5>'+ic('eye','width:11px;height:11px')+'Показ на доске</h5>'+
+    '<div style="display:flex;gap:5px;flex-wrap:wrap">'+
+    '<button class="tgl'+(V().heat?' on':'')+'" data-vt="heat"><span class="sw"></span>Теплозагрузка</button>'+
+    '<button class="tgl'+(V().conflicts?' on':'')+'" data-vt="conflicts"><span class="sw"></span>Конфликты</button>'+
+    '<button class="tgl'+(V().routes?' on':'')+'" data-vt="routes"><span class="sw"></span>Переезды</button>'+
+    '<button class="tgl'+(P().autoSlot?' on':'')+'" data-par="autoSlot"><span class="sw"></span>Автоподбор</button>'+
+    '</div>'+
+    '<div class="seg" id="dockColor" style="width:100%;margin-top:7px">'+
+    [['type','Тип'],['crew','Бригада'],['status','Статус']].map(function(x){
+      return '<button data-cb="'+x[0]+'" class="'+(V().colorBy===x[0]?'on':'')+'" style="flex:1">'+x[1]+'</button>';
+    }).join('')+'</div></div>';
+  h+='<div class="dg"><h5>'+ic('palette','width:11px;height:11px')+'Оформление</h5>'+
+    '<div class="df"><label>Оттенок · '+CFG.ui.accent+'°</label><input type="range" class="sld hue" data-ui="accent" min="0" max="359" value="'+CFG.ui.accent+'"></div>'+
+    '<div class="df" style="margin-top:6px"><label>Текст · '+Math.round(CFG.ui.fontScale*100)+'%</label>'+
+    '<input type="range" class="sld" data-ui="fontScale" min="0.85" max="1.2" step="0.01" value="'+CFG.ui.fontScale+'"></div>'+
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
+    '<button class="tgl'+(CFG.ui.motion?' on':'')+'" data-ui="motion"><span class="sw"></span>Анимации</button>'+
+    '<button class="tgl'+(CFG.ui.sound?' on':'')+'" data-ui="sound"><span class="sw"></span>Звук</button>'+
+    '</div></div>';
+  h+='<div class="dg"><h5>'+ic('magic','width:11px;height:11px')+'Действия</h5><div style="display:flex;gap:5px;flex-wrap:wrap">'+
+    '<button class="btn sm gn" id="dkSlot">'+ic('magic')+'Слот</button>'+
+    '<button class="btn sm" id="dkRand">'+ic('rand')+'Случайный день</button>'+
+    '<button class="btn sm" id="dkIcs">'+ic('dl')+'В календарь</button>'+
+    '<button class="btn sm gh" id="dkReset">'+ic('undo')+'Сброс вида</button>'+
+    '</div></div>';
+  $('#dockBody').innerHTML=h;
+  var days=V().hor==='day'?1:V().hor==='week'?(V().weekends?7:5):22, cap=0;
+  for(var c=0;c<CFG.crews.length;c++) if(!S.hidden[CFG.crews[c].id]) cap+=CFG.crews[c].cap*days;
+  $('#dockFoot').innerHTML=
+    '<div class="tr2"><span><i style="background:var(--am)"></i>Выездов</span><b>'+list.length+'</b></div>'+
+    '<div class="tr2"><span><i style="background:var(--cy)"></i>Часов</span><b>'+hrs(mins)+'</b></div>'+
+    '<div class="tr2"><span><i style="background:var(--vi)"></i>Норма</span><b>'+hrs(cap)+'</b></div>'+
+    '<div class="tr2 big"><span><i style="background:'+(cf.list.length?'var(--rd)':'var(--gr)')+'"></i>Конфликтов</span><b style="color:'+(cf.list.length?'var(--rd)':'var(--gr)')+'">'+cf.list.length+'</b></div>'+
+    '<div class="hint">Загрузка '+(cap?Math.round(mins/cap*100):0)+'% · свободных часов '+hrs(Math.max(0,cap-mins))+'</div>'+
+    '<div style="display:flex;gap:5px;margin-top:8px">'+
+    '<button class="btn sm" data-view="routes" style="flex:1">'+ic('route')+'Маршруты</button>'+
+    '<button class="btn sm pri" id="dkAdd" style="flex:1">'+ic('plus')+'Выезд</button></div>';
+}
+function renderBulk(){
+  var n=S.selN, b=$('#bulk');
+  b.classList.toggle('show',n>0);
+  if(!n){ b.innerHTML=''; return; }
+  b.innerHTML='<div class="n">'+ic('check','width:15px;height:15px;color:var(--am)')+'<b>'+n+'</b> '+plural(n,['выезд','выезда','выездов'])+'</div>'+
+    '<button class="btn sm" data-bk="move">'+ic('cal')+'Перенести</button>'+
+    '<button class="btn sm" data-bk="crew">'+ic('users')+'Бригада</button>'+
+    '<button class="btn sm" data-bk="status">'+ic('check2')+'Статус</button>'+
+    '<button class="btn sm gn" data-bk="ics">'+ic('dl')+'В календарь</button>'+
+    '<button class="btn sm dg" data-bk="del">'+ic('trash')+'Удалить</button>'+
+    '<button class="btn sm gh" data-bk="clear">'+ic('close')+'Снять</button>';
+}
+function renderMob(){
+  var M=[['week','Неделя','week'],['day','День','day'],['routes','Маршрут','route'],['check','Проверка','warn']];
+  var h='';
+  for(var i=0;i<M.length;i++)
+    h+='<button data-view="'+M[i][0]+'" class="'+(S.view===M[i][0]?'on':'')+'">'+ic(M[i][2])+M[i][1]+'</button>';
+  h+='<button id="mobMenu">'+ic('menu')+'Меню</button>';
+  $('#mobnav').innerHTML=h;
+  var mm=$('#mobMenu');
+  if(mm) mm.onclick=function(){ var on=$('#rail').classList.toggle('show'); $('#scrim').classList.toggle('show',on); };
+}
+
+/* ═════ перетаскивание ═════ */
+var DR={active:false,id:null,mode:null,ghost:null,sx:0,sy:0,ox:0,oy:0,orig:null,target:null};
+function dragStart(e,el,mode){
+  var id=el.getAttribute('data-vid'); if(!id) return;
+  var v=visitById(id); if(!v) return;
+  DR.id=id; DR.mode=mode; DR.sx=e.clientX; DR.sy=e.clientY; DR.active=false;
+  DR.orig={date:v.date,start:v.start,dur:v.dur,crewId:v.crewId};
+  var r=el.getBoundingClientRect();
+  DR.ox=e.clientX-r.left; DR.oy=e.clientY-r.top; DR.w=r.width; DR.h=r.height;
+  DR.el=el;
+  try{ el.setPointerCapture(e.pointerId); }catch(x){}
+}
+function dragMove(e){
+  if(!DR.id) return;
+  var dx=e.clientX-DR.sx, dy=e.clientY-DR.sy;
+  if(!DR.active){
+    if(Math.abs(dx)<5&&Math.abs(dy)<5) return;
+    DR.active=true;
+    DR.el.classList.add('dragging');
+    var g=DR.el.cloneNode(true);
+    g.className='ghost';
+    g.style.width=DR.w+'px'; g.style.height=DR.h+'px';
+    g.style.background=getComputedStyle(DR.el).background;
+    g.style.border=getComputedStyle(DR.el).border;
+    g.style.borderLeft='3px solid '+getComputedStyle(DR.el).getPropertyValue('--vc');
+    g.style.padding='6px 7px';
+    document.body.appendChild(g);
+    DR.ghost=g;
+    sfx('tick');
+  }
+  if(DR.ghost){
+    DR.ghost.style.left=(e.clientX-DR.ox)+'px';
+    DR.ghost.style.top=(e.clientY-DR.oy)+'px';
+  }
+  if(DR.mode==='resize'){
+    var v=visitById(DR.id);
+    var delta=Math.round((dx/P().hourH*60)/P().step)*P().step;
+    var nd=clamp(DR.orig.dur+delta,P().step,720);
+    if(v.dur!==nd){ v.dur=nd; guard('панель',renderPane); }
+    return;
+  }
+  if(DR.ghost) DR.ghost.style.display='none';
+  var under=document.elementFromPoint(e.clientX,e.clientY);
+  if(DR.ghost) DR.ghost.style.display='';
+  $$('.wcell.drop,.dtrack.drop,.mcell.drop').forEach(function(x){ x.classList.remove('drop'); });
+  DR.target=null;
+  if(!under) return;
+  var cell=under.closest('[data-cell]');
+  var track=under.closest('[data-track]');
+  var mc=under.closest('[data-mcell]');
+  if(cell){ cell.classList.add('drop'); DR.target={kind:'cell',key:cell.getAttribute('data-cell')}; }
+  else if(track){
+    track.classList.add('drop');
+    var r=track.getBoundingClientRect();
+    var mins=P().dayFrom+Math.round(((e.clientX-r.left-DR.ox+DR.w/2)/P().hourH*60)/P().step)*P().step;
+    DR.target={kind:'track',key:track.getAttribute('data-track'),start:mins};
+  }
+  else if(mc){ mc.classList.add('drop'); DR.target={kind:'mcell',key:mc.getAttribute('data-mcell')}; }
+}
+function dragEnd(){
+  if(!DR.id) return;
+  var v=visitById(DR.id), moved=false;
+  if(DR.ghost&&DR.ghost.parentNode) DR.ghost.parentNode.removeChild(DR.ghost);
+  if(DR.el) DR.el.classList.remove('dragging');
+  $$('.wcell.drop,.dtrack.drop,.mcell.drop').forEach(function(x){ x.classList.remove('drop'); });
+  if(v&&DR.active){
+    if(DR.mode==='resize'){
+      if(v.dur!==DR.orig.dur){
+        snapshot('длительность');
+        logV(v,'edit','Длительность: '+hrs(DR.orig.dur)+' → '+hrs(v.dur));
+        moved=true;
+      }
+    }else if(DR.target){
+      var parts=DR.target.key.split('|');
+      var nd=parts[0], nc=parts[1]||v.crewId;
+      var ns=DR.target.kind==='track'?clamp(DR.target.start,P().dayFrom,P().dayTo-v.dur):v.start;
+      if(DR.target.kind==='mcell') ns=v.start;
+      if(nd!==v.date||nc!==v.crewId||ns!==v.start){
+        snapshot('перенос выезда');
+        var old=fmtDS(v.date)+' '+hm(v.start)+' · '+(crewById(v.crewId)||{}).name;
+        v.date=nd; v.crewId=nc; v.start=ns;
+        logV(v,'move','Перенесён: '+old+' → '+fmtDS(nd)+' '+hm(ns)+' · '+(crewById(nc)||{}).name);
+        moved=true;
+      }
+    }
+  }
+  var wasActive=DR.active, mode=DR.mode;
+  DR.id=null; DR.active=false; DR.ghost=null; DR.el=null; DR.target=null; DR.mode=null;
+  if(moved){
+    save(); renderAll();
+    if(S.drawer) renderDrawer();
+    var cf=conflicts().map[v.id];
+    if(cf&&cf.length){ sfx('warn'); toast('w','Перенесено с конфликтом',cf.join(' · '),{label:'Вернуть',fn:undo}); }
+    else { sfx('place'); toast('o',mode==='resize'?'Длительность изменена':'Выезд перенесён',
+      fmtDS(v.date)+' '+hm(v.start)+' · '+(crewById(v.crewId)||{}).name,{label:'Вернуть',fn:undo}); }
+  }else if(wasActive){ renderAll(); }
+}
+
+/* ═════ шторка ═════ */
+function openDrawer(id){
+  var v=visitById(id); if(!v) return;
+  S.drawer=id; renderDrawer();
+  $('#dw').classList.add('show'); $('#scrim').classList.add('show');
+}
+function closeDrawer(){
+  S.drawer=null;
+  $('#dw').classList.remove('show'); $('#scrim').classList.remove('show');
+  $('#rail').classList.remove('show');
+}
+function renderDrawer(){
+  var v=visitById(S.drawer); if(!v){ closeDrawer(); return; }
+  var t=typeById(v.type), cr=crewById(v.crewId), st=statById(v.status), cf=conflicts().map[v.id];
+  $('#dwh').style.setProperty('--vc',t.color);
+  $('#dwh').innerHTML='<span class="ico" style="width:38px;height:38px;color:'+t.color+';border-color:'+t.color+'">'+ic(t.icon)+'</span>'+
+    '<div class="t"><small>'+esc(t.name)+' · '+esc(st.name)+'</small><h3>'+esc(v.clientName)+'</h3>'+
+    '<div class="a">'+fmtDS(v.date)+' · '+hm(v.start)+'–'+hm(v.start+v.dur)+' · '+esc(cr?cr.name:'—')+'</div></div>'+
+    '<span class="saved" id="svFlag">'+ic('check')+' сохранено</span>'+
+    '<button class="ico" id="dwX" style="width:30px;height:30px">'+ic('close')+'</button>';
+  var h='';
+  if(cf&&cf.length)
+    h+='<div class="note e" style="margin-bottom:12px">'+ic('warn')+'<div><b>'+cf.length+' '+plural(cf.length,['конфликт','конфликта','конфликтов'])+':</b> '+esc(cf.join(' · '))+
+      '<br><button class="btn sm" id="dwSlot" style="margin-top:8px">'+ic('magic')+'Найти свободный слот</button></div></div>';
+  h+='<div class="grp"><h4>Статус</h4><div style="display:flex;gap:5px;flex-wrap:wrap">';
+  for(var s=0;s<CFG.statuses.length;s++){
+    var x=CFG.statuses[s];
+    h+='<button class="btn xs'+(v.status===x.id?' pri':'')+'" data-st="'+x.id+'" style="'+(v.status===x.id?'':'color:'+x.color+';border-color:'+x.color)+'">'+esc(x.name)+'</button>';
+  }
+  h+='</div></div>';
+  h+='<div class="grp"><h4>Клиент и адрес</h4>'+
+    '<div class="f" style="margin-bottom:8px"><label>Клиент / объект</label><select data-vf="addr">';
+  for(var a=0;a<ADDR.length;a++){
+    var ad=ADDR[a], on=ad.clientId===v.clientId&&norm(ad.address)===norm(v.address);
+    h+='<option value="'+a+'"'+(on?' selected':'')+'>'+esc(ad.name)+' — '+esc(ad.address)+'</option>';
+  }
+  h+='</select></div>'+
+    '<div class="note" style="margin-bottom:8px">'+ic('pin')+'<div style="flex:1"><b>'+esc(v.city)+'</b><br>'+esc(v.address)+
+    (v.area?'<br><span class="mono">'+n1.format(v.area)+' м² · '+v.rooms+' '+plural(v.rooms,['комната','комнаты','комнат'])+'</span>':'')+
+    (v.access?'<br><span class="dim">Доступ: '+esc(v.access)+'</span>':'')+'</div></div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+    (v.phone?'<a class="btn sm" href="tel:'+esc(digits(v.phone))+'">'+ic('phone')+fmtPhone(v.phone)+'</a>':'')+
+    (v.phone?'<a class="btn sm gn" href="https://wa.me/'+digits(v.phone)+'?text='+encodeURIComponent(clientText(v))+'" target="_blank" rel="noopener">'+ic('wa')+'Напомнить</a>':'')+
+    '<a class="btn sm" href="https://yandex.ru/maps/?text='+encodeURIComponent(v.city+', '+v.address)+'" target="_blank" rel="noopener">'+ic('pin')+'Карта</a>'+
+    '<button class="btn sm" data-copy="'+esc(v.city+', '+v.address)+'">'+ic('copy')+'Адрес</button>'+
+    '</div></div>';
+  h+='<div class="grp"><h4>Время и бригада</h4><div class="g2">'+
+    '<div class="f"><label>Тип работы</label><select data-vf="type">';
+  for(var y=0;y<CFG.types.length;y++) h+='<option value="'+CFG.types[y].id+'"'+(v.type===CFG.types[y].id?' selected':'')+'>'+esc(CFG.types[y].name)+'</option>';
+  h+='</select></div><div class="f"><label>Бригада</label><select data-vf="crewId">';
+  for(var c=0;c<CFG.crews.length;c++){
+    var cc=CFG.crews[c], warn=cc.skills.indexOf(t.skill)<0?' ⚠':'';
+    h+='<option value="'+cc.id+'"'+(v.crewId===cc.id?' selected':'')+'>'+esc(cc.name)+warn+'</option>';
+  }
+  h+='</select></div></div><div class="g3" style="margin-top:8px">'+
+    '<div class="f"><label>Дата</label><input type="date" data-vf="date" value="'+v.date+'"></div>'+
+    '<div class="f"><label>Начало</label><input type="time" data-vf="start" value="'+hm(v.start)+'" step="'+(P().step*60)+'"></div>'+
+    '<div class="f"><label>Длит., мин</label><input type="number" data-vf="dur" min="15" step="15" value="'+v.dur+'"></div>'+
+    '</div><div class="hint">Загрузка бригады в этот день: '+hrs(loadMin(v.date,v.crewId))+' из '+hrs(cr?cr.cap:480)+'</div></div>';
+  h+='<div class="grp"><h4>Заказ и заметки</h4><div class="g2">'+
+    '<div class="f"><label>Номер заказа</label><input data-vf="orderNo" value="'+esc(v.orderNo||'')+'"></div>'+
+    '<div class="f"><label>Площадь, м²</label><input type="number" data-vf="area" min="0" step="0.1" value="'+nu(v.area)+'"></div></div>'+
+    '<div class="f" style="margin-top:8px"><label>Доступ: домофон, парковка, лифт</label><textarea data-vf="access">'+esc(v.access||'')+'</textarea></div>'+
+    '<div class="f" style="margin-top:8px"><label>Заметка бригаде</label><textarea data-vf="note">'+esc(v.note||'')+'</textarea></div></div>';
+  h+='<div class="grp"><h4>История</h4><div class="tline">';
+  for(var i2=0;i2<Math.min(v.history.length,14);i2++){
+    var ev=v.history[i2];
+    var col=ev.kind==='status'?'var(--gr)':ev.kind==='move'?'var(--am)':ev.kind==='create'?'var(--cy)':'var(--vi)';
+    var d=new Date(ev.at);
+    h+='<div class="tl" style="--tc:'+col+'"><b>'+esc(ev.text)+'</b><small>'+d.getDate()+' '+MONS[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</small></div>';
+  }
+  h+='</div><div style="display:flex;gap:7px;margin-top:8px"><input id="dwNote" placeholder="Запись в историю"><button class="btn sm" id="dwNoteAdd">'+ic('plus')+'</button></div></div>';
+  $('#dwb').innerHTML=h;
+  $('#dwf').innerHTML='<button class="btn sm" id="dwIcs">'+ic('dl')+'В календарь</button>'+
+    '<button class="btn sm" id="dwDup">'+ic('copy')+'Дублировать</button>'+
+    '<button class="btn sm dg" id="dwDel">'+ic('trash')+'Удалить</button>'+
+    '<button class="btn sm pri" id="dwOk" style="margin-left:auto">'+ic('check')+'Готово</button>';
+}
+function clientText(v){
+  var t=typeById(v.type), cr=crewById(v.crewId);
+  return 'Здравствуйте, '+v.clientName+'!\n'+
+    'ТИТАН · натяжные потолки.\n'+
+    t.name+' — '+fmtDS(v.date)+', '+hm(v.start)+'–'+hm(v.start+v.dur)+'.\n'+
+    'Адрес: '+v.city+', '+v.address+'.\n'+
+    (cr?'Мастер: '+cr.name+(cr.phone?', '+fmtPhone(cr.phone):'')+'.\n':'')+
+    'Подтвердите, пожалуйста, что время удобно.';
+}
+function flashSaved(){
+  var f=$('#svFlag'); if(!f) return;
+  f.classList.add('show'); clearTimeout(f._t);
+  f._t=setTimeout(function(){ f.classList.remove('show'); },1300);
+}
+function touchV(){ save(); flashSaved(); guard('панель',renderPane); guard('показатели',renderKPI); guard('пульт',renderDock); guard('меню',renderRail); guard('вкладки',renderTabs); }
+
+/* ═════ тосты и модалки ═════ */
+function toast(kind,title,sub,action){
+  var C={o:'var(--gr)',w:'var(--am)',e:'var(--rd)',i:'var(--sk)'};
+  var I={o:'check',w:'warn',e:'warn',i:'info'};
+  var el=document.createElement('div');
+  el.className='toast'; el.style.setProperty('--c',C[kind]||C.i);
+  el.innerHTML='<span class="ti">'+ic(I[kind]||'info')+'</span><div class="tt"><b>'+esc(title)+'</b>'+
+    (sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+(action?'<button class="ta">'+esc(action.label)+'</button>':'');
+  function rm(){ el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },250); }
+  if(action) el.querySelector('.ta').onclick=function(){ action.fn(); rm(); };
+  var box=$('#toasts'); box.appendChild(el);
+  while(box.children.length>4) box.removeChild(box.firstChild);
+  var t=setTimeout(rm,action?7500:4200);
+  el.addEventListener('mouseenter',function(){ clearTimeout(t); });
+}
+function openModal(h,c){ $('#mc').className='mc '+(c||''); $('#mc').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+
+function visitForm(id,preset){
+  var v=id?visitById(id):null;
+  var p=preset||{};
+  var aIdx=0;
+  if(v){ for(var i=0;i<ADDR.length;i++) if(ADDR[i].clientId===v.clientId&&norm(ADDR[i].address)===norm(v.address)){ aIdx=i; break; } }
+  var h='<div class="mh">'+ic(v?'pen':'plus','width:21px;height:21px;color:var(--am)')+
+    '<div style="flex:1"><h3>'+(v?'Правка выезда':'Новый выезд')+'</h3><p>Клиент, тип работы, дата, время и бригада</p></div>'+
+    '<button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb">'+
+    '<div class="f" style="margin-bottom:8px"><label>Клиент / объект</label><select id="vfAddr">';
+  for(var a=0;a<ADDR.length;a++) h+='<option value="'+a+'"'+(a===aIdx?' selected':'')+'>'+esc(ADDR[a].name)+' — '+esc(ADDR[a].address)+'</option>';
+  h+='</select></div><div class="g2"><div class="f"><label>Тип работы</label><select id="vfType">';
+  for(var t=0;t<CFG.types.length;t++)
+    h+='<option value="'+CFG.types[t].id+'"'+((v?v.type:p.type||'measure')===CFG.types[t].id?' selected':'')+'>'+esc(CFG.types[t].name)+' · '+hrs(CFG.types[t].dur)+'</option>';
+  h+='</select></div><div class="f"><label>Бригада</label><select id="vfCrew">';
+  for(var c=0;c<CFG.crews.length;c++)
+    h+='<option value="'+CFG.crews[c].id+'"'+((v?v.crewId:p.crewId||CFG.crews[0].id)===CFG.crews[c].id?' selected':'')+'>'+esc(CFG.crews[c].name)+'</option>';
+  h+='</select></div></div><div class="g3" style="margin-top:8px">'+
+    '<div class="f"><label>Дата</label><input type="date" id="vfDate" value="'+(v?v.date:p.date||V().date)+'"></div>'+
+    '<div class="f"><label>Начало</label><input type="time" id="vfStart" value="'+hm(v?v.start:p.start!=null?p.start:600)+'" step="'+(P().step*60)+'"></div>'+
+    '<div class="f"><label>Длит., мин</label><input type="number" id="vfDur" min="15" step="15" value="'+(v?v.dur:p.dur||typeById(p.type||'measure').dur)+'"></div></div>'+
+    '<div class="g2" style="margin-top:8px"><div class="f"><label>Номер заказа</label><input id="vfOrder" value="'+esc(v?v.orderNo||'':'')+'" placeholder="26-0042"></div>'+
+    '<div class="f"><label>Статус</label><select id="vfStatus">';
+  for(var s=0;s<CFG.statuses.length;s++)
+    h+='<option value="'+CFG.statuses[s].id+'"'+((v?v.status:'plan')===CFG.statuses[s].id?' selected':'')+'>'+esc(CFG.statuses[s].name)+'</option>';
+  h+='</select></div></div>'+
+    '<div class="f" style="margin-top:8px"><label>Доступ: домофон, парковка, лифт</label><textarea id="vfAccess">'+esc(v?v.access||'':'')+'</textarea></div>'+
+    '<div class="f" style="margin-top:8px"><label>Заметка бригаде</label><textarea id="vfNote">'+esc(v?v.note||'':'')+'</textarea></div>'+
+    '<div id="vfWarn" style="margin-top:11px"></div></div>'+
+    '<div class="mf">'+(!v?'<button class="btn sm gn" id="vfSlot">'+ic('magic')+'Подобрать слот</button>':'')+
+    '<button class="btn" data-close style="margin-left:auto">Отмена</button>'+
+    '<button class="btn pri" id="vfOk">'+ic('check')+(v?'Сохранить':'Создать')+'</button></div>';
+  openModal(h,'md');
+  function check(){
+    var cr=crewById($('#vfCrew').value), ty=typeById($('#vfType').value);
+    var d=$('#vfDate').value, st=toMin($('#vfStart').value), du=nu($('#vfDur').value);
+    var msgs=[];
+    if(cr&&cr.skills.indexOf(ty.skill)<0) msgs.push('У бригады нет навыка «'+ty.name+'»');
+    var lm=loadMin(d,cr?cr.id:'')-(v&&v.date===d&&v.crewId===(cr||{}).id?v.dur:0);
+    if(cr&&lm+du>cr.cap) msgs.push('Перегруз дня: '+hrs(lm+du)+' при норме '+hrs(cr.cap));
+    if(st<P().dayFrom||st+du>P().dayTo) msgs.push('Вне рабочего окна '+hm(P().dayFrom)+'–'+hm(P().dayTo));
+    var busy=dayVisits(d,cr?cr.id:'');
+    for(var i=0;i<busy.length;i++){
+      if(v&&busy[i].id===v.id) continue;
+      if(st<busy[i].start+busy[i].dur&&st+du>busy[i].start) msgs.push('Пересечение с «'+busy[i].clientName+'» '+hm(busy[i].start));
+    }
+    $('#vfWarn').innerHTML=msgs.length
+      ? '<div class="note w">'+ic('warn')+'<div>'+esc(msgs.join(' · '))+'. Создать всё равно можно — конфликт подсветится.</div></div>'
+      : '<div class="note o">'+ic('check')+'<div>Слот свободен, бригада умеет, в норму укладывается.</div></div>';
+  }
+  ['#vfCrew','#vfType','#vfDate','#vfStart','#vfDur'].forEach(function(s){ var e=$(s); if(e) e.onchange=check; });
+  $('#vfType').onchange=function(){ $('#vfDur').value=typeById($('#vfType').value).dur; check(); };
+  check();
+  if(!v) $('#vfSlot').onclick=function(){
+    closeModal();
+    slotModal($('#vfType')?$('#vfType').value:'measure',nu($('#vfDur')?$('#vfDur').value:60));
+  };
+  $('#vfOk').onclick=function(){
+    var ad=ADDR[nu($('#vfAddr').value)]||ADDR[0];
+    var vals={clientId:ad.clientId,clientName:ad.name,phone:ad.phone,city:ad.city,address:ad.address,
+      area:ad.area,rooms:ad.rooms,access:$('#vfAccess').value,note:$('#vfNote').value,
+      type:$('#vfType').value,crewId:$('#vfCrew').value,date:$('#vfDate').value,
+      start:toMin($('#vfStart').value),dur:nu($('#vfDur').value)||60,status:$('#vfStatus').value,orderNo:$('#vfOrder').value.trim()};
+    if(!parseISO(vals.date)){ toast('w','Укажи дату',''); return; }
+    snapshot(v?'правка выезда':'новый выезд');
+    if(v){ Object.assign(v,vals); logV(v,'edit','Данные выезда обновлены'); sfx('ok');
+      save(); closeModal(); renderAll(); if(S.drawer===v.id) renderDrawer();
+      toast('o','Выезд обновлён',v.clientName,{label:'Вернуть',fn:undo});
+    }else{
+      var nv=Object.assign({id:uid('v'),created:Date.now(),updated:Date.now(),
+        history:[{at:Date.now(),kind:'create',text:'Выезд создан'}]},vals);
+      VISITS.push(nv); normVisits(); sfx('ok');
+      V().date=nv.date; save(); closeModal(); renderAll(); openDrawer(nv.id);
+      toast('o','Выезд создан',nv.clientName+' · '+fmtDS(nv.date)+' '+hm(nv.start),{label:'Вернуть',fn:undo});
+    }
+  };
+}
+function slotModal(typeId,dur){
+  var t=typeById(typeId), d=dur||t.dur;
+  var slots=bestSlots(t.id,d,12);
+  var h='<div class="mh">'+ic('magic','width:21px;height:21px;color:var(--gr)')+
+    '<div style="flex:1"><h3>Свободные слоты</h3><p>'+esc(t.name)+' · '+hrs(d)+' · от '+fmtD(V().date)+'</p></div>'+
+    '<button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb">';
+  if(!slots.length){
+    h+='<div class="note w">'+ic('warn')+'<div>В ближайшие 12 дней нет свободного окна под '+hrs(d)+
+      '. Увеличь рабочий день, сними выходные-фильтр или добавь бригаду с навыком «'+esc(t.name)+'».</div></div>';
+  }else{
+    h+='<div class="note o" style="margin-bottom:11px">'+ic('check')+'<div>Найдено '+slots.length+' окон. Нажми — откроется форма с уже подставленным временем.</div></div>';
+    for(var i=0;i<slots.length;i++){
+      var s=slots[i];
+      h+='<div class="slot" data-slot="'+s.date+'|'+s.crewId+'|'+s.start+'"><span class="sd">'+fmtDS(s.date)+'</span>'+
+        '<span class="st2">'+hm(s.start)+'–'+hm(s.start+d)+'</span>'+
+        '<span class="sn">'+esc(s.crew.name)+' · загрузка '+hrs(loadMin(s.date,s.crewId))+' / '+hrs(s.crew.cap)+'</span>'+ic('chev','width:13px;height:13px;color:var(--t3)')+'</div>';
+    }
+  }
+  h+='</div><div class="mf"><button class="btn" data-close style="margin-left:auto">Закрыть</button></div>';
+  openModal(h,'md');
+  var box=$('#mc').querySelector('.mb');
+  box.onclick=function(e){
+    var s=e.target.closest('[data-slot]'); if(!s) return;
+    var p=s.getAttribute('data-slot').split('|');
+    closeModal();
+    visitForm(null,{type:t.id,dur:d,date:p[0],crewId:p[1],start:nu(p[2])});
+  };
+}
+function bulkModal(kind){
+  var ids=selIds(); if(!ids.length) return;
+  if(kind==='move'){
+    openModal('<div class="mh">'+ic('cal','width:21px;height:21px;color:var(--am)')+'<div style="flex:1"><h3>Перенести '+ids.length+' выездов</h3><p>Дата сдвинется, время останется</p></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div>'+
+      '<div class="mb"><div class="g2"><div class="f"><label>Новая дата</label><input type="date" id="bmDate" value="'+V().date+'"></div>'+
+      '<div class="f"><label>Или сдвиг, дней</label><input type="number" id="bmShift" value="0" step="1"></div></div>'+
+      '<div class="hint">Если задан сдвиг — он применяется к каждому выезду от его текущей даты. Иначе все переезжают на указанную дату.</div></div>'+
+      '<div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn pri" id="bmOk">'+ic('check')+'Перенести</button></div>','sm');
+    $('#bmOk').onclick=function(){
+      var d=$('#bmDate').value, sh=nu($('#bmShift').value);
+      snapshot('массовый перенос');
+      for(var i=0;i<ids.length;i++){
+        var v=visitById(ids[i]); if(!v) continue;
+        var nd=sh?addD(v.date,sh):d;
+        if(!parseISO(nd)) continue;
+        var old=fmtDS(v.date); v.date=nd;
+        logV(v,'move','Перенесён: '+old+' → '+fmtDS(nd));
+      }
+      save(); closeModal(); clearSel(); renderAll(); sfx('place');
+      toast('o','Перенесено',ids.length+' выездов',{label:'Вернуть',fn:undo});
+    };
+    return;
+  }
+  if(kind==='crew'){
+    var h='<div class="mh">'+ic('users','width:21px;height:21px;color:var(--cy)')+'<div style="flex:1"><h3>Сменить бригаду</h3><p>'+ids.length+' выездов</p></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb"><div class="f"><label>Бригада</label><select id="bmCrew">';
+    for(var c=0;c<CFG.crews.length;c++) h+='<option value="'+CFG.crews[c].id+'">'+esc(CFG.crews[c].name)+'</option>';
+    h+='</select></div></div><div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn pri" id="bmOk">'+ic('check')+'Назначить</button></div>';
+    openModal(h,'sm');
+    $('#bmOk').onclick=function(){
+      var cid=$('#bmCrew').value;
+      snapshot('смена бригады');
+      for(var i=0;i<ids.length;i++){
+        var v=visitById(ids[i]); if(!v) continue;
+        v.crewId=cid; logV(v,'move','Бригада → '+(crewById(cid)||{}).name);
+      }
+      save(); closeModal(); clearSel(); renderAll(); sfx('place');
+      toast('o','Бригада назначена',ids.length+' выездов',{label:'Вернуть',fn:undo});
+    };
+    return;
+  }
+  if(kind==='status'){
+    var h2='<div class="mh">'+ic('check2','width:21px;height:21px;color:var(--gr)')+'<div style="flex:1"><h3>Сменить статус</h3><p>'+ids.length+' выездов</p></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb"><div style="display:flex;gap:6px;flex-wrap:wrap">';
+    for(var s=0;s<CFG.statuses.length;s++)
+      h2+='<button class="btn sm" data-bs="'+CFG.statuses[s].id+'" style="color:'+CFG.statuses[s].color+';border-color:'+CFG.statuses[s].color+'">'+esc(CFG.statuses[s].name)+'</button>';
+    h2+='</div></div><div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button></div>';
+    openModal(h2,'sm');
+    $('#mc').querySelector('.mb').onclick=function(e){
+      var b=e.target.closest('[data-bs]'); if(!b) return;
+      var sid=b.getAttribute('data-bs');
+      snapshot('массовый статус');
+      for(var i=0;i<ids.length;i++){
+        var v=visitById(ids[i]); if(!v) continue;
+        v.status=sid; logV(v,'status','Статус → '+statById(sid).name);
+      }
+      save(); closeModal(); clearSel(); renderAll(); sfx('ok');
+      toast('o','Статус изменён',ids.length+' выездов',{label:'Вернуть',fn:undo});
+    };
+  }
+}
+function deleteSel(){
+  var ids=selIds(); if(!ids.length) return;
+  openModal('<div class="mh">'+ic('trash','width:21px;height:21px;color:var(--rd)')+'<div style="flex:1"><h3>Удалить '+ids.length+' выездов?</h3></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div>'+
+    '<div class="mb"><div class="note w">'+ic('warn')+'<div>Клиенты и заказы не тронутся. Отменяется кнопкой «Вернуть» или Ctrl+Z.</div></div></div>'+
+    '<div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn dg" id="dlOk">'+ic('trash')+'Удалить</button></div>','sm');
+  $('#dlOk').onclick=function(){
+    snapshot('удаление выездов');
+    var keep=[];
+    for(var i=0;i<VISITS.length;i++) if(ids.indexOf(VISITS[i].id)<0) keep.push(VISITS[i]);
+    VISITS=keep; clearSel(); closeDrawer(); save(); closeModal(); renderAll(); sfx('del');
+    toast('o','Удалено',ids.length+' выездов',{label:'Вернуть',fn:undo});
+  };
+}
+function autoFix(){
+  snapshot('разведение пересечений');
+  var moved=0;
+  for(var d=0;d<14;d++){
+    var cf=conflicts();
+    var bad=cf.list.filter(function(x){ return x.k==='overlap'||x.k==='travel'; });
+    if(!bad.length) break;
+    var v=visitById(bad[0].id); if(!v) break;
+    var slots=freeSlots(v.date,v.type,v.dur,v.crewId);
+    var found=null;
+    for(var i=0;i<slots.length;i++){
+      var s=slots[i], ok=true;
+      var busy=dayVisits(s.date,s.crewId);
+      for(var j=0;j<busy.length;j++){
+        if(busy[j].id===v.id) continue;
+        var need=travelMin(busy[j].city,v.city)+P().buffer;
+        if(s.start<busy[j].start+busy[j].dur+need&&s.start+v.dur+need>busy[j].start){ ok=false; break; }
+      }
+      if(ok){ found=s; break; }
+    }
+    if(!found){
+      var alt=bestSlots(v.type,v.dur,10);
+      if(alt.length) found=alt[0];
+    }
+    if(!found) break;
+    var old=fmtDS(v.date)+' '+hm(v.start);
+    v.date=found.date; v.start=found.start; v.crewId=found.crewId;
+    logV(v,'move','Авторазведение: '+old+' → '+fmtDS(v.date)+' '+hm(v.start));
+    moved++;
+    if(moved>40) break;
+  }
+  save(); renderAll(); sfx(moved?'ok':'warn');
+  toast(moved?'o':'w',moved?'Разведено '+moved:'Не удалось развести',
+    moved?'пересечения убраны':'нет свободных окон — расширь рабочий день',{label:'Вернуть',fn:undo});
+}
+function saveViewModal(){
+  openModal('<div class="mh">'+ic('star','width:21px;height:21px;color:var(--vi)')+'<div style="flex:1"><h3>Сохранить вид</h3><p>Фильтры, горизонт и дата</p></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div>'+
+    '<div class="mb"><div class="f"><label>Название</label><input id="svN" placeholder="Монтажи недели · бригада А"></div></div>'+
+    '<div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn pri" id="svOk">'+ic('check')+'Сохранить</button></div>','sm');
+  $('#svN').focus();
+  $('#svOk').onclick=function(){
+    var n=$('#svN').value.trim()||('Вид '+(S.views.length+1));
+    S.views.push({id:uid('sv'),name:n,f:JSON.parse(JSON.stringify(S.f)),sort:S.sort,view:S.view,hor:V().hor,date:V().date});
+    save(); closeModal(); renderRail(); toast('o','Вид сохранён',n);
+  };
+}
+
+/* ═════ настройки ═════ */
+var SET_TABS=[{id:'crews',n:'Бригады'},{id:'types',n:'Типы работ'},{id:'statuses',n:'Статусы'},{id:'addr',n:'Адреса'},{id:'data',n:'Данные'}];
+function openSettings(tab){ S.setTab=tab||S.setTab; renderSettings(); }
+function renderSettings(){
+  var h='<div class="mh">'+ic('gear','width:21px;height:21px;color:var(--vi)')+
+    '<div style="flex:1"><h3>Настройки графика</h3><p>Бригады и навыки, типы работ, статусы, адреса, данные</p></div>'+
+    '<button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb"><div class="stabs">';
+  for(var i=0;i<SET_TABS.length;i++)
+    h+='<button data-st="'+SET_TABS[i].id+'" class="'+(S.setTab===SET_TABS[i].id?'on':'')+'">'+esc(SET_TABS[i].n)+'</button>';
+  h+='</div><div id="stBody">'+settingsBody()+'</div></div>'+
+    '<div class="mf"><button class="btn sm" id="stUndo">'+ic('undo')+'Отменить</button>'+
+    '<button class="btn pri" data-close style="margin-left:auto">'+ic('check')+'Готово</button></div>';
+  openModal(h,'md');
+  $('#stUndo').onclick=undo;
+  $('#mc').querySelector('.stabs').onclick=function(e){
+    var b=e.target.closest('[data-st]'); if(!b) return;
+    S.setTab=b.getAttribute('data-st'); renderSettings();
+  };
+  bindSettings();
+}
+function settingsBody(){
+  if(S.setTab==='types') return setTypes();
+  if(S.setTab==='statuses') return setStatuses();
+  if(S.setTab==='addr') return setAddr();
+  if(S.setTab==='data') return setData();
+  return setCrews();
+}
+function setCrews(){
+  var SK=CFG.types.map(function(t){ return {id:t.skill,name:t.name}; });
+  var uniq=[], seen={};
+  for(var i=0;i<SK.length;i++) if(!seen[SK[i].id]){ seen[SK[i].id]=1; uniq.push(SK[i]); }
+  var h='<p class="d" style="font-size:12px;color:var(--t3);margin-bottom:11px">Норма часов в день, цвет и навыки. Без навыка выезд подсветится конфликтом.</p>'+
+    '<div style="display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap">'+
+    '<button class="btn sm pri" id="crAdd">'+ic('plus')+'Бригада</button>'+
+    '<button class="btn sm gh" id="crReset">'+ic('undo')+'Стандартные</button></div>';
+  for(var c=0;c<CFG.crews.length;c++){
+    var cr=CFG.crews[c];
+    h+='<div class="rc" style="--sw:'+cr.color+';align-items:flex-start">'+
+      '<button class="sw2" data-crc="'+cr.id+'"></button>'+
+      '<div style="flex:1;min-width:170px">'+
+      '<input data-crn="'+cr.id+'" value="'+esc(cr.name)+'" style="height:30px;font-weight:700;font-size:12.5px;padding-top:0;padding-bottom:0">'+
+      '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center">'+
+      '<label style="font-size:10px;color:var(--t3);font-weight:800">НОРМА, Ч</label>'+
+      '<input type="number" data-crcap="'+cr.id+'" value="'+(cr.cap/60)+'" min="1" max="16" step="0.5" style="width:64px;height:28px;padding-top:0;padding-bottom:0">'+
+      '<input data-crph="'+cr.id+'" value="'+esc(cr.phone||'')+'" placeholder="телефон" style="width:132px;height:28px;padding-top:0;padding-bottom:0;font-family:var(--fm);font-size:11.5px">'+
+      '</div><div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap">';
+    for(var s=0;s<uniq.length;s++){
+      var on=cr.skills.indexOf(uniq[s].id)>=0;
+      h+='<button class="btn xs'+(on?' pri':'')+'" data-crsk="'+cr.id+'|'+uniq[s].id+'">'+esc(uniq[s].name)+'</button>';
+    }
+    h+='</div></div><button class="btn xs dg" data-crdel="'+cr.id+'"'+(CFG.crews.length<2?' disabled':'')+'>'+ic('trash')+'</button></div>';
+  }
+  return h;
+}
+function setTypes(){
+  var h='<p class="d" style="font-size:12px;color:var(--t3);margin-bottom:11px">Название, цвет, длительность по умолчанию и требуемый навык.</p>';
+  for(var i=0;i<CFG.types.length;i++){
+    var t=CFG.types[i];
+    h+='<div class="rc" style="--sw:'+t.color+'">'+
+      '<button class="sw2" data-tyc="'+t.id+'"></button>'+
+      '<span class="rcn"><input data-tyn="'+t.id+'" value="'+esc(t.name)+'"></span>'+
+      '<input type="number" data-tyd="'+t.id+'" value="'+t.dur+'" min="15" step="15" style="width:76px;height:30px;padding-top:0;padding-bottom:0" title="минут по умолчанию">'+
+      '<span class="rcn2">'+hrs(t.dur)+'</span></div>';
+  }
+  return h;
+}
+function setStatuses(){
+  var h='<p class="d" style="font-size:12px;color:var(--t3);margin-bottom:11px">Названия и цвета этапов выезда.</p>';
+  for(var i=0;i<CFG.statuses.length;i++){
+    var s=CFG.statuses[i], n=0;
+    for(var j=0;j<VISITS.length;j++) if(VISITS[j].status===s.id) n++;
+    h+='<div class="rc" style="--sw:'+s.color+'"><button class="sw2" data-stc="'+s.id+'"></button>'+
+      '<span class="rcn"><input data-stn="'+s.id+'" value="'+esc(s.name)+'"></span><span class="rcn2">'+n+'</span></div>';
+  }
+  return h;
+}
+function setAddr(){
+  var name=addrSource==='clients'?'Клиенты из этого браузера':'Демо-адреса';
+  var col=addrSource==='clients'?'var(--gr)':'var(--am)';
+  var h='<div class="note" style="margin-bottom:11px">'+ic('info')+'<div>Адреса читаются из модуля «Клиенты и объекты». График не хранит клиентов — только ссылку и снимок адреса в выезде.</div></div>'+
+    '<div class="card"><h4 style="color:'+col+'">'+name+' · '+ADDR.length+' объектов</h4>'+
+    '<p class="d">Подтяни, если добавил или поправил клиентов.</p>'+
+    '<div style="display:flex;gap:7px;flex-wrap:wrap">'+
+    '<button class="btn sm pri" id="adRef">'+ic('undo')+'Подтянуть адреса</button>'+
+    '<a class="btn sm" href="clients-v1.html" target="_blank" rel="noopener">Открыть Клиенты</a>'+
+    '<button class="btn sm gh" id="adDemo">'+ic('home')+'Демо-адреса</button></div></div>'+
+    '<div class="card"><h4>Объекты</h4><p class="d">Первые 30</p><div style="overflow:auto;max-height:280px"><table class="ptbl"><thead><tr><th>Клиент</th><th>Адрес</th><th class="n">м²</th></tr></thead><tbody>';
+  for(var i=0;i<ADDR.length&&i<30;i++)
+    h+='<tr><td>'+esc(ADDR[i].name)+'</td><td>'+esc(ADDR[i].address)+'</td><td class="n">'+(ADDR[i].area?n1.format(ADDR[i].area):'—')+'</td></tr>';
+  h+='</tbody></table></div></div>';
+  return h;
+}
+function setData(){
+  var b=0; try{ b=JSON.stringify(VISITS).length+JSON.stringify(CFG).length; }catch(e){}
+  var cf=conflicts();
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:13px">'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--am)">'+VISITS.length+'</div><small class="dim">выездов</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--cy)">'+CFG.crews.length+'</div><small class="dim">бригад</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:'+(cf.list.length?'var(--rd)':'var(--gr)')+'">'+cf.list.length+'</div><small class="dim">конфликтов</small></div></div>'+
+    '<div class="rc" style="margin:0"><div><div style="font-family:var(--fd);font-size:17px;color:var(--vi)">'+Math.round(b/1024)+'</div><small class="dim">КБ</small></div></div></div>'+
+    '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px">'+
+    '<button class="btn sm pri" id="dIcs">'+ic('dl')+'Календарь .ics</button>'+
+    '<button class="btn sm" id="dCsv">'+ic('dl')+'График CSV</button>'+
+    '<button class="btn sm" id="dBk">'+ic('db')+'Копия</button>'+
+    '<button class="btn sm" id="dRs">'+ic('up')+'Восстановить</button></div>'+
+    '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px">'+
+    '<button class="btn sm" id="dDemo">'+ic('rand')+'Вернуть демо-график</button></div>'+
+    '<div class="note e">'+ic('warn')+'<div style="flex:1">Удалит все выезды. Бригады и настройки останутся. Отменяется кнопкой «Вернуть».<br>'+
+    '<button class="btn sm dg" id="dWipe" style="margin-top:8px">'+ic('trash')+'Очистить график</button></div></div>';
+}
+function bindSettings(){
+  var box=$('#stBody'); if(!box) return;
+  box.addEventListener('change',function(e){
+    var t=e.target, val=t.value;
+    if(t.hasAttribute('data-crn')){ var c=crewById(t.getAttribute('data-crn'));
+      if(!val.trim()){ t.value=c.name; return; }
+      snapshot('имя бригады'); c.name=val.trim(); c.short=val.trim().slice(0,1); save(); renderAll(); renderSettings(); return; }
+    if(t.hasAttribute('data-crcap')){ var c2=crewById(t.getAttribute('data-crcap'));
+      snapshot('норма бригады'); c2.cap=clamp(nu(val)*60,60,960); save(); renderAll(); renderSettings(); return; }
+    if(t.hasAttribute('data-crph')){ var c3=crewById(t.getAttribute('data-crph'));
+      c3.phone=fmtPhone(val); save(); renderSettings(); return; }
+    if(t.hasAttribute('data-tyn')){ var y=typeById(t.getAttribute('data-tyn'));
+      if(!val.trim()){ t.value=y.name; return; }
+      snapshot('имя типа'); y.name=val.trim(); save(); renderAll(); renderSettings(); return; }
+    if(t.hasAttribute('data-tyd')){ var y2=typeById(t.getAttribute('data-tyd'));
+      snapshot('длительность типа'); y2.dur=clamp(nu(val),15,720); save(); renderAll(); renderSettings(); return; }
+    if(t.hasAttribute('data-stn')){ var s=statById(t.getAttribute('data-stn'));
+      if(!val.trim()){ t.value=s.name; return; }
+      snapshot('имя статуса'); s.name=val.trim(); save(); renderAll(); renderSettings(); return; }
+  });
+  box.addEventListener('click',function(e){
+    var t=e.target;
+    var cc=t.closest('[data-crc]');
+    if(cc){ var id=cc.getAttribute('data-crc');
+      pickColor(crewById(id).color,function(col){ snapshot('цвет бригады'); crewById(id).color=col; save(); renderAll(); renderSettings(); }); return; }
+    var tc=t.closest('[data-tyc]');
+    if(tc){ var id2=tc.getAttribute('data-tyc');
+      pickColor(typeById(id2).color,function(col){ snapshot('цвет типа'); typeById(id2).color=col; save(); renderAll(); renderSettings(); }); return; }
+    var sc=t.closest('[data-stc]');
+    if(sc){ var id3=sc.getAttribute('data-stc');
+      pickColor(statById(id3).color,function(col){ snapshot('цвет статуса'); statById(id3).color=col; save(); renderAll(); renderSettings(); }); return; }
+    var sk=t.closest('[data-crsk]');
+    if(sk){ var p=sk.getAttribute('data-crsk').split('|'); var cr=crewById(p[0]);
+      snapshot('навык бригады');
+      var ix=cr.skills.indexOf(p[1]);
+      if(ix>=0) cr.skills.splice(ix,1); else cr.skills.push(p[1]);
+      save(); renderAll(); renderSettings(); return; }
+    if(t.closest('#crAdd')){
+      snapshot('новая бригада');
+      CFG.crews.push({id:'c-'+Math.random().toString(36).slice(2,7),name:'Новая бригада',short:'Н',
+        color:SWATCH[CFG.crews.length%SWATCH.length],cap:480,skills:['install'],phone:'',base:'Москва'});
+      save(); renderAll(); renderSettings(); return; }
+    if(t.closest('#crReset')){
+      snapshot('возврат бригад');
+      CFG.crews=CREWS.map(function(c){ return JSON.parse(JSON.stringify(c)); });
+      normVisits(); save(); renderAll(); renderSettings();
+      toast('o','Бригады возвращены','',{label:'Вернуть',fn:undo}); return; }
+    var cd=t.closest('[data-crdel]');
+    if(cd&&!cd.disabled){
+      var id4=cd.getAttribute('data-crdel'), used=0;
+      for(var i=0;i<VISITS.length;i++) if(VISITS[i].crewId===id4) used++;
+      if(used){ toast('w','Бригада занята',used+' выездов. Сначала переведи их.'); return; }
+      snapshot('удаление бригады');
+      var keep=[]; for(var j=0;j<CFG.crews.length;j++) if(CFG.crews[j].id!==id4) keep.push(CFG.crews[j]);
+      CFG.crews=keep; save(); renderAll(); renderSettings(); return; }
+    if(t.closest('#adRef')){ refreshAddr(); renderSettings(); return; }
+    if(t.closest('#adDemo')){ demoAddresses(); save(); renderAll(); renderSettings(); toast('i','Демо-адреса',ADDR.length+' объектов'); return; }
+    if(t.closest('#dIcs')){ exportICS(filtered().length?filtered():VISITS); return; }
+    if(t.closest('#dCsv')){ exportCSV(filtered().length?filtered():VISITS); return; }
+    if(t.closest('#dBk')){ backupJSON(); return; }
+    if(t.closest('#dRs')){ $('#fJson').click(); return; }
+    if(t.closest('#dDemo')){
+      snapshot('возврат демо'); VISITS=seed(); normVisits(); clearSel(); closeDrawer(); save(); renderAll(); renderSettings();
+      toast('o','Демо-график возвращён','',{label:'Вернуть',fn:undo}); return; }
+    if(t.closest('#dWipe')){
+      snapshot('очистка'); VISITS=[]; clearSel(); closeDrawer(); save(); renderAll(); renderSettings();
+      toast('o','График очищен','',{label:'Вернуть',fn:undo}); return; }
+  });
+}
+function pickColor(cur,cb){
+  var h='<div class="mh">'+ic('palette','width:21px;height:21px;color:var(--vi)')+'<div style="flex:1"><h3>Цвет</h3></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div><div class="mb"><div class="pgrid" id="pcG">';
+  for(var i=0;i<SWATCH.length;i++)
+    h+='<button class="psw'+(String(cur).toLowerCase()===SWATCH[i].toLowerCase()?' on':'')+'" data-c="'+SWATCH[i]+'" style="background:'+SWATCH[i]+'"></button>';
+  h+='</div><div class="f" style="margin-top:14px;max-width:180px"><label>Свой</label><input type="color" id="pcC" value="'+(/^#[0-9a-f]{6}$/i.test(cur)?cur:'#FFB03A')+'"></div></div><div class="mf"><button class="btn" data-close style="margin-left:auto">Закрыть</button></div>';
+  openModal(h,'sm');
+  $('#pcG').onclick=function(e){ var b=e.target.closest('[data-c]'); if(!b) return; closeModal(); cb(b.getAttribute('data-c')); };
+  $('#pcC').onchange=function(e){ closeModal(); cb(e.target.value); };
+}
+
+/* ═════ экспорт ═════ */
+function download(blob,name){
+  var u=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=u; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); if(a.parentNode) a.parentNode.removeChild(a); },400);
+}
+function cell(v){ var s=String(v==null?'':v); return /[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function exportCSV(list){
+  var head=['Дата','День','Начало','Конец','Минут','Тип','Бригада','Клиент','Телефон','Город','Адрес','Статус','Заказ','м²','Заметка'];
+  var lines=[head.join(';')];
+  var sorted=list.slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.start-b.start; });
+  for(var i=0;i<sorted.length;i++){
+    var v=sorted[i], cr=crewById(v.crewId);
+    lines.push([v.date,WD[parseISO(v.date).getDay()],hm(v.start),hm(v.start+v.dur),v.dur,
+      typeById(v.type).name,cr?cr.name:'',v.clientName,fmtPhone(v.phone),v.city,v.address,
+      statById(v.status).name,v.orderNo||'',v.area||'',(v.note||'').replace(/\n/g,' ')].map(cell).join(';'));
+  }
+  download(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'TITAN-grafik.csv');
+  toast('o','График выгружен',sorted.length+' выездов · CSV для Excel');
+}
+function icsEsc(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+function exportICS(list){
+  if(!list.length){ toast('w','Нечего выгружать','Список пуст.'); return; }
+  var now=new Date();
+  var stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+
+    pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TITAN//Schedule//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:ТИТАН · выезды'];
+  var sorted=list.slice().sort(function(a,b){ return a.date.localeCompare(b.date)||a.start-b.start; });
+  for(var i=0;i<sorted.length;i++){
+    var v=sorted[i], t=typeById(v.type), cr=crewById(v.crewId);
+    L.push('BEGIN:VEVENT');
+    L.push('UID:'+v.id+'@titan-schedule');
+    L.push('DTSTAMP:'+stamp);
+    L.push('DTSTART:'+dtStamp(v.date,v.start));
+    L.push('DTEND:'+dtStamp(v.date,v.start+v.dur));
+    L.push('SUMMARY:'+icsEsc(t.name+' · '+v.clientName));
+    L.push('LOCATION:'+icsEsc(v.city+', '+v.address));
+    var desc=[t.name,hrs(v.dur),cr?cr.name:'',v.phone?fmtPhone(v.phone):'',v.orderNo?'заказ '+v.orderNo:'',
+      v.access?'доступ: '+v.access:'',v.note||''].filter(Boolean).join('\n');
+    L.push('DESCRIPTION:'+icsEsc(desc));
+    L.push('STATUS:'+(v.status==='failed'?'CANCELLED':v.status==='done'?'COMPLETED':'CONFIRMED'));
+    L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Выезд через час'),'TRIGGER:-PT1H','END:VALARM');
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  download(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}),'TITAN-vyezdy.ics');
+  toast('o','Календарь готов',sorted.length+' событий · открой .ics на телефоне'); sfx('ok');
+}
+function backupJSON(){
+  var out={app:'titan-schedule',v:1,at:new Date().toISOString(),cfg:CFG,visits:VISITS,views:S.views,
+    addresses:{source:addrSource,items:ADDR}};
+  download(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),
+    'TITAN-grafik-kopiya-'+iso(today())+'.json');
+  toast('o','Копия сохранена','График, бригады и настройки');
+}
+$('#fJson').onchange=function(e){
+  var f=e.target.files[0]; e.target.value=''; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var d=JSON.parse(String(fr.result));
+      if(!d.visits||d.visits.length===undefined) throw new Error('нет выездов');
+      snapshot('восстановление');
+      VISITS=d.visits;
+      if(d.cfg) CFG=d.cfg;
+      if(d.views&&d.views.length!==undefined) S.views=d.views;
+      if(d.addresses&&d.addresses.items&&d.addresses.items.length){ ADDR=d.addresses.items; addrSource=d.addresses.source||'file'; }
+      ensureCfg(); normVisits(); applyTheme(); clearSel(); closeDrawer(); save(); closeModal(); renderAll();
+      toast('o','Восстановлено',VISITS.length+' выездов',{label:'Вернуть',fn:undo});
+    }catch(x){ toast('e','Файл не подходит','Нужна копия графика'); }
+  };
+  fr.readAsText(f,'UTF-8');
+};
+function copyText(t){
+  function fb(){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('o','Скопировано',''); }catch(e){ toast('w','Не удалось скопировать',''); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(function(){ toast('o','Скопировано',''); sfx('tick'); },fb);
+  else fb();
+}
+
+/* ═════ действия ═════ */
+function setView(v){ S.view=v; if(v==='day'||v==='week'||v==='month') V().hor=v==='month'?'month':v; clearSel(); renderAll(); $('#work').scrollTop=0; }
+function setHor(h){ V().hor=h; S.view=h; clearSel(); save(); renderAll(); }
+function shiftDate(n){
+  var h=V().hor;
+  V().date=h==='day'?addD(V().date,n):h==='week'?addD(V().date,7*n):
+    iso(new Date(parseISO(V().date).getFullYear(),parseISO(V().date).getMonth()+n,1));
+  save(); renderAll(); sfx('tick');
+}
+function resetFilters(){ S.f=blankF(); S.hidden={}; S.hiddenTypes={}; clearSel(); renderAll(); }
+function randomDay(){
+  snapshot('случайный день');
+  var base=V().date, n=0;
+  for(var i=0;i<6;i++){
+    var slots=bestSlots(CFG.types[Math.floor(Math.random()*CFG.types.length)].id,60,7);
+    if(!slots.length) break;
+    var s=slots[Math.floor(Math.random()*Math.min(slots.length,8))];
+    var ad=ADDR[Math.floor(Math.random()*ADDR.length)];
+    var t=typeById(CFG.types.filter(function(x){ return s.crew.skills.indexOf(x.skill)>=0; })[0].id);
+    VISITS.push({id:uid('v'),clientId:ad.clientId,clientName:ad.name,phone:ad.phone,city:ad.city,address:ad.address,
+      area:ad.area,rooms:ad.rooms,access:ad.access||'',note:'',orderNo:'',type:t.id,date:s.date,start:s.start,
+      dur:t.dur,crewId:s.crewId,status:'plan',created:Date.now(),updated:Date.now(),
+      history:[{at:Date.now(),kind:'create',text:'Создан случайно'}]});
+    n++;
+  }
+  normVisits(); save(); renderAll(); sfx('place');
+  toast('o','Добавлено '+n+' выездов','случайные свободные слоты',{label:'Вернуть',fn:undo});
+}
+
+/* ═════ события ═════ */
+function bindEvents(){
+  $('#q').addEventListener('input',deb(function(e){ S.f.q=e.target.value; S.f.viewId=null; clearSel();
+    guard('панель',renderPane); guard('показатели',renderKPI); guard('меню',renderRail); guard('выделение',renderBulk); },190));
+  $('#fStatus').onchange=function(e){ S.f.status=e.target.value; clearSel(); renderAll(); };
+  $('#fSort').onchange=function(e){ S.sort=e.target.value; renderPane(); };
+  $('#fConf').onclick=function(){ S.f.conf=!S.f.conf; clearSel(); renderAll(); };
+  $('#resetF').onclick=function(){ resetFilters(); toast('i','Фильтры сброшены',''); };
+  $('#horSeg').onclick=function(e){ var b=e.target.closest('[data-hor]'); if(b) setHor(b.getAttribute('data-hor')); };
+  $('#colorSeg').onclick=function(e){ var b=e.target.closest('[data-cb]'); if(b){ V().colorBy=b.getAttribute('data-cb'); save(); renderAll(); } };
+  $('#dPrev').onclick=function(){ shiftDate(-1); };
+  $('#dNext').onclick=function(){ shiftDate(1); };
+  $('#dToday').onclick=function(){ V().date=iso(today()); save(); renderAll(); sfx('tick'); };
+  $('#dPick').onchange=function(e){ if(parseISO(e.target.value)){ V().date=e.target.value; save(); renderAll(); } };
+  $('#autoBtn').onclick=function(){ slotModal('measure',60); };
+  $('#tabs').onclick=function(e){ var b=e.target.closest('[data-view]'); if(b) setView(b.getAttribute('data-view')); };
+  $('#mobnav').onclick=function(e){ var b=e.target.closest('[data-view]'); if(b) setView(b.getAttribute('data-view')); };
+  $('#themeBtn').onclick=function(){ CFG.ui.theme=CFG.ui.theme==='dark'?'light':'dark'; applyTheme(); save(); renderAll(); };
+  $('#sndBtn').onclick=function(){ CFG.ui.sound=!CFG.ui.sound; save(); renderFilters(); renderDock(); if(CFG.ui.sound) sfx('ok');
+    toast('i',CFG.ui.sound?'Звук включён':'Звук выключен',''); };
+  $('#setBtn').onclick=function(){ openSettings('crews'); };
+  $('#srcChip').onclick=function(){ openSettings('addr'); };
+  $('#errx').onclick=function(){ $('#err').classList.remove('show'); };
+  $('#railBtn').onclick=function(){ var on=$('#rail').classList.toggle('show'); $('#scrim').classList.toggle('show',on); };
+  $('#addBtn').onclick=function(){ visitForm(); };
+  $('#fab').onclick=function(){ visitForm(); };
+  $('#saveView').onclick=saveViewModal;
+  $('#backupBtn').onclick=backupJSON;
+  $('#restoreBtn').onclick=function(){ $('#fJson').click(); };
+  $('#ctlReset').onclick=function(){
+    snapshot('сброс вида');
+    var d=defaultCfg(); CFG.view=d.view; CFG.params=d.params;
+    S.hidden={}; S.hiddenTypes={}; S.f=blankF();
+    applyTheme(); save(); renderAll(); toast('o','Вид сброшен','',{label:'Вернуть',fn:undo});
+  };
+  $('#expBtn').onclick=function(e){
+    e.stopPropagation();
+    var n=filtered().length;
+    $('#expPop').innerHTML=
+      '<button data-ex="ics">'+ic('cal')+'<span>Календарь .ics<small>'+n+' событий · открой на телефоне</small></span></button>'+
+      '<button data-ex="csv">'+ic('dl')+'<span>График CSV<small>'+n+' выездов</small></span></button>'+
+      '<button data-ex="route">'+ic('route')+'<span>Маршруты дня текстом</span></button><hr>'+
+      '<button data-ex="bk">'+ic('db')+'<span>Копия графика</span></button>'+
+      '<button data-ex="rs">'+ic('up')+'<span>Восстановить копию</span></button>';
+    $('#expPop').classList.toggle('show');
+  };
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#expBtn')&&!e.target.closest('#expPop')) $('#expPop').classList.remove('show');
+  });
+  $('#expPop').onclick=function(e){
+    var b=e.target.closest('[data-ex]'); if(!b) return;
+    $('#expPop').classList.remove('show');
+    var v=b.getAttribute('data-ex');
+    if(v==='ics') exportICS(filtered().length?filtered():VISITS);
+    else if(v==='csv') exportCSV(filtered().length?filtered():VISITS);
+    else if(v==='route'){
+      var date=V().date, txt=[];
+      for(var i=0;i<CFG.crews.length;i++) if(!S.hidden[CFG.crews[i].id]&&dayVisits(date,CFG.crews[i].id).length)
+        txt.push(routeText(CFG.crews[i],date));
+      if(!txt.length){ toast('w','На эту дату маршрутов нет',''); return; }
+      copyText(txt.join('\n\n────────\n\n'));
+    }
+    else if(v==='bk') backupJSON();
+    else $('#fJson').click();
+  };
+  $('#viewList').addEventListener('click',function(e){ var n=e.target.closest('[data-view]'); if(n) setView(n.getAttribute('data-view')); });
+  $('#crewList').addEventListener('click',function(e){
+    var eye=e.target.closest('[data-creweye]');
+    if(eye){ e.stopPropagation(); var id=eye.getAttribute('data-creweye');
+      S.hidden[id]=!S.hidden[id]; save(); renderAll(); return; }
+    var c=e.target.closest('[data-crew]');
+    if(c){ var cid=c.getAttribute('data-crew'); S.f.crew=S.f.crew===cid?'':cid; S.f.viewId=null; clearSel(); renderAll(); }
+  });
+  $('#typeList').addEventListener('click',function(e){
+    var t=e.target.closest('[data-type]');
+    if(t){ var tid=t.getAttribute('data-type'); S.f.type=S.f.type===tid?'':tid; S.f.viewId=null; clearSel(); renderAll(); }
+  });
+  $('#quickList').addEventListener('click',function(e){
+    var q=e.target.closest('[data-quick]');
+    if(q){ var id=q.getAttribute('data-quick');
+      S.f.quick=S.f.quick===id?null:id; S.f.viewId=null;
+      if(id==='today'){ V().date=iso(today()); V().hor='day'; S.view='day'; }
+      if(id==='tomorrow'){ V().date=addD(iso(today()),1); V().hor='day'; S.view='day'; }
+      clearSel(); renderAll(); }
+  });
+  $('#savedList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-delv]');
+    if(d){ e.stopPropagation(); var id=d.getAttribute('data-delv'), keep=[], rm=null;
+      for(var i=0;i<S.views.length;i++){ if(S.views[i].id===id) rm=S.views[i]; else keep.push(S.views[i]); }
+      S.views=keep; save(); renderRail();
+      toast('i','Вид удалён',rm?rm.name:'',{label:'Вернуть',fn:function(){ S.views.push(rm); save(); renderRail(); }}); return; }
+    var u=e.target.closest('[data-uv]');
+    if(u){ var id2=u.getAttribute('data-uv'), sv=null;
+      for(var j=0;j<S.views.length;j++) if(S.views[j].id===id2) sv=S.views[j];
+      if(!sv) return;
+      S.f=JSON.parse(JSON.stringify(sv.f)); S.f.viewId=sv.id; S.sort=sv.sort; S.view=sv.view;
+      V().hor=sv.hor; V().date=sv.date; clearSel(); renderAll();
+      $('#rail').classList.remove('show'); $('#scrim').classList.remove('show'); }
+  });
+  $('#kpis').addEventListener('click',function(e){ var k=e.target.closest('[data-kpi]'); if(k) setView(k.getAttribute('data-kpi')); });
+
+  var dock=$('#dockBody');
+  dock.addEventListener('input',deb(function(e){
+    var t=e.target;
+    if(t.hasAttribute('data-par')){
+      var k=t.getAttribute('data-par');
+      if(k==='dayFrom'||k==='dayTo') CFG.params[k]=toMin(t.value);
+      else CFG.params[k]=nu(t.value);
+      ensureCfg(); applyTheme(); save(); renderAll(); return;
+    }
+    if(t.hasAttribute('data-ui')){
+      var u=t.getAttribute('data-ui');
+      CFG.ui[u]=nu(t.value); applyTheme(); save();
+      var lb=t.parentElement.querySelector('label');
+      if(lb) lb.textContent=(u==='accent'?'Оттенок · '+CFG.ui.accent+'°':'Текст · '+Math.round(CFG.ui.fontScale*100)+'%');
+      meas(); return;
+    }
+  },160));
+  dock.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.hasAttribute('data-view')){
+      var k=t.getAttribute('data-view');
+      if(k==='date'){ if(parseISO(t.value)){ V().date=t.value; save(); renderAll(); } }
+      else { V()[k]=t.value; save(); renderAll(); }
+      return;
+    }
+    if(t.hasAttribute('data-par')&&t.tagName==='SELECT'){ CFG.params[t.getAttribute('data-par')]=nu(t.value); ensureCfg(); save(); renderAll(); }
+  });
+  dock.addEventListener('click',function(e){
+    var vt=e.target.closest('[data-vt]');
+    if(vt){ var k=vt.getAttribute('data-vt'); V()[k]=!V()[k]; save(); renderAll(); return; }
+    var p=e.target.closest('[data-par]');
+    if(p){ var pk=p.getAttribute('data-par'); CFG.params[pk]=!CFG.params[pk]; save(); renderAll(); return; }
+    var u=e.target.closest('[data-ui]');
+    if(u){ var uk=u.getAttribute('data-ui'); CFG.ui[uk]=!CFG.ui[uk]; applyTheme(); save(); renderAll(); return; }
+    var cb=e.target.closest('[data-cb]');
+    if(cb){ V().colorBy=cb.getAttribute('data-cb'); save(); renderAll(); return; }
+    if(e.target.closest('#dkSlot')){ slotModal('measure',60); return; }
+    if(e.target.closest('#dkRand')){ randomDay(); return; }
+    if(e.target.closest('#dkIcs')){ exportICS(filtered().length?filtered():VISITS); return; }
+    if(e.target.closest('#dkReset')){ $('#ctlReset').click(); return; }
+  });
+  $('#dockFoot').addEventListener('click',function(e){
+    var v=e.target.closest('[data-view]'); if(v){ setView(v.getAttribute('data-view')); return; }
+    if(e.target.closest('#dkAdd')) visitForm();
+  });
+
+  var pane=$('#pane');
+  pane.addEventListener('pointerdown',function(e){
+    var rz=e.target.closest('[data-rz]');
+    if(rz){ e.preventDefault(); dragStart(e,rz.closest('[data-vid]'),'resize'); return; }
+    var blk=e.target.closest('[data-blk]');
+    if(blk){ dragStart(e,blk,'move'); return; }
+    var chip=e.target.closest('.chip[data-vid]');
+    if(chip&&!e.target.closest('[data-sel]')){ dragStart(e,chip,'move'); return; }
+  });
+  document.addEventListener('pointermove',dragMove);
+  document.addEventListener('pointerup',dragEnd);
+  document.addEventListener('pointercancel',dragEnd);
+  pane.addEventListener('click',function(e){
+    if(e.target.closest('a')) return;
+    if(e.target.closest('#emReset')){ resetFilters(); return; }
+    if(e.target.closest('#emAdd')){ visitForm(); return; }
+    if(e.target.closest('#emSlot')){ slotModal('measure',60); return; }
+    if(e.target.closest('#emIcs')){ exportICS(VISITS); return; }
+    if(e.target.closest('#emAutoFix')){ autoFix(); return; }
+    if(e.target.closest('#emShow')){ S.hidden={}; save(); renderAll(); return; }
+    var sel=e.target.closest('[data-sel]');
+    if(sel){ e.stopPropagation(); var id=sel.getAttribute('data-sel');
+      if(S.sel[id]){ delete S.sel[id]; S.selN--; } else { S.sel[id]=1; S.selN++; }
+      renderPane(); renderBulk(); sfx('tick'); return; }
+    var fix=e.target.closest('[data-fix]');
+    if(fix){ openDrawer(fix.getAttribute('data-fix')); return; }
+    var mc=e.target.closest('[data-mcell]');
+    if(mc){ V().date=mc.getAttribute('data-mcell'); V().hor='day'; S.view='day'; save(); renderAll(); return; }
+    var rc=e.target.closest('[data-route-copy]');
+    if(rc){ var cr=crewById(rc.getAttribute('data-route-copy'));
+      if(cr) copyText(routeText(cr,V().hor==='month'?iso(today()):V().date)); return; }
+    if(DR.active) return;
+    var v=e.target.closest('[data-vid]');
+    if(v){ openDrawer(v.getAttribute('data-vid')); return; }
+    var cell=e.target.closest('[data-cell]');
+    if(cell){ var p=cell.getAttribute('data-cell').split('|');
+      visitForm(null,{date:p[0],crewId:p[1],start:600}); return; }
+    var tr=e.target.closest('[data-track]');
+    if(tr){ var q=tr.getAttribute('data-track').split('|');
+      var r=tr.getBoundingClientRect();
+      var mins=P().dayFrom+Math.round(((e.clientX-r.left)/P().hourH*60)/P().step)*P().step;
+      visitForm(null,{date:q[0],crewId:q[1],start:clamp(mins,P().dayFrom,P().dayTo-60)}); }
+  });
+
+  $('#bulk').addEventListener('click',function(e){
+    var b=e.target.closest('[data-bk]'); if(!b) return;
+    var a=b.getAttribute('data-bk');
+    if(a==='clear'){ clearSel(); renderPane(); renderBulk(); return; }
+    if(a==='del'){ deleteSel(); return; }
+    if(a==='ics'){ var ids=selIds(), l=[];
+      for(var i=0;i<VISITS.length;i++) if(ids.indexOf(VISITS[i].id)>=0) l.push(VISITS[i]);
+      exportICS(l); return; }
+    bulkModal(a);
+  });
+
+  $('#dwb').addEventListener('change',function(e){
+    var v=visitById(S.drawer); if(!v) return;
+    var t=e.target, f=t.getAttribute('data-vf'); if(!f) return;
+    snapshot('правка выезда');
+    if(f==='addr'){
+      var ad=ADDR[nu(t.value)]||ADDR[0];
+      v.clientId=ad.clientId; v.clientName=ad.name; v.phone=ad.phone; v.city=ad.city;
+      v.address=ad.address; v.area=ad.area; v.rooms=ad.rooms;
+      logV(v,'edit','Объект → '+ad.name+' · '+ad.address);
+    }
+    else if(f==='start') { v.start=toMin(t.value); logV(v,'edit','Начало → '+hm(v.start)); }
+    else if(f==='dur') { v.dur=clamp(nu(t.value),15,720); logV(v,'edit','Длительность → '+hrs(v.dur)); }
+    else if(f==='area') v.area=nu(t.value);
+    else if(f==='type'){ v.type=t.value; logV(v,'edit','Тип → '+typeById(v.type).name); }
+    else if(f==='crewId'){ v.crewId=t.value; logV(v,'move','Бригада → '+(crewById(v.crewId)||{}).name); }
+    else if(f==='date'){ if(parseISO(t.value)){ v.date=t.value; logV(v,'move','Дата → '+fmtDS(v.date)); } }
+    else v[f]=t.value;
+    normVisits(); touchV(); renderDrawer(); sfx('tick');
+  });
+  $('#dwb').addEventListener('click',function(e){
+    var v=visitById(S.drawer); if(!v) return;
+    var st=e.target.closest('[data-st]');
+    if(st){ var sid=st.getAttribute('data-st');
+      snapshot('статус'); var old=statById(v.status).name; v.status=sid;
+      logV(v,'status','Статус: '+old+' → '+statById(sid).name);
+      touchV(); renderDrawer(); sfx(sid==='done'?'ok':sid==='failed'?'warn':'tick');
+      toast('o','Статус: '+statById(sid).name,v.clientName,{label:'Вернуть',fn:undo}); return; }
+    var cp=e.target.closest('[data-copy]');
+    if(cp){ copyText(cp.getAttribute('data-copy')); return; }
+    if(e.target.closest('#dwSlot')){ slotModal(v.type,v.dur); return; }
+    if(e.target.closest('#dwNoteAdd')){
+      var inp=$('#dwNote'), val=inp?inp.value.trim():'';
+      if(!val){ toast('w','Пустая запись',''); return; }
+      snapshot('запись'); logV(v,'note',val); save(); renderDrawer(); sfx('tick'); return; }
+  });
+  $('#dwh').addEventListener('click',function(e){ if(e.target.closest('#dwX')) closeDrawer(); });
+  $('#dwf').addEventListener('click',function(e){
+    var v=visitById(S.drawer); if(!v) return;
+    if(e.target.closest('#dwOk')){ closeDrawer(); return; }
+    if(e.target.closest('#dwIcs')){ exportICS([v]); return; }
+    if(e.target.closest('#dwDup')){
+      snapshot('дублирование');
+      var c=JSON.parse(JSON.stringify(v));
+      c.id=uid('v'); c.start=clamp(v.start+v.dur+P().buffer,P().dayFrom,P().dayTo-v.dur);
+      c.status='plan'; c.created=Date.now(); c.updated=Date.now();
+      c.history=[{at:Date.now(),kind:'create',text:'Копия выезда'}];
+      VISITS.push(c); normVisits(); save(); renderAll(); openDrawer(c.id); sfx('place');
+      toast('o','Выезд скопирован',hm(c.start),{label:'Вернуть',fn:undo}); return; }
+    if(e.target.closest('#dwDel')){
+      openModal('<div class="mh">'+ic('trash','width:21px;height:21px;color:var(--rd)')+'<div style="flex:1"><h3>Удалить выезд?</h3><p>'+esc(v.clientName)+' · '+fmtDS(v.date)+'</p></div><button class="ico" data-close style="width:30px;height:30px">'+ic('close')+'</button></div>'+
+        '<div class="mb"><div class="note w">'+ic('warn')+'<div>Клиент не тронется. Отменяется «Вернуть».</div></div></div>'+
+        '<div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn dg" id="vdOk">'+ic('trash')+'Удалить</button></div>','sm');
+      $('#vdOk').onclick=function(){
+        snapshot('удаление выезда');
+        var keep=[]; for(var i=0;i<VISITS.length;i++) if(VISITS[i].id!==v.id) keep.push(VISITS[i]);
+        VISITS=keep; delete S.sel[v.id]; S.selN=selIds().length;
+        closeDrawer(); save(); closeModal(); renderAll(); sfx('del');
+        toast('o','Выезд удалён',v.clientName,{label:'Вернуть',fn:undo});
+      };
+    }
+  });
+  $('#modal').addEventListener('click',function(e){ if(e.target.id==='modal'||e.target.closest('[data-close]')) closeModal(); });
+  $('#scrim').onclick=function(){ closeDrawer(); };
+  document.addEventListener('keydown',function(e){
+    var tag=document.activeElement?document.activeElement.tagName:'';
+    var typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){ e.preventDefault(); undo(); return; }
+    if(e.key==='Escape'){
+      if($('#modal').classList.contains('show')){ closeModal(); return; }
+      closeDrawer(); $('#expPop').classList.remove('show'); return; }
+    if(typing) return;
+    if(e.key==='/'){ e.preventDefault(); $('#q').focus(); return; }
+    if(e.key==='ArrowLeft'){ shiftDate(-1); return; }
+    if(e.key==='ArrowRight'){ shiftDate(1); return; }
+    if(e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е'){ V().date=iso(today()); save(); renderAll(); return; }
+    if(e.key==='n'||e.key==='N'||e.key==='т'||e.key==='Т'){ visitForm(); return; }
+    if(e.key==='1'){ setHor('day'); return; }
+    if(e.key==='2'){ setHor('week'); return; }
+    if(e.key==='3'){ setHor('month'); return; }
+    if(e.key==='Delete'&&S.selN){ deleteSel(); return; }
+  });
+  window.addEventListener('resize',deb(function(){ meas(); guard('панель',renderPane); },180));
+  setInterval(function(){ if(S.view==='day'&&V().date===iso(today())) guard('панель',renderPane); },60000);
+}
+
+/* ═════ самопроверка ═════ */
+function selfTest(){
+  var fails=[];
+  function ck(n,ok){ if(!ok) fails.push(n); }
+  try{
+    ck('бригады',CFG.crews.length>=2);
+    ck('типы',CFG.types.length>=3);
+    ck('выезда',VISITS.length>=20);
+    ck('адреса',ADDR.length>=8);
+    ck('время',hm(600)==='10:00'&&toMin('10:30')===630);
+    ck('дата',addD('2026-03-31',1)==='2026-04-01');
+    ck('неделя',parseISO(weekStart('2026-04-01')).getDay()===1);
+    ck('переезд',travelMin('Москва','Люберцы')>0);
+    var slots=freeSlots(addD(iso(today()),20),'measure',60,null);
+    ck('слоты',slots.length>0);
+    var cf=conflicts();
+    ck('конфликты считаются',typeof cf.list.length==='number');
+    ck('загрузка',loadMin(iso(today()),CFG.crews[0].id)>=0);
+    renderKPI(); ck('показатели',$('#kpis').children.length===6);
+    renderDock(); ck('пульт',$('#dockBody').querySelectorAll('[data-par],[data-view],[data-vt],[data-ui]').length>=14);
+    var txt=routeText(CFG.crews[0],iso(today()));
+    ck('маршрут',typeof txt==='string');
+  }catch(x){ fails.push('исключение: '+x.message); }
+  if(fails.length) showErr('самопроверка',fails.join('; '));
+  return !fails.length;
+}
+
+/* ═════ старт ═════ */
+function boot(){
+  try{
+    load(); ensureCfg(); normVisits();
+    applyTheme(); bindEvents(); save(); renderAll();
+    S.booted=true;
+    selfTest();
+    setTimeout(function(){
+      var cf=conflicts();
+      if(cf.list.length)
+        toast('w','Есть конфликты в графике',cf.list.length+' замечаний по '+Object.keys(cf.map).length+' выездам.',
+          {label:'Разобрать',fn:function(){ setView('check'); }});
+      else toast('o','График готов','Тащи карточки между днями и бригадами. Правый пульт меняет сетку и рабочий день.');
+      if(addrSource==='demo')
+        setTimeout(function(){ toast('i','Демо-адреса','Открой clients-v1.html в этом браузере и нажми «Подтянуть адреса».',
+          {label:'Подтянуть',fn:refreshAddr}); },2600);
+    },700);
+  }catch(x){
+    bootFail(x&&x.message?x.message:String(x));
+    showErr('запуск',x&&x.message?x.message:String(x));
+  }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+else boot();
+setTimeout(function(){ if(!S.booted) bootFail('модуль не стартовал за 3 секунды'); },3000);
+
+})();
+</script>
+</body>
+</html>

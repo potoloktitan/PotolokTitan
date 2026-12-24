@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТИТАН · Заплатка: раздел Светотехника + распознавание вкладок</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0A0F1C;color:#EAF2FF;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px}
+  .box{background:#0E1526;border:1px solid #1E2A47;border-radius:16px;padding:28px;max-width:520px;width:100%;
+    box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  h1{font-size:18px;margin:0 0 6px}
+  p{color:#A7B6D4;font-size:14px;line-height:1.55;margin:0 0 18px}
+  .stat{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#060911;border:1px solid #1E2A47;
+    border-radius:10px;padding:14px;white-space:pre-wrap;margin-bottom:18px;min-height:60px}
+  .ok{color:#3DDC97}.bad{color:#FF5C6E}.warn{color:#FFB03A}
+  button{height:40px;padding:0 18px;border-radius:10px;border:1px solid #2A3A5E;background:#131C31;color:#EAF2FF;
+    font-size:14px;font-weight:600;cursor:pointer;margin-right:8px}
+  button.pri{background:linear-gradient(120deg,#35E0FF,#4C7DFF);border-color:transparent;color:#04121B}
+  button:hover{filter:brightness(1.1)}
+  small{display:block;color:#6C7C9E;font-size:11.5px;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Заплатка для прайса</h1>
+  <p>Добавляет раздел «Светотехника» и учит прайс узнавать вкладки EUROKRAAB, Магнитные решётки, Светотехника, Лист1 — чтобы кнопка «Далее» при загрузке горела сразу.</p>
+  <div class="stat" id="log">Нажми «Применить заплатку»…</div>
+  <button class="pri" id="go">Применить заплатку</button>
+  <button id="undo">Вернуть как было</button>
+  <small>Перед правкой делается копия настроек прайса в памяти браузера. Данные позиций и фото не трогаются.</small>
+</div>
+<script>
+(function(){
+  var CFG_KEY='titan.price.v20.cfg';
+  var BAK_KEY='titan.prep.fix.backup';
+  var log=document.getElementById('log');
+
+  function read(key){try{var r=localStorage.getItem(key);return r?JSON.parse(r):null}catch(e){return null}}
+  function write(key,val){localStorage.setItem(key,JSON.stringify(val))}
+  function nm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim()}
+  function secName(s){return String(s&&(s.name||s.n||s.title)||'')}
+
+  // Синонимы, по которым prайс узнает вкладки и строки
+  var LIGHT_ALIASES=['светотехника','свет','освещение','электрика','feron','ферон','arlight','arlite',
+    'elektrostandard','светильники','светильник','ленты','лента','блоки питания','треки','трек',
+    'шинопровод','магнитный трек','споты','спот'];
+  // Вкладка -> раздел (по названию вкладки)
+  var SHEET_MAP={'eurokraab':'profile','магнитные решётки':'parts','магнитные решетки':'parts',
+    'светотехника':'light','лист1':'parts','лист 1':'parts'};
+
+  function apply(){
+    var cfg=read(CFG_KEY);
+    if(!cfg){log.innerHTML='<span class="bad">Настройки прайса не найдены в этом браузере.</span>\nСначала открой v20.1price.html хотя бы один раз, затем вернись сюда.';return}
+    // резервная копия
+    try{write(BAK_KEY,cfg)}catch(e){}
+
+    var secs=cfg.sections||(cfg.secs||[]);
+    if(!Array.isArray(secs)){log.innerHTML='<span class="bad">Не удалось найти список разделов в настройках.</span>';return}
+
+    var added=false, found=null;
+    for(var i=0;i<secs.length;i++){if(nm(secName(secs[i]))==='светотехника'){found=secs[i];break}}
+    if(!found){
+      // клонируем структуру из первого раздела, чтобы не потерять обязательные поля
+      var tpl=secs[0]||{};var ns={};for(var k in tpl)ns[k]=tpl[k];
+      ns.id='light';
+      if('name' in tpl)ns.name='Светотехника'; else if('n' in tpl)ns.n='Светотехника'; else ns.name='Светотехника';
+      if('color' in tpl)ns.color='#FF9F1C'; if('c' in tpl)ns.c='#FF9F1C';
+      if('aliases' in tpl)ns.aliases=LIGHT_ALIASES.slice();
+      else if('al' in tpl)ns.al=LIGHT_ALIASES.slice();
+      else ns.aliases=LIGHT_ALIASES.slice();
+      secs.push(ns);added=true;
+    }else{
+      // раздел уже есть — допишем синонимы, которых не хватает
+      var arr=found.aliases||(found.al||[]);
+      LIGHT_ALIASES.forEach(function(a){if(arr.indexOf(a)<0)arr.push(a)});
+      if('aliases' in found)found.aliases=arr; else if('al' in found)found.al=arr; else found.aliases=arr;
+    }
+    if(cfg.sections)cfg.sections=secs; else if(cfg.secs)cfg.secs=secs;
+
+    // карта "вкладка -> раздел" (если prайс хранит её в cfg; если нет — просто зафиксируем в отчёте)
+    var mapped=0;
+    if(cfg.sheetSectionMap===undefined)cfg.sheetSectionMap={};
+    Object.keys(SHEET_MAP).forEach(function(sheet){
+      var target=SHEET_MAP[sheet];
+      // проверим, что целевой раздел существует
+      var exists=secs.some(function(s){return s.id===target});
+      if(exists){cfg.sheetSectionMap[sheet]=target;mapped++}
+    });
+
+    write(CFG_KEY,cfg);
+
+    var out='<span class="ok">Готово.</span>\n';
+    out+='Раздел «Светотехника»: '+(added?'создан':'уже был, синонимы дополнены')+'\n';
+    out+='Вкладок прописано: '+mapped+' (EUROKRAAB, Магнитные решётки, Светотехника, Лист1)\n';
+    out+='Теперь открой v20.1price.html → Загрузка → выбери файл. «Далее» должна гореть сразу.';
+    if(!cfg.sheetSectionMap||mapped<4){
+      out+='\n\n<span class="warn">Примечание:</span> твой прайс может хранить привязку вкладок иначе. Если «Далее» всё же не активна — на шаге загрузки вручную выбери раздел для подсвеченных вкладок (это разовая операция).';
+    }
+    log.innerHTML=out;
+  }
+
+  function undo(){
+    var bak=read(BAK_KEY);
+    if(!bak){log.innerHTML='<span class="warn">Копии нет — возвращать нечего.</span>';return}
+    write(CFG_KEY,bak);
+    log.innerHTML='<span class="ok">Настройки восстановлены из копии.</span>\nРаздел «Светотехника» и привязки вкладок убраны.';
+  }
+
+  document.getElementById('go').onclick=apply;
+  document.getElementById('undo').onclick=undo;
+})();
+</script>
+</body>
+</html>
