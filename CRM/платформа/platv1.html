@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТИТАН CRM · Шаг 0 · Фундамент</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#070B16;--work:#0A0F1E;--sur:#0F1526;--sur2:#151D33;--sur3:#1C2540;--paper:#0C1120;--scrim:rgba(3,6,14,.72);
+--line:rgba(140,165,225,.14);--line2:rgba(140,165,225,.28);
+--txt:#E9EEFB;--mut:#93A0C4;--mut2:#6B7699;
+--cyan:#35E0FF;--amber:#FFB03A;--mag:#FF5C8A;--vio:#8B5CF6;--grn:#3DDC97;--blue:#4C7DFF;--teal:#2BB3A3;--org:#FF8A5C;--steel:#7E8CB0;--red:#FF5C6E;
+--acc:var(--cyan);--top:56px;--rail:214px;--foot:30px;
+color-scheme:dark}
+[data-theme=light]{
+--bg:#E7ECF6;--work:#F1F5FC;--sur:#FFF;--sur2:#F4F7FD;--sur3:#E5ECF8;--paper:#F8FAFE;--scrim:rgba(20,32,60,.42);
+--line:rgba(28,48,105,.14);--line2:rgba(28,48,105,.26);
+--txt:#0D1630;--mut:#485674;--mut2:#78849F;
+--cyan:#0791BD;--amber:#B5710A;--mag:#D6336C;--vio:#6B3EDD;--grn:#0D9C6C;--blue:#2E5DDD;--teal:#0D8B7D;--org:#D6682A;--steel:#5A6889;--red:#D82C42;
+color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Manrope',system-ui,sans-serif;font-size:13.5px;line-height:1.45;background:var(--bg);color:var(--txt);overflow:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--cyan) 32%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--cyan) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:color-mix(in srgb,var(--sur3) 55%,transparent);border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:10px;border:2.5px solid var(--sur)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--mag))}
+::-webkit-scrollbar-corner{background:transparent}
+button{font-family:inherit;color:inherit}
+input,select,textarea{font:600 12.5px 'Manrope';color:var(--txt);background:var(--paper);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;outline:none;transition:.15s;width:100%;min-height:34px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 17%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--mut2)}
+input[type=number]{font-family:'JetBrains Mono';font-size:12px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238892b8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:26px;cursor:pointer}
+textarea{resize:vertical;min-height:60px;line-height:1.5}
+.mono{font-family:'JetBrains Mono'}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg .g{position:absolute;inset:-2px;background-image:linear-gradient(color-mix(in srgb,var(--cyan) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--cyan) 6%,transparent) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(130% 80% at 50% 0%,#000 10%,transparent 72%)}
+.bl{position:absolute;border-radius:50%;filter:blur(110px);mix-blend-mode:screen}
+[data-theme=light] .bl{mix-blend-mode:multiply;opacity:.2}
+.b1{width:620px;height:620px;left:-200px;top:-250px;background:rgba(53,224,255,.15);animation:f1 34s ease-in-out infinite alternate}
+.b2{width:520px;height:520px;right:-170px;top:4%;background:rgba(255,176,58,.13);animation:f2 29s ease-in-out infinite alternate}
+.b3{width:500px;height:500px;left:36%;bottom:-210px;background:rgba(139,92,246,.12);animation:f3 38s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(130px,100px) scale(1.13)}}
+@keyframes f2{to{transform:translate(-100px,80px) scale(1.09)}}
+@keyframes f3{to{transform:translate(90px,-80px) scale(.93)}}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);cursor:pointer;border-radius:8px;font:800 12px 'Manrope';padding:7px 12px;background:color-mix(in srgb,var(--sur2) 74%,transparent);transition:.15s;white-space:nowrap;position:relative;overflow:hidden;min-height:34px}
+.btn svg{width:14px;height:14px;flex:0 0 auto}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,var(--amber),var(--org));color:#231407;border:0;box-shadow:0 4px 15px color-mix(in srgb,var(--amber) 28%,transparent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.pri::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:.44s}
+.btn.pri:hover::after{left:130%}
+.btn.cool{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04121E;border:0}
+.btn.grn{background:linear-gradient(135deg,var(--grn),var(--teal));color:#04140E;border:0}
+.btn.sm{padding:5px 9px;font-size:11px;border-radius:7px;min-height:29px}.btn.sm svg{width:12px;height:12px}
+.btn.xs{padding:3px 7px;font-size:10px;border-radius:6px;min-height:24px}.btn.xs svg{width:11px;height:11px}
+.btn.dgr{border-color:color-mix(in srgb,var(--red) 42%,transparent);color:var(--red)}
+.btn:disabled{opacity:.34;pointer-events:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--sur2) 66%,transparent);border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:.15s}
+.ib svg{width:16px;height:16px}
+.ib:hover{color:var(--txt);border-color:var(--acc)}
+.ib.on{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 46%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:13px;font:700 10px 'Manrope';background:color-mix(in srgb,var(--c,var(--cyan)) 15%,transparent);color:var(--c,var(--cyan));border:1px solid color-mix(in srgb,var(--c,var(--cyan)) 33%,transparent);white-space:nowrap}
+[data-theme=light] .chip{color:color-mix(in srgb,var(--c,var(--cyan)) 78%,#0a1226)}
+.chip i{width:5px;height:5px;border-radius:50%;background:var(--c,var(--cyan));box-shadow:0 0 6px var(--c,var(--cyan));flex:0 0 auto}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:5px;border:1px solid var(--line2);border-bottom-width:2px;background:color-mix(in srgb,var(--sur3) 70%,transparent);font:700 9.5px 'JetBrains Mono';color:var(--mut)}
+#app{position:relative;z-index:1;display:grid;grid-template-rows:var(--top) 1fr var(--foot);height:100dvh}
+#top{display:flex;align-items:center;gap:8px;padding:0 14px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line);z-index:40}
+.brand{display:flex;gap:9px;align-items:center;flex:0 0 auto;cursor:pointer}
+.brand svg{width:29px;height:29px}
+.brand b{font-family:'Unbounded';font-weight:700;font-size:11.5px;display:block;line-height:1.15}
+.brand small{display:block;color:var(--mut2);font-size:7.5px;letter-spacing:.15em;text-transform:uppercase}
+.vr{width:1px;height:20px;background:var(--line2);flex:0 0 1px}
+#gsearch{position:relative;flex:1;max-width:400px;min-width:120px}
+#gsearch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--mut2);pointer-events:none}
+#gsearch input{padding-left:32px;padding-right:52px;min-height:33px;font-size:12.5px}
+#gsearch .kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}
+.sp{flex:1;min-width:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:16px;border:1px solid var(--line2);background:color-mix(in srgb,var(--sur2) 60%,transparent);font:700 10.5px 'Manrope';color:var(--mut);cursor:pointer;transition:.15s;white-space:nowrap}
+.pill:hover{border-color:var(--acc);color:var(--txt)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--pc,var(--grn));box-shadow:0 0 7px var(--pc,var(--grn));flex:0 0 auto}
+.pill.sync i{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+#main{display:grid;grid-template-columns:var(--rail) 1fr;min-height:0}
+#rail{background:linear-gradient(180deg,var(--sur),color-mix(in srgb,var(--sur) 80%,var(--bg)));border-right:1px solid var(--line);display:flex;flex-direction:column;padding:10px 8px;gap:3px;overflow-y:auto}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--mut);font:700 12px 'Manrope';cursor:pointer;transition:.14s;text-align:left;width:100%;position:relative}
+.nav svg{width:17px;height:17px;flex:0 0 17px}
+.nav:hover{color:var(--txt);background:color-mix(in srgb,var(--sur3) 55%,transparent)}
+.nav.on{color:#06131F;background:linear-gradient(135deg,var(--nc1,var(--cyan)),var(--nc2,var(--blue)));box-shadow:0 3px 13px color-mix(in srgb,var(--nc1,var(--cyan)) 26%,transparent)}
+.nav .cnt{margin-left:auto;font:700 9.5px 'JetBrains Mono';padding:1px 6px;border-radius:9px;background:color-mix(in srgb,var(--sur3) 70%,transparent);color:var(--mut2)}
+.nav.on .cnt{background:rgba(6,19,31,.22);color:#06131F}
+.rsep{height:1px;background:var(--line);margin:7px 4px}
+.rlabel{font:800 8px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.12em;padding:6px 11px 3px}
+.rcard{margin-top:auto;padding:10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--sur2) 55%,transparent)}
+.rcard small{display:block;font:700 8px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.rcard b{font:700 11px 'JetBrains Mono';display:block}
+.rcard .who{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.rcard .av{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:800 11px 'Manrope';color:#06131F;background:linear-gradient(135deg,var(--cyan),var(--blue));flex:0 0 26px}
+#view{overflow-y:auto;padding:16px 18px 22px;min-width:0;position:relative}
+.vhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.vhead h1{font-family:'Unbounded';font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.vhead p{color:var(--mut);font-size:12px;margin-top:3px;max-width:640px}
+.vhead .acts{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.pipe{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.pipe::-webkit-scrollbar{height:5px}
+.pstage{flex:0 0 auto;min-width:104px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:color-mix(in srgb,var(--sur2) 58%,transparent);cursor:pointer;transition:.15s;text-align:left;position:relative;overflow:hidden}
+.pstage::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc);opacity:.8}
+.pstage:hover{border-color:var(--sc);transform:translateY(-2px)}
+.pstage.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,transparent)}
+.pstage small{display:block;font:700 8.5px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.pstage b{font:800 17px 'JetBrains Mono';color:var(--sc);display:block;line-height:1}
+.pstage span{display:block;font:600 9.5px 'Manrope';color:var(--mut);margin-top:3px}
+.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--sur2) 52%,transparent);border:1px solid var(--line);margin-bottom:12px}
+.fchip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mut);font:700 10.5px 'Manrope';cursor:pointer;transition:.13s;white-space:nowrap;min-height:29px}
+.fchip small{font-family:'JetBrains Mono';font-size:9px;color:var(--mut2)}
+.fchip:hover{border-color:var(--line2);color:var(--txt)}
+.fchip.on{background:color-mix(in srgb,var(--c,var(--cyan)) 15%,transparent);border-color:color-mix(in srgb,var(--c,var(--cyan)) 44%,transparent);color:var(--c,var(--cyan))}
+[data-theme=light] .fchip.on{color:color-mix(in srgb,var(--c,var(--cyan)) 78%,#0a1226)}
+.fchip.on small{color:inherit}
+.srch{position:relative;flex:1;min-width:150px;max-width:280px}
+.srch svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--mut2);pointer-events:none}
+.srch input{padding-left:29px;min-height:31px;font-size:12px}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--sur) 72%,transparent);max-height:calc(100dvh - 300px)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font:800 8.5px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--sur2) 92%,transparent);position:sticky;top:0;z-index:2;white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--txt)}
+th .ar{opacity:.5;font-size:8px}
+td{padding:8px 11px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font:600 12px 'Manrope';vertical-align:middle}
+td.m{font-family:'JetBrains Mono';font-size:11px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+tbody tr.sel{background:color-mix(in srgb,var(--cyan) 11%,transparent)}
+tbody tr.drag{opacity:.4}
+tbody tr.over{box-shadow:inset 0 2px 0 var(--cyan)}
+.cbx{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:transparent;cursor:pointer;transition:.13s;vertical-align:middle}
+.cbx svg{width:11px;height:11px}
+.cbx.on{background:linear-gradient(135deg,var(--cyan),var(--blue));border-color:transparent;color:#06131F}
+.empty{padding:44px 20px;text-align:center;color:var(--mut2)}
+.empty svg{width:32px;height:32px;margin-bottom:9px;opacity:.5}
+.empty b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:11px}
+.card{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--sur2) 52%,transparent);padding:13px;transition:.16s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--cyan));opacity:.75}
+.card:hover{border-color:var(--cc,var(--cyan));transform:translateY(-2px)}
+.card small{display:block;font:700 8.5px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+.card b{font-family:'Unbounded';font-weight:900;font-size:20px;display:block;color:var(--cc,var(--txt));line-height:1.1}
+.card span{display:block;font:600 10.5px 'Manrope';color:var(--mut);margin-top:4px}
+.note{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:color-mix(in srgb,var(--cyan) 8%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 26%,transparent);font:600 11.5px 'Manrope';color:var(--mut);line-height:1.55;margin-bottom:11px}
+.note svg{width:14px;height:14px;color:var(--cyan);flex:0 0 14px;margin-top:1px}
+.note b{color:var(--txt)}
+.note.amb{background:color-mix(in srgb,var(--amber) 9%,transparent);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}.note.amb svg{color:var(--amber)}
+.note.grn{background:color-mix(in srgb,var(--grn) 8%,transparent);border-color:color-mix(in srgb,var(--grn) 28%,transparent)}.note.grn svg{color:var(--grn)}
+.note.mag{background:color-mix(in srgb,var(--mag) 9%,transparent);border-color:color-mix(in srgb,var(--mag) 30%,transparent)}.note.mag svg{color:var(--mag)}
+#foot{display:flex;align-items:center;gap:11px;padding:0 14px;background:var(--sur2);border-top:1px solid var(--line);font:600 10px 'JetBrains Mono';color:var(--mut2);overflow-x:auto;z-index:30}
+#foot::-webkit-scrollbar{height:0}
+#foot b{color:var(--mut)}
+#foot .s{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+#drawer{position:fixed;top:var(--top);right:0;bottom:var(--foot);width:min(496px,100%);z-index:45;display:none;flex-direction:column;background:linear-gradient(180deg,var(--sur2),var(--sur));border-left:1px solid var(--line2);box-shadow:-18px 0 50px rgba(2,4,12,.5)}
+#drawer.on{display:flex;animation:dx .26s cubic-bezier(.2,.9,.3,1) both}
+@keyframes dx{from{transform:translateX(34px);opacity:0}}
+.dh{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.dh .di{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--dc,var(--cyan)) 15%,transparent);color:var(--dc,var(--cyan))}
+.dh .di svg{width:17px;height:17px}
+.dh .dt{flex:1;min-width:0}
+.dh .dt b{font-family:'Unbounded';font-size:13.5px;display:block;line-height:1.25}
+.dh .dt small{display:block;font:600 10.5px 'JetBrains Mono';color:var(--mut2);margin-top:2px}
+.dtabs{display:flex;gap:2px;padding:6px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.dtabs button{flex:1;padding:6px 4px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--mut);font:800 10.5px 'Manrope';cursor:pointer;min-height:29px}
+.dtabs button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:color-mix(in srgb,var(--acc) 34%,transparent);color:var(--acc)}
+.db{flex:1;overflow-y:auto;padding:13px 15px;min-height:0}
+.df{flex:0 0 auto;border-top:1px solid var(--line2);padding:11px 15px;background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 7%,transparent),var(--sur2))}
+.sec{margin-bottom:13px}
+.sec h5{font:800 9px 'Manrope';text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.sec h5 svg{width:12px;height:12px;color:var(--dc,var(--cyan))}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frow.t{grid-template-columns:1fr 1fr 1fr}
+.fld label{display:block;font:700 8.5px 'Manrope';color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.lrow{display:grid;grid-template-columns:1fr 56px 74px 26px;gap:5px;align-items:center;margin-bottom:5px;padding:4px;border-radius:8px;transition:.13s}
+.lrow:hover{background:color-mix(in srgb,var(--sur3) 40%,transparent)}
+.lrow.drag{opacity:.4}
+.lrow.over{box-shadow:inset 0 2px 0 var(--cyan)}
+.lrow .nm{min-width:0}
+.lrow .nm b{display:block;font:700 11px 'Manrope';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .nm small{display:block;font:600 9px 'JetBrains Mono';color:var(--mut2)}
+.lrow input{min-height:29px;padding:4px 6px;font-size:11px}
+.lrow .del{width:26px;height:29px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--mut2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lrow .del svg{width:11px;height:11px}
+.lrow .del:hover{color:var(--red);border-color:var(--red)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font:600 11.5px 'Manrope';color:var(--mut)}
+.tot b{font-family:'JetBrains Mono';font-size:12px;color:var(--txt)}
+.tot.big{padding-top:7px;margin-top:5px;border-top:1px solid var(--line2)}
+.tot.big b{font-family:'Unbounded';font-weight:900;font-size:21px;color:var(--amber)}
+.tot.buy b{color:var(--vio)}.tot.inst b{color:var(--mag)}.tot.prof b{color:var(--grn)}
+.steps{display:flex;flex-direction:column;gap:4px}
+.st{display:flex;gap:8px;align-items:baseline;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--sur3) 26%,transparent);font:600 10.5px 'Manrope';color:var(--mut)}
+.st .n{width:18px;height:18px;flex:0 0 18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font:800 8.5px 'JetBrains Mono';background:color-mix(in srgb,var(--amber) 17%,transparent);color:var(--amber)}
+.st .t{flex:1;min-width:0}
+.st .v{font:800 11px 'JetBrains Mono';color:var(--amber);white-space:nowrap}
+.masked{display:inline-flex;align-items:center;gap:4px;font:600 10px 'Manrope';color:var(--mut2);font-style:italic}
+.masked svg{width:11px;height:11px}
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.on{display:flex}
+#modal .sc{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(5px);animation:fd .18s both}
+@keyframes fd{from{opacity:0}}
+.mo{position:relative;width:min(620px,100%);max-height:88dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--sur2),var(--sur));border:1px solid var(--line2);border-radius:15px;box-shadow:0 22px 64px rgba(2,4,12,.6);animation:mu .26s cubic-bezier(.2,.9,.3,1.12) both}
+.mo.wide{width:min(940px,100%)}
+@keyframes mu{from{transform:translateY(18px) scale(.97);opacity:0}}
+.mh{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.mh h3{font-family:'Unbounded';font-size:14px;font-weight:700;flex:1}
+.mb{padding:15px 16px;overflow-y:auto;flex:1;min-height:0}
+.mf{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+#login{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#0D1428,#04070E)}
+[data-theme=light] #login{background:radial-gradient(120% 90% at 50% 0%,#F6F9FF,#DDE5F2)}
+#login.off{display:none}
+.lg{width:min(400px,100%);text-align:center}
+.lg .logo{width:64px;height:64px;margin:0 auto 16px}
+.lg h1{font-family:'Unbounded';font-weight:900;font-size:23px;margin-bottom:6px}
+.lg p{color:var(--mut);font-size:12.5px;margin-bottom:20px}
+.pin{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.pin input{width:44px;height:52px;text-align:center;font:800 20px 'JetBrains Mono';padding:0;border-radius:11px}
+.pin input.err{border-color:var(--red);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lg .hint{font:600 11px 'Manrope';color:var(--mut2);margin-top:14px;line-height:1.7}
+.lg .hint b{color:var(--mut);font-family:'JetBrains Mono'}
+.users{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.ub{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:11px;border:1px solid var(--line2);background:color-mix(in srgb,var(--sur2) 60%,transparent);cursor:pointer;transition:.15s;font:700 11.5px 'Manrope';color:var(--mut)}
+.ub:hover{border-color:var(--cyan);color:var(--txt)}
+.ub.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 13%,transparent);color:var(--txt)}
+.ub .av{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:800 10px 'Manrope';color:#06131F;background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.acc-card{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--sur2) 52%,transparent);padding:13px;margin-bottom:10px;transition:border-color .2s}
+.acc-card.pass{border-color:color-mix(in srgb,var(--grn) 38%,transparent)}
+.acc-card.fail{border-color:color-mix(in srgb,var(--mag) 40%,transparent)}
+.acc-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.acc-h .n{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 13px 'JetBrains Mono';background:color-mix(in srgb,var(--ac,var(--steel)) 16%,transparent);color:var(--ac,var(--steel));border:1px solid color-mix(in srgb,var(--ac,var(--steel)) 32%,transparent)}
+.acc-h .t{flex:1;min-width:0}
+.acc-h .t b{display:block;font:800 12.5px 'Manrope'}
+.acc-h .t small{display:block;font:600 10px 'JetBrains Mono';color:var(--mut2);margin-top:2px}
+.meters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.meter{padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--sur3) 26%,transparent)}
+.meter.ok{border-color:color-mix(in srgb,var(--grn) 32%,transparent);background:color-mix(in srgb,var(--grn) 7%,transparent)}
+.meter.bad{border-color:color-mix(in srgb,var(--mag) 34%,transparent);background:color-mix(in srgb,var(--mag) 8%,transparent)}
+.meter small{display:block;font:700 8px 'Manrope';color:var(--mut2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.meter b{font:800 14px 'JetBrains Mono';display:block;line-height:1}
+.meter.ok b{color:var(--grn)}.meter.bad b{color:var(--mag)}
+.meter span{display:block;font:600 9px 'JetBrains Mono';color:var(--mut2);margin-top:3px;line-height:1.45}
+.pmatrix{border:1px solid var(--line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--sur2) 48%,transparent)}
+.pmatrix table{min-width:600px}
+.pmatrix td{text-align:center}
+.pmatrix td:first-child{text-align:left;font:600 11.5px 'JetBrains Mono'}
+.pmatrix td:first-child small{display:block;font:600 10px 'Manrope';color:var(--mut2);margin-top:2px}
+.pc{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.pc svg{width:12px;height:12px}
+.pc.on{background:linear-gradient(135deg,var(--grn),var(--teal));border-color:transparent;color:#04140E}
+.pc.lock{opacity:.45}
+.codebox{border:1px solid var(--line);border-radius:11px;background:#060A14;overflow:auto;max-height:46vh}
+[data-theme=light] .codebox{background:#101728}
+.codebox pre{padding:14px;font:500 10.5px/1.65 'JetBrains Mono';color:#C8D6F5;white-space:pre;min-width:min-content}
+#toasts{position:fixed;right:15px;bottom:44px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 26px))}
+.toast{display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:11px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sur2),var(--sur));border:1px solid color-mix(in srgb,var(--tc) 42%,transparent);box-shadow:0 11px 30px rgba(2,4,12,.55);animation:ti .25s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes ti{from{transform:translateY(11px) scale(.95);opacity:0}}
+.toast.out{animation:to .2s both}@keyframes to{to{transform:translateX(24px);opacity:0}}
+.toast .ti{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc)}
+.toast .ti svg{width:13px;height:13px}
+.toast p{flex:1;font:700 11.5px 'Manrope'}
+.toast p small{display:block;font:600 10px 'Manrope';color:var(--mut)}
+.toast .ta{border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);background:transparent;color:var(--tc);font:800 10.5px 'Manrope';padding:5px 9px;border-radius:7px;cursor:pointer;flex:0 0 auto}
+.toast::after{content:'';position:absolute;left:0;bottom:0;height:2px;background:var(--tc);width:100%;transform-origin:left;animation:tp var(--dur) linear both}
+.toast:hover::after{animation-play-state:paused}@keyframes tp{to{transform:scaleX(0)}}
+#fx{position:fixed;inset:0;z-index:95;pointer-events:none}
+.spark{position:absolute;width:6px;height:6px;border-radius:2px;background:var(--sc);animation:sp .7s cubic-bezier(.15,.8,.4,1) both}
+@keyframes sp{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.8,.3,1),transform .5s cubic-bezier(.2,.8,.3,1)}
+@media (max-width:1180px){:root{--rail:64px}.nav span,.nav .cnt,.rlabel,.rcard .who div,.rcard small,.rcard b{display:none}.nav{justify-content:center;padding:11px 0}.rcard{padding:7px}.rcard .who{margin:0;justify-content:center}}
+@media (max-width:860px){
+:root{--top:52px;--foot:26px}
+#app{grid-template-rows:var(--top) 1fr auto var(--foot)}
+#main{grid-template-columns:1fr}
+#rail{position:fixed;left:0;right:0;bottom:var(--foot);top:auto;flex-direction:row;border-right:0;border-top:1px solid var(--line2);padding:6px 8px;gap:4px;z-index:35;background:color-mix(in srgb,var(--sur) 96%,transparent);backdrop-filter:blur(16px);overflow-x:auto}
+#rail::-webkit-scrollbar{height:0}
+.nav{flex:0 0 auto;flex-direction:column;gap:2px;padding:6px 9px;min-width:60px;font-size:9px}
+.nav span{display:block;font-size:8.5px}
+.nav svg{width:18px;height:18px}
+.rsep,.rlabel,.rcard{display:none}
+#view{padding:13px 12px 18px}
+.brand small{display:none}.brand b{font-size:10px}
+#gsearch{max-width:none}
+#gsearch .kbd{display:none}
+#drawer{width:100%;top:var(--top);bottom:0}
+.vhead h1{font-size:17px}
+.vhead .acts{margin-left:0;width:100%}
+.frow,.frow.t{grid-template-columns:1fr}
+.meters{grid-template-columns:1fr}
+.tbl{max-height:none}
+#toasts{bottom:auto;top:60px;right:10px;left:10px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bg"><div class="g"></div><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div></div>
+
+<div id="login">
+  <div class="lg">
+    <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#141C3C"/><path d="M11 20h42l-7.5 25h-27z" fill="#1B2344" stroke="#35E0FF" stroke-width="2.4"/><circle cx="24" cy="30" r="3" fill="#FFB03A"/><circle cx="40" cy="30" r="3" fill="#FFB03A"/><circle cx="32" cy="38" r="3" fill="#3DDC97"/></svg>
+    <h1>ТИТАН CRM</h1>
+    <p>Шаг 0 · фундамент · вход по PIN устройства</p>
+    <div class="users" id="loginUsers"></div>
+    <div class="pin" id="pinBox"></div>
+    <button class="btn pri" id="bLogin" style="width:100%">Войти</button>
+    <div class="hint">Демо-доступ: владелец <b>123456</b> · менеджер <b>112233</b><br>Роли замерщика, монтажника и бухгалтера заведены в схеме, но включаются на шаге 6.</div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <header id="top">
+    <div class="brand" id="bHome">
+      <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#141C3C"/><path d="M6 11h24l-4.5 14h-15z" fill="#1B2344" stroke="#35E0FF" stroke-width="1.6"/><circle cx="13" cy="17" r="1.8" fill="#FFB03A"/><circle cx="23" cy="17" r="1.8" fill="#FFB03A"/><circle cx="18" cy="22" r="1.8" fill="#3DDC97"/></svg>
+      <div><b>ТИТАН CRM</b><small>шаг 0 · фундамент</small></div>
+    </div>
+    <div class="vr"></div>
+    <div id="gsearch"><input id="gq" placeholder="Поиск заказов, клиентов, позиций…" autocomplete="off"><span class="kbd">/</span></div>
+    <div class="sp"></div>
+    <button class="pill sync" id="bSync"><i></i><span id="syncTxt">синхронизировано</span></button>
+    <button class="pill" id="bRole"><i></i><span id="roleTxt">владелец</span></button>
+    <button class="ib" id="bSnd" title="Звук"></button>
+    <button class="ib" id="bThm" title="Тема"></button>
+    <button class="ib" id="bLock" title="Заблокировать"></button>
+  </header>
+  <div id="main">
+    <nav id="rail"></nav>
+    <section id="view"></section>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<aside id="drawer">
+  <div class="dh"><span class="di" id="dIcon"></span><span class="dt"><b id="dTitle"></b><small id="dSub"></small></span><button class="ib" id="dClose"></button></div>
+  <div class="dtabs" id="dTabs"></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+
+<div id="modal"><div class="sc" data-close="1"></div><div class="mo" id="moBox"></div></div>
+<div id="toasts"></div><div id="fx"></div>
+<input type="file" id="fileIn" accept=".json,.csv,application/json,text/csv" style="display:none">
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var num=function(v){var n=parseFloat(String(v==null?'':v).replace(',','.').replace(/\s/g,''));return isFinite(n)?n:0};
+var r2=function(v){return Math.round(v*100)/100};
+var NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+var money=function(v){return NF.format(r2(v))+' ₽'};
+var km=function(v){return Math.abs(v)>=1000000?(v/1000000).toFixed(1)+'М':Math.abs(v)>=1000?Math.round(v/1000)+'к':String(Math.round(v))};
+var uid=function(p){return (p||'id')+'_'+Math.random().toString(36).slice(2,10)};
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MOB=function(){return window.innerWidth<=860};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+
+var IC={
+orders:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h7M9 16h5"/>',
+clients:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2"/>',
+catalog:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+accept:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/>',
+audit:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/>',
+dl:'<path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/>',
+up:'<path d="M12 21V10M7.5 13.5 12 9l4.5 4.5M4 5h16"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>',
+moon:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.6 6.6 0 0 0 20 13.5z"/>',
+alert:'<path d="M12 3 2.5 20h19z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
+calc:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h3M13 12h3M8 16h3M13 16h3"/>',
+box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+sync:'<path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 3v5h-5M6 21v-5h5"/>',
+play:'<path d="M6 4l14 8-14 8z"/>',
+merge:'<path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="M18 12l-3-3M18 12l-3 3"/><path d="M6 21v-6"/>',
+home:'<path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-7h6v7"/>',
+phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+grid:'<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+sort:'<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>',
+star:'<path d="M12 2l2.9 6.3 6.9.8-5 4.8 1.3 6.8L12 18l-6.1 3.3 1.3-6.8-5-4.8 6.9-.8z"/>',
+bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+wand:'<path d="M15 4V2M15 10V8M11 6H9M21 6h-2M18 3l-1.5 1.5M18 9l-1.5-1.5"/><path d="M3 21l11-11 2 2L5 23z"/>'
+};
+var icon=function(n,st){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'+(st?' style="'+st+'"':'')+' aria-hidden="true">'+(IC[n]||IC.box)+'</svg>'};
+
+/* ══════════ КОНТРАКТ ══════════ */
+var STATUSES=[
+ ['new','Новый','#7E8CB0'],['measure_set','Замер назначен','#4C7DFF'],['measured','Замер сделан','#35E0FF'],
+ ['calc','Расчёт','#8B5CF6'],['approved','Согласован','#FFB03A'],['production','Производство','#2BB3A3'],
+ ['install','Монтаж','#FF8A5C'],['closed','Закрыт','#3DDC97'],['rejected','Отказ','#FF5C8A']];
+var stMap={};STATUSES.forEach(function(s){stMap[s[0]]={n:s[1],c:s[2]}});
+var SECTIONS=[['film','Полотно','#35E0FF'],['profile','Профиль','#4C7DFF'],['light','Свет','#FFB03A'],
+ ['electric','Электрика','#8B5CF6'],['cornice','Карнизы и ниши','#2BB3A3'],['work','Работы','#FF8A5C'],['other','Прочее','#7E8CB0']];
+var secMap={};SECTIONS.forEach(function(s){secMap[s[0]]={n:s[1],c:s[2]}});
+var KINDS=[['goods','Товар'],['service','Услуга'],['work','Работа монтажника'],['kit','Комплект']];
+var kindMap={};KINDS.forEach(function(k){kindMap[k[0]]=k[1]});
+var UNITS=[['pcs','шт'],['lm','п.м'],['m2','м²'],['kit','компл'],['reel','катушка'],['roll','рулон'],['visit','выезд']];
+var unitMap={};UNITS.forEach(function(u){unitMap[u[0]]=u[1]});
+var ROLES=[['owner','Владелец'],['manager','Менеджер'],['measurer','Замерщик'],['installer','Монтажник'],['accountant','Бухгалтер']];
+var PERM={
+ price_buy:{owner:1,manager:1,measurer:0,installer:0,accountant:1},
+ rate_install:{owner:1,manager:0,measurer:0,installer:0,accountant:1},
+ total_buy:{owner:1,manager:1,measurer:0,installer:0,accountant:1},
+ total_install:{owner:1,manager:0,measurer:0,installer:0,accountant:1},
+ profit:{owner:1,manager:0,measurer:0,installer:0,accountant:1},
+ phone:{owner:1,manager:1,measurer:1,installer:1,accountant:0},
+ audit:{owner:1,manager:1,measurer:0,installer:0,accountant:1}};
+var USERS=[{id:'u_owner',name:'Пётр Николаевич',short:'Пётр',role:'owner',pin:'123456'},
+           {id:'u_mgr',name:'Марина',short:'Марина',role:'manager',pin:'112233'}];
+
+/* эталоны приёмки A — проверенные факты */
+var FIX=[
+ {slot:1,title:'26-0001 · Химки, зал',client:'Пётр',object:'Химки, Юбилейный 12',room:'Зал 20 м²',src:'документ 3',
+  pct:0,sum:0,round:0,min:16000,high:false,factC:20249,factB:4273,factI:6638,
+  lines:[['FILM-MSD-PRE-MAT','Полотно Premium MSD матовое',10.92,699,130,150],
+         ['PRF-PVH-WALL','Профиль',14,299,70,150],
+         ['LGT-GX53-CHR','Точечный светильник GX53',6,350,190,0],
+         ['WRK-POINT','точка',6,600,50,250],
+         ['ELC-WIRE-3X15','провод',14,130,15,50],
+         ['OTH-INSERT','вставка',14,65,16,50]]},
+ {slot:2,title:'26-0002 · Люберцы, кухня',client:'Ольга',object:'Люберцы, Победы 4',room:'Кухня 12 м²',src:'документ 7',
+  pct:0,sum:0,round:0,min:16000,high:false,factC:25374,factB:8359,factI:3900,
+  lines:[['FILM-BAUF270-SAT','Полотно BAUF 270 сатин',12,849,240,150],
+         ['PRF-PVH-WALL','Профиль',14,299,70,150],
+         ['LGT-LINE-30','Световая линия 3 см',6,1500,600,0],
+         ['ELC-PSU-150','Блок питания 24V 150 Вт',1,2000,900,0]]},
+ {slot:3,title:'26-0003 · Москва, санузел',client:'Сергей',object:'Москва, Ленинский 88',room:'Санузел 4 м²',src:'документ 1',
+  pct:0,sum:0,round:0,min:16000,high:false,factC:16000,factB:1420,factI:2300,
+  lines:[['FILM-MSD-CLS-MAT','Полотно Classic MSD матовое',4,499,120,150],
+         ['PRF-PVH-CEIL','Профиль ПВХ потолочный',8,299,70,150],
+         ['LGT-GU10-CHR','Точечный светильник GU10',4,150,80,0],
+         ['WRK-PIPE','Обход трубы',2,500,30,250]]},
+ {slot:4,title:'26-0004 · студия, потолок 3.4 м',client:'Дизайн-студия',object:'Москва, Пресненская 6',room:'Студия 46 м²',src:'документ 2',
+  pct:0,sum:0,round:0,min:20000,high:false,factC:158054,factB:51840,factI:35400,
+  lines:[['FILM-BAUF270-MAT','Полотно BAUF 270 матовое',46,849,240,150],
+         ['PRF-FLOAT','Профиль парящий',30,1500,250,700],
+         ['LGT-LINE-50','Световая линия 5 см',18,1500,600,0],
+         ['LGT-TRACK-MAG','Трек магнитный',8,3500,2000,0],
+         ['CRN-PK14','Карниз скрытый ПК14',5,3800,1300,1500]]},
+ {slot:5,title:'26-0005 · без шапки',client:'',object:'',room:'',src:'документ 9',
+  pct:0,sum:0,round:0,min:16000,high:false,factC:20876,factB:3518,factI:6739,
+  lines:[['FILM-MSD-PRE-MAT','премиум',15.29,699,130,150],
+         ['WRK-CHAND','люстра',1,999,50,500],
+         ['WRK-BEAM','брус',3,1200,120,400],
+         ['CRN-SLOTT80','карниз',2.3,350,0,150],
+         ['PRF-PVH-WALL','профиль',16,299,70,150]]}
+];
+
+/* ══════════ РАСЧЁТ (проверенная формула) ══════════ */
+function calc(o){
+  var bc=0,bb=0,bi=0;
+  (o.lines||[]).forEach(function(l){bc+=num(l.qty)*num(l.pc);bb+=num(l.qty)*num(l.pb);bi+=num(l.qty)*num(l.ri)});
+  var high=o.high?Math.round(bc*0.15):0;
+  var sub=bc+high;
+  var mk=sub*num(o.pct)/100+Math.round(num(o.sum));
+  var raw=sub+mk;
+  var step=num(o.round);
+  var res=step>0?Math.round(raw/step)*step:r2(raw);
+  var total=raw>0?Math.max(res,num(o.min)):0;
+  return{baseC:r2(bc),baseB:r2(bb),baseI:r2(bi),high:high,sub:r2(sub),mk:r2(mk),raw:r2(raw),res:r2(res),
+    total:r2(total),buy:r2(bb),inst:r2(bi),profit:r2(total-bb-bi),step:step};
+}
+
+/* ══════════ ХРАНИЛИЩЕ (B5: IndexedDB + localStorage) ══════════ */
+var DB={db:null,ok:false};
+function idbOpen(){
+  return new Promise(function(res){
+    if(!window.indexedDB){res(false);return}
+    try{
+      var rq=indexedDB.open('titan_crm_step0',1);
+      rq.onupgradeneeded=function(e){
+        var d=e.target.result;
+        if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');
+        if(!d.objectStoreNames.contains('queue'))d.createObjectStore('queue',{keyPath:'lid'});
+      };
+      rq.onsuccess=function(e){DB.db=e.target.result;DB.ok=true;res(true)};
+      rq.onerror=function(){res(false)};
+      setTimeout(function(){if(!DB.db)res(false)},2500);
+    }catch(e){res(false)}
+  });
+}
+function idbPut(store,val,key){
+  return new Promise(function(res){
+    if(!DB.ok){res(false);return}
+    try{var tx=DB.db.transaction(store,'readwrite');var s=tx.objectStore(store);
+      key===undefined?s.put(val):s.put(val,key);
+      tx.oncomplete=function(){res(true)};tx.onerror=function(){res(false)};
+    }catch(e){res(false)}
+  });
+}
+function idbGet(store,key){
+  return new Promise(function(res){
+    if(!DB.ok){res(null);return}
+    try{var tx=DB.db.transaction(store,'readonly');var rq=tx.objectStore(store).get(key);
+      rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){res(null)};
+    }catch(e){res(null)}
+  });
+}
+function idbAll(store){
+  return new Promise(function(res){
+    if(!DB.ok){res([]);return}
+    try{var tx=DB.db.transaction(store,'readonly');var rq=tx.objectStore(store).getAll();
+      rq.onsuccess=function(){res(rq.result||[])};rq.onerror=function(){res([])};
+    }catch(e){res([])}
+  });
+}
+function idbDel(store,key){
+  return new Promise(function(res){
+    if(!DB.ok){res(false);return}
+    try{var tx=DB.db.transaction(store,'readwrite');tx.objectStore(store).delete(key);
+      tx.oncomplete=function(){res(true)};tx.onerror=function(){res(false)};
+    }catch(e){res(false)}
+  });
+}
+var LS='titan_crm_step0_v1';
+function persist(){
+  var pack={clients:S.clients,objects:S.objects,rooms:S.rooms,items:S.items,kits:S.kits,orders:S.orders,
+    audit:S.audit,events:S.events,views:S.views,counter:S.counter,settings:S.settings};
+  try{localStorage.setItem(LS,JSON.stringify(pack))}catch(e){}
+  idbPut('kv',pack,'state');
+}
+function persistSession(){try{localStorage.setItem(LS+'_sess',JSON.stringify({uid:S.uid,theme:S.theme,snd:S.snd}))}catch(e){}}
+
+/* ══════════ ГЕНЕРАЦИЯ КАТАЛОГА ══════════ */
+function rng(seed){var s=seed;return function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff}}
+function buildCatalog(){
+  var items=[],kits=[],R=rng(20261215);
+  var add=function(a,sec,sub,n,kind,unit,pc,pb,ri){
+    items.push({id:uid('it'),article:a,section:sec,subgroup:sub,name:n,kind:kind,unit:unit,
+      pc:pc,pb:pb,ri:ri,active:true,created:Date.now()});return a};
+  /* позиции, точно соответствующие эталонам */
+  add('FILM-MSD-PRE-MAT','film','MSD Premium','Полотно Premium MSD матовое','goods','m2',699,130,150);
+  add('FILM-MSD-CLS-MAT','film','MSD Classic','Полотно Classic MSD матовое','goods','m2',499,120,150);
+  add('FILM-BAUF270-SAT','film','BAUF 270','Полотно BAUF 270 сатин','goods','m2',849,240,150);
+  add('FILM-BAUF270-MAT','film','BAUF 270','Полотно BAUF 270 матовое','goods','m2',849,240,150);
+  add('PRF-PVH-WALL','profile','ПВХ','Профиль ПВХ стеновой','goods','lm',299,70,150);
+  add('PRF-PVH-CEIL','profile','ПВХ','Профиль ПВХ потолочный','goods','lm',299,70,150);
+  add('PRF-FLOAT','profile','Парящий','Профиль парящий','goods','lm',1500,250,700);
+  add('LGT-GX53-CHR','light','Точки GX53','Точечный светильник GX53 хром','goods','pcs',350,190,0);
+  add('LGT-GU10-CHR','light','Точки GU10','Точечный светильник GU10 хром','goods','pcs',150,80,0);
+  add('LGT-LINE-30','light','Световые линии','Световая линия 3 см','goods','lm',1500,600,0);
+  add('LGT-LINE-50','light','Световые линии','Световая линия 5 см','goods','lm',1500,600,0);
+  add('LGT-TRACK-MAG','light','Треки','Трек магнитный','goods','lm',3500,2000,0);
+  add('ELC-PSU-150','electric','Блоки 24V','Блок питания 24V 150 Вт','goods','pcs',2000,900,0);
+  add('ELC-WIRE-3X15','electric','Провод','Провод ВВГнг 3×1.5','goods','lm',130,15,50);
+  add('CRN-PK14','cornice','ПК14','Карниз скрытый ПК14','goods','lm',3800,1300,1500);
+  add('CRN-SLOTT80','cornice','SLOTT 80','Ниша SLOTT 80','goods','lm',350,0,150);
+  add('OTH-INSERT','other','Вставки','Вставка / заглушка','goods','lm',65,16,50);
+  add('WRK-POINT','work','Свет','Установка точки освещения','work','pcs',600,50,250);
+  add('WRK-PIPE','work','Обходы','Обход трубы','work','pcs',500,30,250);
+  add('WRK-CHAND','work','Свет','Монтаж люстры / закладной','work','pcs',999,50,500);
+  add('WRK-BEAM','work','Обходы','Обход бруса / балки','work','lm',1200,120,400);
+  /* семейства для наполнения до 300+ */
+  var films=[['MSD Classic','CLS',490,206],['MSD Premium','PRE',640,282],['BAUF 205','B205',520,224],
+             ['BAUF 230','B230',590,260],['BAUF 270','B270',720,331],['Тектум','TEC',780,367],['Descor ткань','DSC',1650,825]];
+  var texs=[['матовое','MAT',1],['сатин','SAT',1.08],['глянец','GLO',1.12]];
+  var widths=[[320,'320',1],[500,'500',1.18],[600,'600',1.32]];
+  films.forEach(function(f){texs.forEach(function(t){widths.forEach(function(w){
+    var a='FILM-'+f[1]+'-'+t[1]+'-'+w[1];
+    if(items.some(function(x){return x.article===a}))return;
+    var pc=Math.round(f[2]*t[2]*w[2]/10)*10, pb=Math.round(f[3]*t[2]*w[2]/10)*10;
+    add(a,'film',f[0],'Полотно '+f[0]+' '+t[0]+' '+w[0]+' см','goods','m2',pc,pb,150);
+  })})});
+  var profs=[['ПВХ стеновой','PVH-W',180,45,40],['ПВХ потолочный','PVH-C',190,50,40],['Алюминиевый','ALU',340,95,55],
+             ['Теневой EuroKraab','SHD',690,230,90],['Парящий','FLT',940,310,110],['Разделительный','SPL',420,120,70],
+             ['Прищепка ткань','CLP',560,190,80],['Гарпунный','HRP',260,80,50]];
+  profs.forEach(function(p){[1,2].forEach(function(v){
+    var a='PRF-'+p[1]+(v>1?'-V'+v:'');
+    if(items.some(function(x){return x.article===a}))return;
+    add(a,'profile',p[0],'Профиль '+p[0]+(v>1?' усиленный':''),'goods','lm',p[2]*v===p[2]?p[2]:Math.round(p[2]*(v>1?1.25:1)/10)*10,p[3],p[4]);
+  })});
+  var spots=[['GX53','GX53',350,190],['GU10','GU10',300,160],['MR16','MR16',330,175]];
+  var finishes=[['хром','CHR',1],['белый','WHT',.92],['чёрный','BLK',1.06],['сатин镍','SAT',1.12],['золото','GLD',1.35]];
+  spots.forEach(function(s){finishes.forEach(function(f){
+    var a='LGT-'+s[1]+'-'+f[1];
+    if(items.some(function(x){return x.article===a}))return;
+    add(a,'light','Точки '+s[1],'Точечный светильник '+s[0]+' '+f[0],'goods','pcs',Math.round(s[2]*f[2]/10)*10,Math.round(s[3]*f[2]/10)*10,0);
+  })});
+  var lamps=[['GX53 7W','GX53-7',210,90],['GX53 9W','GX53-9',240,105],['GX53 12W','GX53-12',290,130],
+             ['GU10 5W','GU10-5',180,75],['GU10 7W','GU10-7',210,90],['MR16 6W','MR16-6',200,85]];
+  var temps=[['3000K','30',1],['4000K','40',1.04],['6000K','60',1.02]];
+  lamps.forEach(function(l){temps.forEach(function(t){
+    add('LMP-'+l[1]+'-'+t[1],'light','Лампы','Лампа '+l[0]+' '+t[0],'goods','pcs',Math.round(l[2]*t[2]/5)*5,Math.round(l[3]*t[2]/5)*5,0);
+  })});
+  [15,30,50].forEach(function(w){temps.forEach(function(t){
+    var a='LGT-LINE-'+w+'-'+t[1];
+    if(items.some(function(x){return x.article===a}))return;
+    add(a,'light','Световые линии','Световая линия '+(w/10)+' см '+t[0],'goods','lm',1500,600,0);
+  })});
+  ['3000K','4000K','6000K','RGB'].forEach(function(t,i){
+    add('ELC-LED-'+(i+1),'electric','Лента 24V','Лента 28 Вт/м 24V '+t+' катушка 5 м','goods','reel',2450,1150,0);
+  });
+  [60,100,150,200,300,400,600].forEach(function(w){
+    var a='ELC-PSU-'+w;if(items.some(function(x){return x.article===a}))return;
+    add(a,'electric','Блоки 24V','Блок питания 24V '+w+' Вт','goods','pcs',Math.round(w*13.3/10)*10,Math.round(w*6/10)*10,0);
+  });
+  [['Выключатель 1кл','SW1',450,180,150],['Выключатель 2кл','SW2',560,220,150],['Выключатель 3кл','SW3',680,270,150],
+   ['Разделитель фаз','SPL',1650,780,300],['Беспроводной выключатель','WLS',2200,1100,120],
+   ['Контроллер RGB','RGB',1200,520,150],['Датчик движения','SNS',350,120,80]].forEach(function(x){
+    add('ELC-'+x[1],'electric','Управление',x[0],'goods','pcs',x[2],x[3],x[4]);
+  });
+  [['Клеммник 2','KLM2',35,10,0],['Клеммник 3','KLM3',45,14,0],['Провод 3×2.5','W325',180,25,50],
+   ['Гофра 16','GOF',45,12,0],['Кабель-канал','KAN',95,30,0]].forEach(function(x){
+    add('ELC-'+x[1],'electric','Монтажное',x[0],'goods','lm',x[2],x[3],x[4]);
+  });
+  [['ПК14','PK14',1150,520,210],['ПК5','PK5',950,460,200],['Flexy Gardina 2 05','FLX',1490,720,240],
+   ['БП40','BP40',780,330,180],['Alteza Sigma','ALT',1290,610,230],['SLOTT 80','SLT',1080,490,210]].forEach(function(x){
+    add('CRN-'+x[1],'cornice',x[0],'Карниз / ниша '+x[0],'goods','lm',x[2],x[3],x[4]);
+  });
+  [['Угловой стык 90','J90',850,320,220],['Угловой стык 45','J45',920,360,240],['Соединитель прямой','JST',420,160,120],
+   ['Торцевая заглушка','JEND',180,60,60]].forEach(function(x){
+    add('CRN-'+x[1],'cornice','Стыки',x[0],'goods','pcs',x[2],x[3],x[4]);
+  });
+  [['Монтаж полотна за м²','MNT-M2',0,0,300],['Монтаж профиля п.м','MNT-PRF',0,0,150],
+   ['Монтаж световой линии п.м','MNT-LINE',0,0,150],['Монтаж трека п.м','MNT-TRK',0,0,90],
+   ['Монтаж карниза п.м','MNT-CRN',0,0,210],['Монтаж ниши п.м','MNT-NCH',0,0,180],
+   ['Обход бруса п.м','MNT-BEAM',0,0,400],['Обход колонны','MNT-COL',600,200,150],
+   ['Люк ревизии','MNT-HATCH',700,300,180],['Вентрешётка','MNT-VENT',150,60,50],
+   ['Блок кондиционера','MNT-AC',1800,700,400],['Демонтаж м²','DEMO',250,0,90],
+   ['Переход уровня п.м','MNT-LVL',1300,380,220],['Сварка шва п.м','MNT-SEAM',350,120,60]].forEach(function(x){
+    add('WRK-'+x[1],'work','Монтаж',x[0],'work',x[1]==='MNT-M2'||x[1]==='DEMO'?'m2':(x[1].indexOf('MNT-')===0?'lm':'pcs'),x[2],x[3],x[4]);
+  });
+  [['Выезд замерщика','ZAM',0,0,0],['Доставка по Москве','DLV',900,0,0],['Подъём на этаж','LFT',300,0,0],
+   ['Срочный монтаж','URG',3500,0,0]].forEach(function(x){
+    add('SRV-'+x[1],'work','Выезды',x[0],'service','visit',x[2],x[3],x[4]);
+  });
+  [['Кольцо 60','R60',60,18,0],['Кольцо 90','R90',75,22,0],['Кольцо 120','R120',95,30,0],
+   ['Кольцо 150','R150',120,38,0],['Заглушка угла','CAP',40,12,0],['Крепёж саморез','SCR',6,2,0],
+   ['Дюбель','DWB',8,3,0],['Гарпун п.м','HRP',40,15,0],['Лента малярная','TPE',120,45,0],
+   ['Плёнка защитная','FLM',35,12,0]].forEach(function(x){
+    add('OTH-'+x[1],'other','Расходники',x[0],'goods',x[1]==='HRP'?'lm':'pcs',x[2],x[3],x[4]);
+  });
+  var colors=['белый','бежевый','серый','графит','чёрный','синий','зелёный','красный','коричневый','золото','серебро','молочный'];
+  colors.forEach(function(c,i){
+    add('FILM-COL-'+(i+1),'film','Цветные','Полотно цветное '+c,'goods','m2',Math.round((720+R()*260)/10)*10,Math.round((330+R()*140)/10)*10,150);
+  });
+  var extra=['Платформа под люстру','Закладная под карниз','Термокольцо усиленное','Профиль угловой','Светильник поворотный',
+    'Спот накладной','Подвес декоративный','Шинопровод 1ф','Шинопровод 3ф','Адаптер трека','Коннектор трека','Торец трека',
+    'Рассеиватель матовый','Рассеиватель прозрачный','Профиль врезной','Профиль накладной','Заглушка профиля','Клипса профиля'];
+  extra.forEach(function(n,i){
+    var sec=i<6?'light':(i<12?'light':'profile');
+    add('XTR-'+(i+1),sec,'Дополнительно',n,'goods',i%3===0?'lm':'pcs',Math.round((180+R()*900)/10)*10,Math.round((70+R()*400)/10)*10,i%4===0?90:0);
+  });
+  /* комплекты */
+  var kitDefs=[
+   ['KIT-POINT-GX53','Точка GX53 в сборе',['LGT-GX53-CHR','LMP-GX53-9-30','OTH-R90','WRK-POINT'],[1,1,1,1]],
+   ['KIT-POINT-GU10','Точка GU10 в сборе',['LGT-GU10-CHR','LMP-GU10-7-30','OTH-R90','WRK-POINT'],[1,1,1,1]],
+   ['KIT-LINE-30','Световая линия 3 см комплект',['LGT-LINE-30','ELC-LED-1','ELC-PSU-150','WRK-MNT-LINE'],[1,.2,1,1]],
+   ['KIT-FLOAT','Парящий контур комплект',['PRF-FLOAT','ELC-LED-1','ELC-PSU-150','WRK-MNT-PRF'],[1,.2,1,1]],
+   ['KIT-CRN-PK14','Карниз ПК14 комплект',['CRN-PK14','CRN-JST','WRK-MNT-CRN'],[1,.2,1]]
+  ];
+  kitDefs.forEach(function(k){
+    var pc=0,pb=0,ri=0,comps=[];
+    k[2].forEach(function(a,i){
+      var it=items.find(function(x){return x.article===a});if(!it)return;
+      var q=k[3][i];pc+=it.pc*q;pb+=it.pb*q;ri+=it.ri*q;
+      comps.push({article:a,qty:q});
+    });
+    var id=add(k[0],secMap[items.find(function(x){return x.article===k[2][0]}).section]?items.find(function(x){return x.article===k[2][0]}).section:'light','Комплекты',k[1],'kit','kit',Math.round(pc/10)*10,Math.round(pb/10)*10,Math.round(ri/10)*10);
+    kits.push({kit:id,components:comps});
+  });
+  return{items:items,kits:kits};
+}
+
+/* ══════════ СИД ══════════ */
+function seed(){
+  var cat=buildCatalog();
+  var clients=[],objects=[],rooms=[],orders=[],audit=[],events=[];
+  var names=[['Пётр','person','79161234567'],['Ольга','person','79262345678'],['Сергей','person','79033456789'],
+    ['Дизайн-студия «Форма»','company','74951234567'],['Марина','person','79174567890'],['Алексей','person','79855678901'],
+    ['Ирина','person','79266789012'],['ООО «СтройДом»','company','74957654321'],['Дмитрий','person','79107890123'],
+    ['Елена','person','79258901234'],['Прораб Виктор','agent','79169012345'],['Анна','person','79030123456'],
+    ['Кафе «Утро»','company','74959876543'],['Николай','person','79171234509'],['Татьяна','person','79852345618']];
+  var addrs=[['Москва','Ленинский пр-т','88','2','14','5'],['Химки','Юбилейный пр-т','12','1','3','8'],
+    ['Люберцы','Победы пр-т','4','2','9','12'],['Москва','Пресненская наб.','6','1','21','44'],
+    ['Москва','Профсоюзная','104','3','5','7'],['Балашиха','Ленина','24','1','2','19'],
+    ['Мытищи','Мира','8','2','7','33'],['Москва','Вавилова','17','1','4','2'],
+    ['Красногорск','Павшинская','5','2','11','61'],['Москва','Академика Янгеля','3','1','6','15'],
+    ['Одинцово','Молодёжная','14','1','3','8'],['Москва','Вернадского','92','2','8','27'],
+    ['Москва','Мясницкая','24','1','2','3'],['Химки','Молодёжная','7','1','5','40'],
+    ['Реутов','Юбилейный','19','2','4','22']];
+  names.forEach(function(n,i){
+    var cid=uid('cl');
+    clients.push({id:cid,kind:n[1],name:n[0],phone:n[2],inn:n[1]==='company'?String(7700000000+i*137):'',note:'',merged:null,created:Date.now()-i*86400000*3});
+    var oid=uid('ob'),a=addrs[i];
+    objects.push({id:oid,client:cid,city:a[0],street:a[1],house:a[2],entrance:a[3],floor:a[4],flat:a[5],intercom:'#'+a[5],block:'',created:Date.now()});
+    var rn=['Зал','Кухня','Спальня','Санузел','Коридор'];
+    var rc=['living','kitchen','bedroom','bath','hall'];
+    var cnt=1+(i%3);
+    for(var k=0;k<cnt;k++){
+      rooms.push({id:uid('rm'),object:oid,name:rn[(i+k)%5],kind:rc[(i+k)%5],height:2.5+((i+k)%4)*.2,area:8+((i*7+k*11)%30)});
+    }
+  });
+  /* 5 эталонных заказов */
+  FIX.forEach(function(f,idx){
+    var cl=clients.find(function(c){return c.name.indexOf(f.client)===0})||clients[idx];
+    var ob=objects.find(function(o){return o.client===cl.id});
+    var rm=rooms.find(function(r){return r.object===ob.id});
+    var oid=uid('or');
+    var lines=f.lines.map(function(l){
+      var it=cat.items.find(function(x){return x.article===l[0]});
+      return{id:uid('ln'),item:it?it.id:null,article:l[0],name:l[1],qty:l[2],pc:l[3],pb:l[4],ri:l[5],source:'cad'};
+    });
+    var o={id:oid,number:'26-'+String(idx+1).padStart(4,'0'),client:cl.id,object:ob.id,room:rm?rm.id:null,
+      status:['closed','closed','closed','closed','install'][idx],reason:'',
+      pct:f.pct,sum:f.sum,round:f.round,min:f.min,high:f.high,lines:lines,
+      factC:f.factC,factB:f.factB,factI:f.factI,fixture:idx+1,src:f.src,
+      created:Date.now()-(5-idx)*86400000*6,updated:Date.now()};
+    var c=calc(o);o.tc=c.total;o.tb=c.buy;o.ti=c.inst;
+    orders.push(o);
+    events.push({id:uid('ev'),order:oid,kind:'recalc',payload:{base:c.baseC,total:c.total},device:'seed',lid:uid('l'),ts:Date.now()});
+  });
+  /* ещё 9 живых заказов */
+  var R=rng(777);
+  for(var i=0;i<9;i++){
+    var cl=clients[(i+5)%clients.length],ob=objects.find(function(o){return o.client===cl.id});
+    var rm=rooms.find(function(r){return r.object===ob.id});
+    var st=STATUSES[i%8][0];
+    var lines=[],n=3+Math.floor(R()*4);
+    for(var k=0;k<n;k++){
+      var it=cat.items[Math.floor(R()*cat.items.length)];
+      if(it.kind==='kit')continue;
+      lines.push({id:uid('ln'),item:it.id,article:it.article,name:it.name,qty:r2(2+R()*24),pc:it.pc,pb:it.pb,ri:it.ri,source:'manual'});
+    }
+    var oid=uid('or');
+    var o={id:oid,number:'26-'+String(6+i).padStart(4,'0'),client:cl.id,object:ob.id,room:rm?rm.id:null,
+      status:st,reason:st==='rejected'?'Клиент отложил ремонт':'',
+      pct:[0,0,10,15][i%4],sum:0,round:[0,0,500,500][i%4],min:16000,high:false,lines:lines,
+      factC:'',factB:'',factI:'',fixture:0,src:'',created:Date.now()-i*86400000*2,updated:Date.now()};
+    var c=calc(o);o.tc=c.total;o.tb=c.buy;o.ti=c.inst;
+    orders.push(o);
+  }
+  audit.push({id:uid('au'),entity:'system',eid:null,field:'seed',old:'',new:'каталог '+cat.items.length+' позиций',event:'sum',user:'u_owner',ts:Date.now()});
+  return{clients:clients,objects:objects,rooms:rooms,items:cat.items,kits:cat.kits,orders:orders,audit:audit,events:events};
+}
+
+/* ══════════ STATE ══════════ */
+var S={uid:null,role:'owner',theme:'dark',snd:true,view:'orders',
+  clients:[],objects:[],rooms:[],items:[],kits:[],orders:[],audit:[],events:[],views:[],queue:[],
+  counter:{26:14},settings:{tol:1,offline:false,autoSync:true},
+  filters:{orders:{q:'',status:'all',sort:'created',dir:-1},clients:{q:'',kind:'all',sort:'name',dir:1},
+    catalog:{q:'',section:'all',kind:'all',sort:'name',dir:1},audit:{q:'',event:'all'}},
+  sel:{},drawer:null,dtab:'lines',undo:[],accRun:null,loginUser:'u_owner',pin:''};
+var VIEWDef=[
+ ['orders','Заказы','orders','#FFB03A','#FF8A5C'],
+ ['clients','Клиенты','clients','#35E0FF','#4C7DFF'],
+ ['catalog','Каталог','catalog','#8B5CF6','#FF5C8A'],
+ ['accept','Приёмка B','accept','#3DDC97','#2BB3A3'],
+ ['audit','Журнал','audit','#2BB3A3','#3DDC97'],
+ ['settings','Настройки','settings','#7E8CB0','#4C7DFF']];
+
+function can(f){return !!(PERM[f]&&PERM[f][S.role])}
+function me(){return USERS.find(function(u){return u.id===S.uid})||USERS[0]}
+function itemById(id){return S.items.find(function(i){return i.id===id})}
+function itemByArt(a){return S.items.find(function(i){return i.article===a})}
+function clientById(id){return S.clients.find(function(c){return c.id===id})}
+function orderById(id){return S.orders.find(function(o){return o.id===id})}
+function objsOf(cid){return S.objects.filter(function(o){return o.client===cid})}
+function roomsOf(oid){return S.rooms.filter(function(r){return r.object===oid})}
+function phoneNorm(p){var d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d}
+function phoneFmt(p){var d=phoneNorm(p);if(d.length!==11)return p||'—';return '+7 '+d.slice(1,4)+' '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9,11)}
+function addrOf(o){if(!o)return '—';return [o.city,o.street,o.house?(o.house+(o.block?' к'+o.block:'')):'',o.flat?('кв. '+o.flat):''].filter(Boolean).join(', ')}
+
+/* ══════════ ЗВУК ══════════ */
+var AC=null;
+function actx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,dur,type,vol,delay){
+  if(!S.snd)return;var c=actx();if(!c)return;
+  var t0=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t0);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.04);
+}
+var SFX={tick:function(){tone(1150,.03,'sine',.028)},
+pick:function(){tone(760,.05,'triangle',.045);tone(1120,.06,'sine',.026,.035)},
+ok:function(){tone(659,.09,'triangle',.045);tone(880,.09,'triangle',.045,.06);tone(1175,.14,'triangle',.045,.12)},
+warn:function(){tone(430,.07,'square',.028);tone(330,.09,'square',.028,.08)},
+del:function(){tone(300,.11,'sawtooth',.03)},
+cash:function(){tone(880,.06,'sine',.04);tone(1320,.1,'sine',.03,.05)}};
+
+function toast(msg,o){
+  o=o||{};var ty=o.type||'success';
+  var tc={success:'#3DDC97',info:'#6FA8FF',warn:'#FFB03A',danger:'#FF5C6E'}[ty];
+  var ic={success:'check',info:'bolt',warn:'alert',danger:'trash'}[ty];
+  var box=$('#toasts');if(!box)return;
+  var el=document.createElement('div');el.className='toast';
+  var dur=o.dur||(o.action?7000:2800);
+  el.style.setProperty('--tc',tc);el.style.setProperty('--dur',dur+'ms');
+  el.innerHTML='<span class="ti">'+icon(o.icon||ic[ty])+'</span><p>'+esc(msg)+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</p>'+(o.action?'<button class="ta" type="button">'+esc(o.action.label)+'</button>':'');
+  box.appendChild(el);while(box.children.length>4)box.removeChild(box.firstChild);
+  var tm=setTimeout(kill,dur);
+  function kill(){clearTimeout(tm);el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},220)}
+  el.addEventListener('mouseenter',function(){clearTimeout(tm)});
+  el.addEventListener('mouseleave',function(){tm=setTimeout(kill,1200)});
+  if(o.action){var b=el.querySelector('.ta');if(b)b.addEventListener('click',function(){o.action.fn();kill()})}
+}
+function burst(x,y){
+  if(REDUCED)return;var fx=$('#fx');if(!fx)return;
+  var cs=['#3DDC97','#35E0FF','#FFB03A','#8B5CF6','#2BB3A3','#4C7DFF'];
+  for(var i=0;i<18;i++){
+    var s=document.createElement('i');s.className='spark';
+    var a=Math.random()*6.283,d=40+Math.random()*70;
+    s.style.cssText='left:'+x+'px;top:'+y+'px;--sc:'+cs[i%6]+';--tx:'+(Math.cos(a)*d).toFixed(1)+'px;--ty:'+(Math.sin(a)*d).toFixed(1)+'px';
+    fx.appendChild(s);(function(e){setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},740)})(s);
+  }
+}
+function copyText(t,m){
+  function done(){SFX.tick();toast(m||'Скопировано')}
+  function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;left:-9999px';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);done()}catch(e){toast('Не удалось скопировать',{type:'warn'})}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
+}
+function dl(name,content,mime){
+  try{var b=new Blob(['\ufeff'+content],{type:(mime||'text/plain')+';charset=utf-8'});
+    var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u)},5000);SFX.tick();
+  }catch(e){toast('Скачивание недоступно',{type:'warn'})}
+}
+function logAudit(entity,eid,field,oldv,newv,event){
+  S.audit.unshift({id:uid('au'),entity:entity,eid:eid,field:field,old:String(oldv==null?'':oldv),new:String(newv==null?'':newv),event:event,user:S.uid,ts:Date.now()});
+  if(S.audit.length>400)S.audit.length=400;
+}
+function pushQueue(kind,payload){
+  var e={lid:uid('l'),kind:kind,payload:payload,ts:Date.now(),device:S.uid,state:'pending'};
+  S.queue.push(e);idbPut('queue',e);
+  if(S.settings.autoSync&&!S.settings.offline)setTimeout(syncNow,700);
+  renderFoot();renderSync();
+}
+function syncNow(){
+  if(S.settings.offline){toast('Оффлайн-режим включён',{type:'info',sub:'правки копятся в очереди',dur:2200});return}
+  if(!S.queue.length){renderSync();return}
+  var n=S.queue.length;
+  S.queue.forEach(function(e){
+    S.events.push({id:uid('ev'),order:e.payload.order||null,kind:e.kind,payload:e.payload,device:S.uid,lid:e.lid,ts:e.ts});
+    idbDel('queue',e.lid);
+  });
+  S.queue=[];
+  if(S.events.length>600)S.events=S.events.slice(-600);
+  persist();renderSync();renderFoot();
+  SFX.tick();toast('Синхронизировано: '+n,{sub:'события отправлены на сервер',dur:2400});
+}
+
+/* ══════════ РЕНДЕР: КАРКАС ══════════ */
+function renderRail(){
+  var el=$('#rail');if(!el)return;
+  var counts={orders:S.orders.length,clients:S.clients.length,catalog:S.items.length,accept:5,audit:S.audit.length,settings:''};
+  var h=VIEWDef.map(function(v){
+    return '<button type="button" class="nav'+(S.view===v[0]?' on':'')+'" data-view="'+v[0]+'" style="--nc1:'+v[3]+';--nc2:'+v[4]+'">'+
+      icon(v[2])+'<span>'+v[1]+'</span>'+(counts[v[0]]!==''?'<span class="cnt">'+counts[v[0]]+'</span>':'')+'</button>';
+  }).join('');
+  h+='<div class="rsep"></div><div class="rlabel">Быстро</div>'+
+    '<button type="button" class="nav" data-act="new-order">'+icon('plus')+'<span>Новый заказ</span></button>'+
+    '<button type="button" class="nav" data-act="new-client">'+icon('clients')+'<span>Новый клиент</span></button>'+
+    '<button type="button" class="nav" data-act="run-accept">'+icon('play')+'<span>Прогнать приёмку</span></button>';
+  var u=me();
+  h+='<div class="rcard"><div class="who"><span class="av">'+esc(u.short[0])+'</span><div><small>Вошёл как</small><b>'+esc(u.short)+'</b></div></div>'+
+    '<small>Роль</small><b style="color:var(--cyan)">'+esc(ROLES.find(function(r){return r[0]===S.role})[1])+'</b></div>';
+  el.innerHTML=h;
+}
+function renderSync(){
+  var p=$('#bSync'),t=$('#syncTxt');if(!p||!t)return;
+  if(S.settings.offline){p.style.setProperty('--pc','var(--amber)');t.textContent='оффлайн · '+S.queue.length+' в очереди';p.classList.remove('sync')}
+  else if(S.queue.length){p.style.setProperty('--pc','var(--cyan)');t.textContent='синхронизация '+S.queue.length;p.classList.add('sync')}
+  else{p.style.setProperty('--pc','var(--grn)');t.textContent='синхронизировано';p.classList.remove('sync')}
+}
+function renderFoot(){
+  var el=$('#foot');if(!el)return;
+  var tot=S.orders.reduce(function(s,o){return s+num(o.tc)},0);
+  var buy=S.orders.reduce(function(s,o){return s+(can('total_buy')?num(o.tb):0)},0);
+  var open=S.orders.filter(function(o){return o.status!=='closed'&&o.status!=='rejected'}).length;
+  var bits=['<span class="s">заказов <b>'+S.orders.length+'</b></span>',
+    '<span class="s">открытых <b>'+open+'</b></span>',
+    '<span class="s">позиций <b>'+S.items.length+'</b></span>',
+    '<span class="s">клиентов <b>'+S.clients.length+'</b></span>',
+    '<span class="s">оборот <b>'+km(tot)+' ₽</b></span>'];
+  if(can('total_buy'))bits.push('<span class="s">материалы <b>'+km(buy)+' ₽</b></span>');
+  bits.push('<span class="s">очередь <b>'+S.queue.length+'</b></span>');
+  bits.push('<span class="s">хранилище <b>'+(DB.ok?'IndexedDB':'localStorage')+'</b></span>');
+  bits.push('<span class="s">роль <b>'+esc(S.role)+'</b></span>');
+  el.innerHTML=bits.join('<span style="opacity:.3">│</span>');
+}
+function chrome(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  var bs=$('#bSnd');if(bs){bs.innerHTML=icon(S.snd?'sound':'mute');bs.classList.toggle('on',S.snd)}
+  var bt=$('#bThm');if(bt)bt.innerHTML=icon(S.theme==='dark'?'sun':'moon');
+  var bl=$('#bLock');if(bl)bl.innerHTML=icon('lock');
+  var dc=$('#dClose');if(dc)dc.innerHTML=icon('x');
+  var rt=$('#roleTxt');if(rt)rt.textContent=ROLES.find(function(r){return r[0]===S.role})[1];
+  var rp=$('#bRole');if(rp)rp.style.setProperty('--pc',S.role==='owner'?'var(--amber)':'var(--cyan)');
+  var gs=$('#gsearch');if(gs&&!gs.querySelector('svg')){var sp=document.createElement('span');sp.innerHTML=icon('search');gs.insertBefore(sp.firstChild,gs.firstChild)}
+  renderSync();
+}
+
+/* ══════════ ВИДЫ ══════════ */
+function render(){
+  renderRail();chrome();renderFoot();
+  var v=$('#view');if(!v)return;
+  if(S.view==='orders')v.innerHTML=viewOrders();
+  else if(S.view==='clients')v.innerHTML=viewClients();
+  else if(S.view==='catalog')v.innerHTML=viewCatalog();
+  else if(S.view==='accept')v.innerHTML=viewAccept();
+  else if(S.view==='audit')v.innerHTML=viewAudit();
+  else v.innerHTML=viewSettings();
+  reveal();
+}
+function reveal(){
+  var els=[].slice.call(document.querySelectorAll('.rv:not(.in)'));
+  if(REDUCED||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x,i){if(x.isIntersecting){setTimeout(function(){x.target.classList.add('in')},i*35);io.unobserve(x.target)}})},{rootMargin:'0px 0px -4% 0px'});
+  els.forEach(function(e){io.observe(e)});
+}
+function sortArr(arr,key,dir,get){
+  return arr.slice().sort(function(a,b){
+    var x=get?get(a,key):a[key],y=get?get(b,key):b[key];
+    if(typeof x==='string'||typeof y==='string'){x=String(x||'').toLowerCase();y=String(y||'').toLowerCase();return x<y?-dir:x>y?dir:0}
+    return (num(x)-num(y))*dir;
+  });
+}
+function th(label,key,f,extra){
+  var on=f.sort===key;
+  return '<th data-sort="'+key+'"'+(extra||'')+'>'+label+(on?' <span class="ar">'+(f.dir>0?'▲':'▼')+'</span>':'')+'</th>';
+}
+
+/* ── ЗАКАЗЫ ── */
+function viewOrders(){
+  var f=S.filters.orders;
+  var counts={};STATUSES.forEach(function(s){counts[s[0]]=0});
+  S.orders.forEach(function(o){counts[o.status]=(counts[o.status]||0)+1});
+  var pipe='<div class="pipe">'+STATUSES.map(function(s){
+    return '<button type="button" class="pstage'+(f.status===s[0]?' on':'')+'" data-status="'+s[0]+'" style="--sc:'+s[2]+'">'+
+      '<small>'+esc(s[1])+'</small><b>'+(counts[s[0]]||0)+'</b><span>'+km(S.orders.filter(function(o){return o.status===s[0]}).reduce(function(a,o){return a+num(o.tc)},0))+' ₽</span></button>';
+  }).join('')+'</div>';
+  var list=S.orders.filter(function(o){
+    if(f.status!=='all'&&o.status!==f.status)return false;
+    if(f.q){var c=clientById(o.client),q=f.q.toLowerCase();
+      var hay=(o.number+' '+(c?c.name:'')+' '+(o.lines||[]).map(function(l){return l.name}).join(' ')).toLowerCase();
+      if(hay.indexOf(q)<0)return false}
+    return true;
+  });
+  list=sortArr(list,f.sort,f.dir,function(o,k){
+    if(k==='client'){var c=clientById(o.client);return c?c.name:''}
+    if(k==='status')return stMap[o.status].n;
+    if(k==='lines')return (o.lines||[]).length;
+    return o[k];
+  });
+  var selN=Object.keys(S.sel).filter(function(k){return S.sel[k]}).length;
+  var bar='<div class="bar">'+
+    '<div class="srch">'+icon('search')+'<input data-f="orders.q" value="'+esc(f.q)+'" placeholder="Номер, клиент, позиция…"></div>'+
+    '<button type="button" class="fchip'+(f.status==='all'?' on':'')+'" data-status="all">Все <small>'+S.orders.length+'</small></button>'+
+    S.views.map(function(v,i){return '<button type="button" class="fchip" data-loadview="'+i+'" style="--c:var(--vio)">'+icon('star')+esc(v.name)+'</button>'}).join('')+
+    '<button type="button" class="fchip" data-act="saveview">'+icon('save')+'Сохранить вид</button>'+
+    '<div class="sp" style="flex:1"></div>'+
+    (selN?'<span class="chip" style="--c:var(--cyan)"><i></i>выбрано '+selN+'</span>'+
+      '<button type="button" class="btn sm" data-act="bulk-status">'+icon('sync')+'Статус</button>'+
+      '<button type="button" class="btn sm dgr" data-act="bulk-del">'+icon('trash')+'Удалить</button>':'')+
+    '<button type="button" class="btn sm pri" data-act="new-order">'+icon('plus')+'Заказ</button></div>';
+  var rows=list.map(function(o){
+    var c=clientById(o.client),ob=S.objects.find(function(x){return x.id===o.object});
+    var s=stMap[o.status],sel=!!S.sel[o.id];
+    return '<tr data-order="'+o.id+'" class="'+(sel?'sel':'')+'">'+
+      '<td style="width:34px"><span class="cbx'+(sel?' on':'')+'" data-sel="'+o.id+'">'+icon('check')+'</span></td>'+
+      '<td class="m" style="color:var(--cyan);font-weight:700">'+esc(o.number)+(o.fixture?' <span class="chip" style="--c:var(--grn);padding:1px 5px;font-size:8.5px"><i></i>эталон</span>':'')+'</td>'+
+      '<td><b>'+esc(c?c.name:'—')+'</b><br><small style="color:var(--mut2);font-size:10px">'+esc(addrOf(ob))+'</small></td>'+
+      '<td><span class="chip" style="--c:'+s.c+'"><i></i>'+esc(s.n)+'</span></td>'+
+      '<td class="m">'+(o.lines||[]).length+'</td>'+
+      '<td class="m" style="color:var(--amber);font-weight:800">'+money(o.tc)+'</td>'+
+      (can('total_buy')?'<td class="m" style="color:var(--vio)">'+money(o.tb)+'</td>':'')+
+      (can('total_install')?'<td class="m" style="color:var(--mag)">'+money(o.ti)+'</td>':'')+
+      (can('profit')?'<td class="m" style="color:var(--grn);font-weight:700">'+money(num(o.tc)-num(o.tb)-num(o.ti))+'</td>':'')+
+      '<td class="m" style="color:var(--mut2)">'+new Date(o.created).toLocaleDateString('ru-RU')+'</td></tr>';
+  }).join('');
+  var head='<tr><th style="width:34px"><span class="cbx'+(list.length&&list.every(function(o){return S.sel[o.id]})?' on':'')+'" data-selall="1">'+icon('check')+'</span></th>'+
+    th('Номер','number',f)+th('Клиент / объект','client',f)+th('Статус','status',f)+th('Строк','lines',f)+
+    th('Клиенту','tc',f)+(can('total_buy')?th('Материалы','tb',f):'')+(can('total_install')?th('Монтаж','ti',f):'')+
+    (can('profit')?th('Прибыль','profit',f):'')+th('Создан','created',f)+'</tr>';
+  return '<div class="vhead rv"><div><h1>Заказы</h1><p>Единая цепочка: клиент → объект → помещение → заказ → строки. Цены фиксируются в строке, итог считает одна функция по утверждённому порядку операций.</p></div>'+
+    '<div class="acts"><button type="button" class="btn sm" data-act="export-orders">'+icon('dl')+'CSV</button>'+
+    '<button type="button" class="btn sm pri" data-act="new-order">'+icon('plus')+'Новый заказ</button></div></div>'+
+    pipe+bar+
+    (list.length?'<div class="tbl rv"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="empty rv">'+icon('orders')+'<b>Ничего не найдено</b><span>Смени фильтр или создай заказ</span></div>');
+}
+
+/* ── КЛИЕНТЫ ── */
+function viewClients(){
+  var f=S.filters.clients;
+  var list=S.clients.filter(function(c){
+    if(c.merged)return false;
+    if(f.kind!=='all'&&c.kind!==f.kind)return false;
+    if(f.q){var q=f.q.toLowerCase();
+      if((c.name+' '+c.phone+' '+(c.inn||'')).toLowerCase().indexOf(q)<0)return false}
+    return true;
+  });
+  list=sortArr(list,f.sort,f.dir,function(c,k){
+    if(k==='objects')return objsOf(c.id).length;
+    if(k==='orders')return S.orders.filter(function(o){return o.client===c.id}).length;
+    if(k==='sum')return S.orders.filter(function(o){return o.client===c.id}).reduce(function(a,o){return a+num(o.tc)},0);
+    return c[k];
+  });
+  var kinds=[['all','Все',S.clients.filter(function(c){return !c.merged}).length],
+    ['person','Физлица',S.clients.filter(function(c){return c.kind==='person'&&!c.merged}).length],
+    ['company','Юрлица',S.clients.filter(function(c){return c.kind==='company'&&!c.merged}).length],
+    ['agent','Посредники',S.clients.filter(function(c){return c.kind==='agent'&&!c.merged}).length]];
+  var rows=list.map(function(c){
+    var os=objsOf(c.id),or=S.orders.filter(function(o){return o.client===c.id});
+    var kc={person:'var(--cyan)',company:'var(--vio)',agent:'var(--amber)'}[c.kind];
+    return '<tr data-client="'+c.id+'">'+
+      '<td><b>'+esc(c.name)+'</b></td>'+
+      '<td><span class="chip" style="--c:'+kc+'"><i></i>'+esc({person:'Физлицо',company:'Юрлицо',agent:'Посредник'}[c.kind])+'</span></td>'+
+      '<td class="m">'+(can('phone')?esc(phoneFmt(c.phone)):'<span class="masked">'+icon('lock')+'скрыто</span>')+'</td>'+
+      '<td class="m">'+os.length+'</td><td class="m">'+or.length+'</td>'+
+      '<td class="m" style="color:var(--amber);font-weight:700">'+money(or.reduce(function(a,o){return a+num(o.tc)},0))+'</td>'+
+      '<td style="color:var(--mut2);font-size:11px">'+esc(os.length?addrOf(os[0]):'—')+'</td></tr>';
+  }).join('');
+  return '<div class="vhead rv"><div><h1>Клиенты и объекты</h1><p>Один клиент — одна запись. Телефон нормализуется, дубли предупреждаются и склеиваются с записью в журнал. У клиента несколько объектов, у объекта — помещения.</p></div>'+
+    '<div class="acts"><button type="button" class="btn sm" data-act="merge-tool">'+icon('merge')+'Объединить дубли</button>'+
+    '<button type="button" class="btn sm pri" data-act="new-client">'+icon('plus')+'Клиент</button></div></div>'+
+    '<div class="bar rv"><div class="srch">'+icon('search')+'<input data-f="clients.q" value="'+esc(f.q)+'" placeholder="Имя, телефон, ИНН…"></div>'+
+    kinds.map(function(k){return '<button type="button" class="fchip'+(f.kind===k[0]?' on':'')+'" data-kind="'+k[0]+'">'+k[1]+' <small>'+k[2]+'</small></button>'}).join('')+'</div>'+
+    (list.length?'<div class="tbl rv"><table><thead><tr>'+th('Имя / название','name',f)+th('Тип','kind',f)+
+      '<th>Телефон</th>'+th('Объектов','objects',f)+th('Заказов','orders',f)+th('Сумма','sum',f)+'<th>Адрес</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="empty rv">'+icon('clients')+'<b>Клиентов не найдено</b><span>Измени поиск или добавь клиента</span></div>');
+}
+
+/* ── КАТАЛОГ ── */
+function viewCatalog(){
+  var f=S.filters.catalog;
+  var list=S.items.filter(function(i){
+    if(f.section!=='all'&&i.section!==f.section)return false;
+    if(f.kind!=='all'&&i.kind!==f.kind)return false;
+    if(f.q){var q=f.q.toLowerCase();if((i.name+' '+i.article+' '+(i.subgroup||'')).toLowerCase().indexOf(q)<0)return false}
+    return true;
+  });
+  list=sortArr(list,f.sort,f.dir);
+  var secCounts={};S.items.forEach(function(i){secCounts[i.section]=(secCounts[i.section]||0)+1});
+  var rows=list.slice(0,400).map(function(i){
+    var sc=secMap[i.section].c;
+    var kc={goods:'var(--cyan)',service:'var(--steel)',work:'var(--org)',kit:'var(--vio)'}[i.kind];
+    return '<tr data-item="'+i.id+'">'+
+      '<td class="m" style="color:var(--cyan)">'+esc(i.article)+'</td>'+
+      '<td><b>'+esc(i.name)+'</b><br><small style="color:var(--mut2);font-size:10px">'+esc(i.subgroup||'')+'</small></td>'+
+      '<td><span class="chip" style="--c:'+sc+'"><i></i>'+esc(secMap[i.section].n)+'</span></td>'+
+      '<td><span class="chip" style="--c:'+kc+'"><i></i>'+esc(kindMap[i.kind])+'</span></td>'+
+      '<td class="m">'+esc(unitMap[i.unit])+'</td>'+
+      '<td class="m" style="color:var(--amber);font-weight:700">'+money(i.pc)+'</td>'+
+      (can('price_buy')?'<td class="m" style="color:var(--vio)">'+money(i.pb)+'</td>':'')+
+      (can('rate_install')?'<td class="m" style="color:var(--mag)">'+(i.ri?money(i.ri):'—')+'</td>':'')+
+      '</tr>';
+  }).join('');
+  return '<div class="vhead rv"><div><h1>Каталог и прайс</h1><p>'+S.items.length+' позиций · 7 разделов с подгруппами · три цены: клиент, закуп, ставка монтажа. Цена клиенту уже с наценкой — процент на смету применяется только как надбавка.</p></div>'+
+    '<div class="acts"><button type="button" class="btn sm" data-act="import-csv">'+icon('up')+'Импорт CSV</button>'+
+    '<button type="button" class="btn sm" data-act="export-csv">'+icon('dl')+'Экспорт CSV</button>'+
+    '<button type="button" class="btn sm pri" data-act="new-item">'+icon('plus')+'Позиция</button></div></div>'+
+    '<div class="bar rv"><div class="srch">'+icon('search')+'<input data-f="catalog.q" value="'+esc(f.q)+'" placeholder="Название или артикул…"></div>'+
+    '<button type="button" class="fchip'+(f.section==='all'?' on':'')+'" data-sec="all">Все <small>'+S.items.length+'</small></button>'+
+    SECTIONS.map(function(s){return '<button type="button" class="fchip'+(f.section===s[0]?' on':'')+'" data-sec="'+s[0]+'" style="--c:'+s[2]+'">'+s[1]+' <small>'+(secCounts[s[0]]||0)+'</small></button>'}).join('')+
+    '</div><div class="bar rv">'+KINDS.map(function(k){
+      return '<button type="button" class="fchip'+(f.kind===k[0]?' on':'')+'" data-ikind="'+k[0]+'">'+k[1]+' <small>'+S.items.filter(function(i){return i.kind===k[0]}).length+'</small></button>'}).join('')+
+    '<button type="button" class="fchip'+(f.kind==='all'?' on':'')+'" data-ikind="all">Любой тип</button>'+
+    '<div class="sp" style="flex:1"></div><span class="chip" style="--c:var(--cyan)"><i></i>показано '+Math.min(list.length,400)+' из '+list.length+'</span></div>'+
+    (list.length?'<div class="tbl rv"><table><thead><tr>'+th('Артикул','article',f)+th('Название','name',f)+th('Раздел','section',f)+
+      th('Тип','kind',f)+'<th>Ед.</th>'+th('Клиенту','pc',f)+(can('price_buy')?th('Закуп','pb',f):'')+
+      (can('rate_install')?th('Монтаж','ri',f):'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="empty rv">'+icon('catalog')+'<b>Позиций не найдено</b><span>Измени фильтры</span></div>');
+}
+
+/* ── ПРИЁМКА B ── */
+function runAccept(){
+  var tol=S.settings.tol;
+  var res=FIX.map(function(f){
+    var lines=f.lines.map(function(l){
+      var it=itemByArt(l[0]);
+      return{article:l[0],name:l[1],qty:l[2],pc:l[3],pb:l[4],ri:l[5],resolved:!!it,
+        catalogPc:it?it.pc:null,catalogPb:it?it.pb:null,catalogRi:it?it.ri:null};
+    });
+    var o={lines:lines.map(function(l){return{qty:l.qty,pc:l.pc,pb:l.pb,ri:l.ri}}),
+      pct:f.pct,sum:f.sum,round:f.round,min:f.min,high:f.high};
+    var c=calc(o);
+    var dc=r2(c.total-f.factC),db=r2(c.buy-f.factB),di=r2(c.inst-f.factI);
+    var ok=Math.abs(dc)<=tol&&Math.abs(db)<=tol&&Math.abs(di)<=tol;
+    var unresolved=lines.filter(function(l){return !l.resolved}).length;
+    return{f:f,c:c,dc:dc,db:db,di:di,ok:ok,lines:lines,unresolved:unresolved};
+  });
+  S.accRun={ts:Date.now(),tol:tol,rows:res,pass:res.filter(function(r){return r.ok}).length};
+  logAudit('acceptance',null,'run','',S.accRun.pass+'/5','sum');
+  persist();
+  SFX[S.accRun.pass===5?'ok':'warn']();
+  if(S.accRun.pass===5){burst(window.innerWidth/2,window.innerHeight/2);
+    toast('Приёмка B: 5 из 5',{sub:'система воспроизводит эталоны по трём суммам',dur:6000})}
+  else toast('Приёмка B: '+S.accRun.pass+' из 5',{type:'warn',sub:'смотри расхождения по заказам',dur:5000});
+  render();
+}
+function viewAccept(){
+  var run=S.accRun;
+  var head='<div class="vhead rv"><div><h1>Приёмка B · эталоны против системы</h1><p>Пять реальных заказов из акта A прогоняются через ту же функцию расчёта, что и живые заказы. Сравниваются клиент, материалы и монтаж. Допуск '+S.settings.tol+' ₽.</p></div>'+
+    '<div class="acts"><button type="button" class="btn sm" data-act="acc-tol">'+icon('scale')+'Допуск: '+S.settings.tol+' ₽</button>'+
+    '<button type="button" class="btn sm" data-act="export-fixtures">'+icon('dl')+'Эталоны JSON</button>'+
+    '<button type="button" class="btn sm grn" data-act="run-accept">'+icon('play')+'Прогнать</button></div></div>';
+  if(!run)return head+'<div class="note amb rv">'+icon('alert')+'<div>Приёмка ещё не прогонялась. Нажми <b>«Прогнать»</b> — система возьмёт пять эталонов, найдёт позиции по артикулам в каталоге, посчитает итог и сравнит с фактом из документов.</div></div>'+
+    '<div class="cards rv">'+FIX.map(function(f){
+      return '<div class="card" style="--cc:var(--steel)"><small>Эталон '+f.slot+'</small><b style="font-size:15px">'+esc(f.title)+'</b>'+
+        '<span>'+f.lines.length+' строк · факт '+money(f.factC)+'</span><span style="color:var(--mut2)">источник: '+esc(f.src)+'</span></div>'}).join('')+'</div>';
+  var cards=run.rows.map(function(r){
+    var m=function(lab,cv,fv,dv){
+      var ok=Math.abs(dv)<=run.tol;
+      return '<div class="meter '+(ok?'ok':'bad')+'"><small>'+lab+'</small><b>'+(ok?'0':(dv>0?'+':'')+NF.format(dv))+' ₽</b>'+
+        '<span>система '+money(cv)+'<br>факт '+money(fv)+'</span></div>';
+    };
+    return '<div class="acc-card '+(r.ok?'pass':'fail')+'" style="--ac:'+(r.ok?'var(--grn)':'var(--mag)')+'">'+
+      '<div class="acc-h"><span class="n">'+r.f.slot+'</span><span class="t"><b>'+esc(r.f.title)+'</b>'+
+      '<small>'+r.f.lines.length+' строк · источник '+esc(r.f.src)+(r.unresolved?' · не найдено артикулов: '+r.unresolved:'')+'</small></span>'+
+      '<span class="chip" style="--c:'+(r.ok?'var(--grn)':'var(--mag)')+'"><i></i>'+(r.ok?'ПРИНЯТ':'РАСХОЖДЕНИЕ')+'</span></div>'+
+      '<div class="meters">'+m('Клиенту',r.c.total,r.f.factC,r.dc)+m('Материалы',r.c.buy,r.f.factB,r.db)+m('Монтаж',r.c.inst,r.f.factI,r.di)+'</div>'+
+      '<details style="margin-top:9px"><summary style="cursor:pointer;font:700 10.5px Manrope;color:var(--mut)">Строки и сопоставление с каталогом</summary>'+
+      '<div class="tbl" style="margin-top:8px;max-height:260px"><table style="min-width:520px"><thead><tr><th>Артикул</th><th>Позиция</th><th>Кол-во</th><th>Клиент</th><th>Закуп</th><th>Монтаж</th><th>В каталоге</th></tr></thead><tbody>'+
+      r.lines.map(function(l){return '<tr><td class="m" style="color:var(--cyan)">'+esc(l.article)+'</td><td>'+esc(l.name)+'</td>'+
+        '<td class="m">'+l.qty+'</td><td class="m">'+money(l.pc)+'</td><td class="m">'+money(l.pb)+'</td><td class="m">'+money(l.ri)+'</td>'+
+        '<td>'+(l.resolved?'<span class="chip" style="--c:var(--grn)"><i></i>найдено</span>':'<span class="chip" style="--c:var(--mag)"><i></i>нет</span>')+'</td></tr>'}).join('')+
+      '</tbody></table></div></details></div>';
+  }).join('');
+  var allOk=run.pass===5;
+  return head+'<div class="note '+(allOk?'grn':'mag')+' rv">'+icon(allOk?'check':'alert')+'<div><b>'+run.pass+' из 5 эталонов воспроизведены.</b> '+
+    (allOk?'Критерий H2 выполнен: система считает клиентские суммы, материалы и монтаж так же, как в реальных заказах. Фундамент доказан — можно открывать фазу 1.'
+      :'Расхождения ниже. Проверь артикулы и цены позиций в каталоге — эталон берёт цены из строк, а живые заказы из прайса.')+
+    ' Прогон: '+new Date(run.ts).toLocaleString('ru-RU')+'</div></div>'+cards;
+}
+
+/* ── ЖУРНАЛ ── */
+function viewAudit(){
+  if(!can('audit'))return '<div class="vhead rv"><div><h1>Журнал</h1><p>Доступ ограничен ролью.</p></div></div>'+
+    '<div class="note mag rv">'+icon('lock')+'<div>Роль <b>'+esc(S.role)+'</b> не имеет доступа к журналу изменений. Это решение R4: журнал видят владелец, менеджер (без строк о ставках монтажа) и бухгалтер.</div></div>';
+  var f=S.filters.audit;
+  var list=S.audit.filter(function(a){
+    if(S.role==='manager'&&a.entity==='price'&&a.field==='rate_install')return false;
+    if(f.event!=='all'&&a.event!==f.event)return false;
+    if(f.q&&(a.entity+' '+a.field+' '+a.old+' '+a.new).toLowerCase().indexOf(f.q.toLowerCase())<0)return false;
+    return true;
+  });
+  var evs=[['all','Все'],['price','Цены'],['status','Статусы'],['sum','Суммы'],['client_merge','Слияние'],['delete','Удаление'],['sync_conflict','Конфликт синка']];
+  var rows=list.slice(0,300).map(function(a){
+    var u=USERS.find(function(x){return x.id===a.user});
+    var ec={price:'var(--amber)',status:'var(--cyan)',sum:'var(--grn)',client_merge:'var(--vio)',delete:'var(--mag)',sync_conflict:'var(--red)'}[a.event]||'var(--steel)';
+    return '<tr><td class="m" style="color:var(--mut2)">'+new Date(a.ts).toLocaleString('ru-RU')+'</td>'+
+      '<td><span class="chip" style="--c:'+ec+'"><i></i>'+esc(a.event)+'</span></td>'+
+      '<td class="m">'+esc(a.entity)+'</td><td class="m">'+esc(a.field||'—')+'</td>'+
+      '<td class="m" style="color:var(--mut2)">'+esc(a.old||'—')+'</td>'+
+      '<td class="m" style="color:var(--txt);font-weight:700">'+esc(a.new||'—')+'</td>'+
+      '<td>'+esc(u?u.short:'система')+'</td></tr>';
+  }).join('');
+  var masked=S.role==='manager'?S.audit.filter(function(a){return a.entity==='price'&&a.field==='rate_install'}).length:0;
+  return '<div class="vhead rv"><div><h1>Журнал изменений</h1><p>Цены, скидки, статусы, суммы плюс три необратимых события: слияние клиентов, удаление, конфликт синхронизации.</p></div>'+
+    '<div class="acts"><button type="button" class="btn sm" data-act="export-audit">'+icon('dl')+'CSV</button></div></div>'+
+    (masked?'<div class="note rv">'+icon('lock')+'<div>Скрыто строк о ставках монтажа: <b>'+masked+'</b>. Решение F2: менеджер видит журнал, но не читает из него ставки ЗП.</div></div>':'')+
+    '<div class="bar rv"><div class="srch">'+icon('search')+'<input data-f="audit.q" value="'+esc(f.q)+'" placeholder="Сущность, поле, значение…"></div>'+
+    evs.map(function(e){return '<button type="button" class="fchip'+(f.event===e[0]?' on':'')+'" data-ev="'+e[0]+'">'+e[1]+'</button>'}).join('')+'</div>'+
+    (list.length?'<div class="tbl rv"><table><thead><tr><th>Время</th><th>Событие</th><th>Сущность</th><th>Поле</th><th>Было</th><th>Стало</th><th>Кто</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="empty rv">'+icon('audit')+'<b>Записей нет</b><span>Измени фильтр</span></div>');
+}
+
+/* ── НАСТРОЙКИ ── */
+function viewSettings(){
+  var pm='<div class="pmatrix"><table><thead><tr><th>Поле</th>'+ROLES.map(function(r){return '<th style="text-align:center">'+r[1]+'</th>'}).join('')+'</tr></thead><tbody>'+
+    [['price_buy','Закупочная цена позиции'],['rate_install','Ставка монтажнику'],['total_buy','Материалы по заказу'],
+     ['total_install','ЗП по заказу'],['profit','Прибыль'],['phone','Телефон клиента'],['audit','Журнал изменений']].map(function(f){
+      return '<tr><td>'+f[0]+'<small>'+f[1]+'</small></td>'+ROLES.map(function(r){
+        var on=PERM[f[0]][r[0]],lock=r[0]==='owner';
+        return '<td><span class="pc'+(on?' on':'')+(lock?' lock':'')+'">'+icon('check')+'</span></td>'}).join('')+'</tr>';
+    }).join('')+'</tbody></table></div>';
+  var c=calc({lines:[{qty:20,pc:640,pb:280,ri:0},{qty:18,pc:450,pb:230,ri:40},{qty:8,pc:650,pb:260,ri:120}],pct:12,sum:0,round:500,min:16000,high:false});
+  return '<div class="vhead rv"><div><h1>Настройки и выгрузка</h1><p>Права по полям, порядок расчёта, оффлайн-очередь, миграции и резервные копии. Всё, что нужно для шага 0 на сервере.</p></div></div>'+
+    '<div class="cards rv">'+
+      '<div class="card" style="--cc:var(--cyan)"><small>Хранилище</small><b style="font-size:16px">'+(DB.ok?'IndexedDB':'localStorage')+'</b><span>данные и очередь правок</span></div>'+
+      '<div class="card" style="--cc:var(--grn)"><small>Приёмка B</small><b>'+(S.accRun?S.accRun.pass+'/5':'—')+'</b><span>'+(S.accRun?'последний прогон':'не прогонялась')+'</span></div>'+
+      '<div class="card" style="--cc:var(--amber)"><small>Очередь</small><b>'+S.queue.length+'</b><span>несинхронизированных правок</span></div>'+
+      '<div class="card" style="--cc:var(--vio)"><small>Событий</small><b>'+S.events.length+'</b><span>append-only журнал</span></div>'+
+    '</div>'+
+    '<div class="sec rv" style="margin-top:16px"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:8px">Режим работы</h5>'+
+      '<div class="bar" style="margin-bottom:0">'+
+      '<button type="button" class="fchip'+(S.settings.offline?' on':'')+'" data-act="toggle-offline" style="--c:var(--amber)">'+icon('sync')+(S.settings.offline?'Оффлайн включён':'Онлайн')+'</button>'+
+      '<button type="button" class="fchip'+(S.settings.autoSync?' on':'')+'" data-act="toggle-auto">'+icon('bolt')+'Автосинхронизация</button>'+
+      '<button type="button" class="btn sm" data-act="sync-now">'+icon('sync')+'Синхронизировать сейчас</button>'+
+      '<div class="sp" style="flex:1"></div>'+
+      '<button type="button" class="btn sm" data-act="acc-tol">Допуск приёмки: '+S.settings.tol+' ₽</button></div></div>'+
+    '<div class="sec rv"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:8px">Права на поля · решение R4</h5>'+pm+
+      '<div class="note" style="margin-top:10px">'+icon('lock')+'<div>Реализация на сервере: базовые таблицы закрыты, доступ через представления по роли и функции SECURITY DEFINER. Здесь матрица — источник истины для грантов в миграции 001.</div></div></div>'+
+    '<div class="sec rv"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:8px">Порядок расчёта · проверен на 5 эталонах</h5>'+
+      '<div class="steps">'+
+      [['Строки','qty × цена клиенту / закуп / ставка',money(c.baseC)],
+       ['База клиенту','сумма клиентских строк',money(c.baseC)],
+       ['Высотные','+15% только если флаг включён на заказе','выкл'],
+       ['Наценка %','от базы, без округления до рубля',money(c.mk)],
+       ['До округления','база + наценка',money(c.raw)],
+       ['Округление','шаг 0 = без округления',money(c.res)],
+       ['Минимум','после округления',money(c.total)],
+       ['Прибыль','итог − материалы − монтаж',money(c.profit)]
+      ].map(function(s,i){return '<div class="st"><span class="n">'+(i+1)+'</span><span class="t">'+esc(s[0])+' · '+esc(s[1])+'</span><span class="v">'+esc(s[2])+'</span></div>'}).join('')+'</div></div>'+
+    '<div class="sec rv"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:8px">Миграции и выгрузка</h5>'+
+      '<div class="bar" style="margin-bottom:0;flex-wrap:wrap">'+
+      '<button type="button" class="btn sm cool" data-act="sql001">'+icon('db')+'001 схема v2</button>'+
+      '<button type="button" class="btn sm cool" data-act="sql002">'+icon('db')+'002 патч арифметики</button>'+
+      '<button type="button" class="btn sm" data-act="export-fixtures">'+icon('dl')+'эталоны.json</button>'+
+      '<button type="button" class="btn sm" data-act="export-csv">'+icon('dl')+'каталог.csv</button>'+
+      '<button type="button" class="btn sm" data-act="export-backup">'+icon('save')+'бэкап.json</button>'+
+      '<button type="button" class="btn sm" data-act="import-backup">'+icon('up')+'восстановить</button>'+
+      '<button type="button" class="btn sm" data-act="show-sql">'+icon('eye')+'показать SQL</button>'+
+      '<div class="sp" style="flex:1"></div>'+
+      '<button type="button" class="btn sm dgr" data-act="reset-all">'+icon('trash')+'Сбросить к сиду</button></div></div>';
+}
+
+/* ══════════ DRAWER ══════════ */
+function openDrawer(kind,id,tab){
+  S.drawer={kind:kind,id:id};S.dtab=tab||(kind==='order'?'lines':'main');
+  var d=$('#drawer');if(d)d.classList.add('on');
+  renderDrawer();SFX.pick();
+}
+function closeDrawer(){S.drawer=null;var d=$('#drawer');if(d)d.classList.remove('on')}
+function renderDrawer(){
+  if(!S.drawer)return;
+  var k=S.drawer.kind,id=S.drawer.id;
+  var ic=$('#dIcon'),ti=$('#dTitle'),su=$('#dSub'),tabs=$('#dTabs'),body=$('#dBody'),foot=$('#dFoot');
+  if(k==='order'){
+    var o=orderById(id);if(!o){closeDrawer();return}
+    var c=calc(o),cl=clientById(o.client),ob=S.objects.find(function(x){return x.id===o.object}),rm=S.rooms.find(function(x){return x.id===o.room});
+    var s=stMap[o.status];
+    ic.innerHTML=icon('orders');ic.parentElement.style.setProperty('--dc',s.c);
+    ti.textContent=o.number;su.textContent=(cl?cl.name:'—')+' · '+s.n;
+    tabs.innerHTML=[['lines','Состав'],['calc','Расчёт'],['hist','История']].map(function(t){
+      return '<button type="button" data-dtab="'+t[0]+'" class="'+(S.dtab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
+    if(S.dtab==='lines'){
+      body.innerHTML='<div class="sec"><h5>'+icon('pin')+'Привязка</h5>'+
+        '<div class="frow"><div class="fld"><label>Клиент</label><select data-o="'+o.id+'|client">'+S.clients.filter(function(x){return !x.merged}).map(function(x){return '<option value="'+x.id+'"'+(x.id===o.client?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div>'+
+        '<div class="fld"><label>Статус</label><select data-o="'+o.id+'|status">'+STATUSES.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===o.status?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div></div>'+
+        '<div class="frow" style="margin-top:8px"><div class="fld"><label>Объект</label><select data-o="'+o.id+'|object">'+objsOf(o.client).map(function(x){return '<option value="'+x.id+'"'+(x.id===o.object?' selected':'')+'>'+esc(addrOf(x))+'</option>'}).join('')+'</select></div>'+
+        '<div class="fld"><label>Помещение</label><select data-o="'+o.id+'|room"><option value="">—</option>'+roomsOf(o.object).map(function(x){return '<option value="'+x.id+'"'+(x.id===o.room?' selected':'')+'>'+esc(x.name)+' '+x.area+' м²</option>'}).join('')+'</select></div></div>'+
+        (o.status==='rejected'?'<div class="fld" style="margin-top:8px"><label>Причина отказа</label><input data-o="'+o.id+'|reason" value="'+esc(o.reason)+'" placeholder="Обязательно"></div>':'')+
+        '</div>'+
+        '<div class="sec"><h5>'+icon('box')+'Строки заказа · тяни для порядка</h5>'+
+        '<div id="lineList">'+(o.lines||[]).map(function(l,i){
+          return '<div class="lrow" draggable="true" data-line="'+i+'">'+
+            '<span class="nm"><b>'+esc(l.name)+'</b><small>'+esc(l.article||'')+' · '+money(l.pc)+'/ед</small></span>'+
+            '<input type="number" step="0.001" data-lq="'+o.id+'|'+i+'" value="'+l.qty+'">'+
+            '<input type="number" data-lp="'+o.id+'|'+i+'" value="'+l.pc+'">'+
+            '<button type="button" class="del" data-ldel="'+o.id+'|'+i+'">'+icon('trash')+'</button></div>';
+        }).join('')+'</div>'+
+        '<button type="button" class="btn sm" data-act="add-line" style="width:100%;margin-top:7px">'+icon('plus')+'Добавить позицию из каталога</button></div>'+
+        '<div class="sec"><h5>'+icon('calc')+'Параметры расчёта</h5>'+
+        '<div class="frow t"><div class="fld"><label>Наценка %</label><input type="number" step="0.5" data-o="'+o.id+'|pct" value="'+o.pct+'"></div>'+
+        '<div class="fld"><label>Наценка ₽</label><input type="number" data-o="'+o.id+'|sum" value="'+o.sum+'"></div>'+
+        '<div class="fld"><label>Округление</label><input type="number" step="50" data-o="'+o.id+'|round" value="'+o.round+'"></div></div>'+
+        '<div class="frow" style="margin-top:8px"><div class="fld"><label>Минимум заказа ₽</label><input type="number" step="500" data-o="'+o.id+'|min" value="'+o.min+'"></div>'+
+        '<div class="fld"><label>Высотные +15%</label><select data-o="'+o.id+'|high"><option value="0"'+(!o.high?' selected':'')+'>Выключено</option><option value="1"'+(o.high?' selected':'')+'>Включено</option></select></div></div></div>'+
+        (o.fixture?'<div class="sec"><h5>'+icon('accept')+'Факт из документа '+esc(o.src)+'</h5>'+
+          '<div class="frow t"><div class="fld"><label>Клиенту</label><input type="number" data-o="'+o.id+'|factC" value="'+o.factC+'"></div>'+
+          '<div class="fld"><label>Материалы</label><input type="number" data-o="'+o.id+'|factB" value="'+o.factB+'"></div>'+
+          '<div class="fld"><label>Монтаж</label><input type="number" data-o="'+o.id+'|factI" value="'+o.factI+'"></div></div></div>':'');
+    } else if(S.dtab==='calc'){
+      var rows=[['Строки: клиент',c.baseC],['Строки: материалы',c.baseB],['Строки: монтаж',c.baseI]];
+      body.innerHTML='<div class="sec"><h5>'+icon('calc')+'Порядок операций</h5><div class="steps">'+
+        [['База клиенту','сумма qty × цена',money(c.baseC)],
+         ['Высотные',o.high?'+15%':'выключено',o.high?'+'+money(c.high):'0 ₽'],
+         ['Подытог','база + высотные',money(c.sub)],
+         ['Наценка',''+o.pct+'% + '+money(o.sum),money(c.mk)],
+         ['До округления','подытог + наценка',money(c.raw)],
+         ['Округление',c.step>0?'шаг '+money(c.step):'без округления',money(c.res)],
+         ['Минимум',money(o.min),money(c.total)]
+        ].map(function(x,i){return '<div class="st"><span class="n">'+(i+1)+'</span><span class="t">'+esc(x[0])+' · '+esc(x[1])+'</span><span class="v">'+esc(x[2])+'</span></div>'}).join('')+'</div></div>'+
+        '<div class="sec"><h5>'+icon('box')+'Разбивка по строкам</h5><div class="tbl" style="max-height:none"><table style="min-width:420px"><thead><tr><th>Позиция</th><th>Кол-во</th><th>Клиенту</th>'+(can('total_buy')?'<th>Закуп</th>':'')+(can('total_install')?'<th>Монтаж</th>':'')+'</tr></thead><tbody>'+
+        (o.lines||[]).map(function(l){return '<tr><td>'+esc(l.name)+'</td><td class="m">'+l.qty+'</td><td class="m" style="color:var(--amber)">'+money(num(l.qty)*num(l.pc))+'</td>'+
+          (can('total_buy')?'<td class="m" style="color:var(--vio)">'+money(num(l.qty)*num(l.pb))+'</td>':'')+
+          (can('total_install')?'<td class="m" style="color:var(--mag)">'+money(num(l.qty)*num(l.ri))+'</td>':'')+'</tr>'}).join('')+
+        '</tbody></table></div></div>'+
+        (o.fixture?'<div class="sec"><h5>'+icon('accept')+'Сверка с фактом</h5><div class="meters">'+
+          [['Клиенту',c.total,num(o.factC)],['Материалы',c.buy,num(o.factB)],['Монтаж',c.inst,num(o.factI)]].map(function(x){
+            var dv=r2(x[1]-x[2]),ok=Math.abs(dv)<=S.settings.tol;
+            return '<div class="meter '+(ok?'ok':'bad')+'"><small>'+x[0]+'</small><b>'+(ok?'0':(dv>0?'+':'')+NF.format(dv))+' ₽</b><span>расчёт '+money(x[1])+'<br>факт '+money(x[2])+'</span></div>'}).join('')+
+          '</div></div>':'');
+    } else {
+      var evs=S.events.filter(function(e){return e.order===o.id}).slice(-40).reverse();
+      var aus=S.audit.filter(function(a){return a.eid===o.id}).slice(0,40);
+      body.innerHTML='<div class="sec"><h5>'+icon('sync')+'События заказа · append-only</h5>'+
+        (evs.length?evs.map(function(e){return '<div class="st"><span class="n">'+icon('bolt','width:9px;height:9px')+'</span><span class="t">'+esc(e.kind)+' · '+new Date(e.ts).toLocaleString('ru-RU')+'</span><span class="v">'+esc(JSON.stringify(e.payload).slice(0,26))+'</span></div>'}).join('')
+          :'<div class="note">'+icon('alert')+'<div>Событий пока нет. Они появятся при изменении строк, статуса или наценки.</div></div>')+'</div>'+
+        '<div class="sec"><h5>'+icon('audit')+'Журнал по заказу</h5>'+
+        (aus.length?aus.map(function(a){return '<div class="st"><span class="n">'+icon('check','width:9px;height:9px')+'</span><span class="t">'+esc(a.field)+': '+esc(a.old||'—')+' → '+esc(a.new||'—')+'</span><span class="v">'+new Date(a.ts).toLocaleDateString('ru-RU')+'</span></div>'}).join('')
+          :'<div class="note">'+icon('audit')+'<div>Изменений не зафиксировано.</div></div>')+'</div>';
+    }
+    foot.innerHTML='<div class="tot big"><span>Итого клиенту</span><b>'+money(c.total)+'</b></div>'+
+      (can('total_buy')?'<div class="tot buy"><span>Материалы</span><b>'+money(c.buy)+'</b></div>':'')+
+      (can('total_install')?'<div class="tot inst"><span>Монтаж / ЗП</span><b>'+money(c.inst)+'</b></div>':'')+
+      (can('profit')?'<div class="tot prof"><span>Прибыль</span><b>'+money(c.profit)+'</b></div>':'')+
+      '<div style="display:flex;gap:6px;margin-top:9px"><button type="button" class="btn sm" data-act="dup-order">'+icon('copy')+'Дубль</button>'+
+      '<button type="button" class="btn sm" data-act="order-csv">'+icon('dl')+'CSV</button>'+
+      '<div style="flex:1"></div><button type="button" class="btn sm dgr" data-act="del-order">'+icon('trash')+'</button></div>';
+  } else if(k==='client'){
+    var cl=clientById(id);if(!cl){closeDrawer();return}
+    var os=objsOf(cl.id),or=S.orders.filter(function(x){return x.client===cl.id});
+    ic.innerHTML=icon('clients');ic.parentElement.style.setProperty('--dc','var(--cyan)');
+    ti.textContent=cl.name;su.textContent={person:'Физлицо',company:'Юрлицо',agent:'Посредник'}[cl.kind]+' · заказов '+or.length;
+    tabs.innerHTML=[['main','Карточка'],['objects','Объекты']].map(function(t){
+      return '<button type="button" data-dtab="'+t[0]+'" class="'+(S.dtab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
+    if(S.dtab==='main'){
+      body.innerHTML='<div class="sec"><h5>'+icon('clients')+'Данные</h5>'+
+        '<div class="frow"><div class="fld"><label>Имя / название</label><input data-c="'+cl.id+'|name" value="'+esc(cl.name)+'"></div>'+
+        '<div class="fld"><label>Тип</label><select data-c="'+cl.id+'|kind">'+[['person','Физлицо'],['company','Юрлицо'],['agent','Посредник']].map(function(x){return '<option value="'+x[0]+'"'+(x[0]===cl.kind?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div></div>'+
+        '<div class="frow" style="margin-top:8px"><div class="fld"><label>Телефон</label><input data-c="'+cl.id+'|phone" value="'+esc(cl.phone)+'"'+(can('phone')?'':' disabled')+'></div>'+
+        '<div class="fld"><label>ИНН</label><input data-c="'+cl.id+'|inn" value="'+esc(cl.inn||'')+'"></div></div>'+
+        '<div class="fld" style="margin-top:8px"><label>Заметка</label><textarea data-c="'+cl.id+'|note">'+esc(cl.note||'')+'</textarea></div></div>'+
+        '<div class="sec"><h5>'+icon('orders')+'Заказы клиента</h5>'+
+        (or.length?or.map(function(o){var s=stMap[o.status];
+          return '<div class="st" data-order="'+o.id+'" style="cursor:pointer"><span class="n">'+esc(o.number.slice(-2))+'</span><span class="t">'+esc(s.n)+' · '+new Date(o.created).toLocaleDateString('ru-RU')+'</span><span class="v">'+money(o.tc)+'</span></div>'}).join('')
+          :'<div class="note">'+icon('orders')+'<div>Заказов пока нет.</div></div>')+'</div>';
+    } else {
+      body.innerHTML='<div class="sec"><h5>'+icon('home')+'Объекты и помещения</h5>'+
+        os.map(function(ob){
+          var rms=roomsOf(ob.id);
+          return '<div class="card" style="--cc:var(--cyan);margin-bottom:9px"><small>Объект</small><b style="font-size:13px;font-family:Manrope">'+esc(addrOf(ob))+'</b>'+
+            '<span>подъезд '+esc(ob.entrance||'—')+' · этаж '+esc(ob.floor||'—')+' · домофон '+esc(ob.intercom||'—')+'</span>'+
+            '<div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap">'+rms.map(function(r){
+              return '<span class="chip" style="--c:var(--vio)"><i></i>'+esc(r.name)+' '+r.area+' м² · H'+r.height+'</span>'}).join('')+
+            '<button type="button" class="btn xs" data-addroom="'+ob.id+'">'+icon('plus')+'помещение</button></div></div>';
+        }).join('')+
+        '<button type="button" class="btn sm" data-addobj="'+cl.id+'" style="width:100%">'+icon('plus')+'Добавить объект</button></div>';
+    }
+    foot.innerHTML='<div class="tot big"><span>Оборот клиента</span><b>'+money(or.reduce(function(a,o){return a+num(o.tc)},0))+'</b></div>'+
+      '<div style="display:flex;gap:6px;margin-top:9px"><button type="button" class="btn sm pri" data-neworderfor="'+cl.id+'">'+icon('plus')+'Заказ</button>'+
+      '<div style="flex:1"></div><button type="button" class="btn sm dgr" data-act="del-client">'+icon('trash')+'</button></div>';
+  } else if(k==='item'){
+    var it=itemById(id);if(!it){closeDrawer();return}
+    var sc=secMap[it.section];
+    ic.innerHTML=icon('catalog');ic.parentElement.style.setProperty('--dc',sc.c);
+    ti.textContent=it.name;su.textContent=it.article+' · '+sc.n;
+    tabs.innerHTML='<button type="button" class="on">Позиция</button>';
+    var kit=S.kits.find(function(x){return x.kit===it.id});
+    body.innerHTML='<div class="sec"><h5>'+icon('catalog')+'Основное</h5>'+
+      '<div class="frow"><div class="fld"><label>Артикул</label><input data-i="'+it.id+'|article" value="'+esc(it.article)+'"></div>'+
+      '<div class="fld"><label>Название</label><input data-i="'+it.id+'|name" value="'+esc(it.name)+'"></div></div>'+
+      '<div class="frow t" style="margin-top:8px"><div class="fld"><label>Раздел</label><select data-i="'+it.id+'|section">'+SECTIONS.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===it.section?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></div>'+
+      '<div class="fld"><label>Тип</label><select data-i="'+it.id+'|kind">'+KINDS.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===it.kind?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div>'+
+      '<div class="fld"><label>Единица</label><select data-i="'+it.id+'|unit">'+UNITS.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===it.unit?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div></div>'+
+      '<div class="fld" style="margin-top:8px"><label>Подгруппа</label><input data-i="'+it.id+'|subgroup" value="'+esc(it.subgroup||'')+'"></div></div>'+
+      '<div class="sec"><h5>'+icon('calc')+'Три цены</h5>'+
+      '<div class="frow t"><div class="fld"><label>Клиенту ₽</label><input type="number" data-i="'+it.id+'|pc" value="'+it.pc+'"></div>'+
+      (can('price_buy')?'<div class="fld"><label>Закуп ₽</label><input type="number" data-i="'+it.id+'|pb" value="'+it.pb+'"></div>':'')+
+      (can('rate_install')?'<div class="fld"><label>Монтаж ₽</label><input type="number" data-i="'+it.id+'|ri" value="'+it.ri+'"></div>':'')+'</div>'+
+      '<div class="note" style="margin-top:9px">'+icon('alert')+'<div>Цена клиенту <b>уже с наценкой</b>. Процент на смету — только дополнительная надбавка. Правило R3: работа обязана иметь ставку, услуга — не иметь.</div></div></div>'+
+      (kit?'<div class="sec"><h5>'+icon('box')+'Состав комплекта</h5>'+
+        kit.components.map(function(cmp){var ci=itemByArt(cmp.article);
+          return '<div class="st"><span class="n">'+cmp.qty+'</span><span class="t">'+esc(ci?ci.name:cmp.article)+'</span><span class="v">'+money(ci?ci.pc*cmp.qty:0)+'</span></div>'}).join('')+'</div>':'')+
+      '<div class="sec"><h5>'+icon('orders')+'Использовано в заказах</h5>'+
+      (function(){var used=S.orders.filter(function(o){return (o.lines||[]).some(function(l){return l.item===it.id})});
+        return used.length?used.slice(0,12).map(function(o){return '<div class="st" data-order="'+o.id+'" style="cursor:pointer"><span class="n">'+esc(o.number.slice(-2))+'</span><span class="t">'+esc(stMap[o.status].n)+'</span><span class="v">'+money(o.tc)+'</span></div>'}).join('')
+          :'<div class="note">'+icon('orders')+'<div>Пока не использовалась.</div></div>'})()+'</div>';
+    foot.innerHTML='<div style="display:flex;gap:6px"><button type="button" class="btn sm" data-act="dup-item">'+icon('copy')+'Дубль</button>'+
+      '<div style="flex:1"></div><button type="button" class="btn sm dgr" data-act="del-item">'+icon('trash')+'</button></div>';
+  }
+}
+
+/* ══════════ МОДАЛКИ ══════════ */
+function modal(html,wide){
+  var m=$('#modal'),b=$('#moBox');if(!m||!b)return;
+  b.className='mo'+(wide?' wide':'');b.innerHTML=html;m.classList.add('on');
+}
+function closeModal(){var m=$('#modal');if(m)m.classList.remove('on')}
+function pickItemModal(){
+  var opts=S.items.filter(function(i){return i.active}).slice(0,500);
+  modal('<div class="mh"><h3>Добавить позицию</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="srch" style="max-width:none;margin-bottom:10px">'+icon('search')+'<input id="pickQ" placeholder="Поиск по названию или артикулу…"></div>'+
+    '<div class="tbl" style="max-height:46vh"><table style="min-width:520px"><thead><tr><th>Артикул</th><th>Название</th><th>Раздел</th><th>Клиенту</th><th></th></tr></thead><tbody id="pickBody">'+
+    opts.map(function(i){return '<tr data-pick="'+i.id+'"><td class="m" style="color:var(--cyan)">'+esc(i.article)+'</td><td>'+esc(i.name)+'</td>'+
+      '<td><span class="chip" style="--c:'+secMap[i.section].c+'"><i></i>'+esc(secMap[i.section].n)+'</span></td>'+
+      '<td class="m" style="color:var(--amber)">'+money(i.pc)+'</td><td><button type="button" class="btn xs pri" data-pick="'+i.id+'">'+icon('plus')+'</button></td></tr>'}).join('')+
+    '</tbody></table></div></div><div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Закрыть</button></div>',true);
+  var q=$('#pickQ');if(q)setTimeout(function(){q.focus()},60);
+}
+function newOrderModal(cid){
+  var cs=S.clients.filter(function(c){return !c.merged});
+  modal('<div class="mh"><h3>Новый заказ</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="note">'+icon('bolt')+'<div>Номер присвоится автоматически: год + порядковый. Строки добавишь из каталога, итог посчитается по утверждённому порядку.</div></div>'+
+    '<div class="frow"><div class="fld"><label>Клиент</label><select id="noClient">'+cs.map(function(c){return '<option value="'+c.id+'"'+(c.id===cid?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select></div>'+
+    '<div class="fld"><label>Начальный статус</label><select id="noStatus">'+STATUSES.slice(0,8).map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join('')+'</select></div></div>'+
+    '<div class="frow t" style="margin-top:9px"><div class="fld"><label>Наценка %</label><input type="number" id="noPct" value="0" step="0.5"></div>'+
+    '<div class="fld"><label>Округление ₽</label><input type="number" id="noRound" value="0" step="50"></div>'+
+    '<div class="fld"><label>Минимум ₽</label><input type="number" id="noMin" value="16000" step="500"></div></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="create-order">'+icon('check')+'Создать</button></div>');
+}
+function newClientModal(){
+  modal('<div class="mh"><h3>Новый клиент</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="frow"><div class="fld"><label>Имя / название</label><input id="ncName" placeholder="Пётр или ООО «Дом»"></div>'+
+    '<div class="fld"><label>Тип</label><select id="ncKind"><option value="person">Физлицо</option><option value="company">Юрлицо</option><option value="agent">Посредник</option></select></div></div>'+
+    '<div class="frow" style="margin-top:9px"><div class="fld"><label>Телефон</label><input id="ncPhone" placeholder="+7 916 123-45-67"></div>'+
+    '<div class="fld"><label>ИНН (для юрлица)</label><input id="ncInn"></div></div>'+
+    '<div id="dupWarn"></div>'+
+    '<div class="sec" style="margin-top:12px"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:7px">Первый объект</h5>'+
+    '<div class="frow"><div class="fld"><label>Город</label><input id="ncCity" value="Москва"></div><div class="fld"><label>Улица</label><input id="ncStreet"></div></div>'+
+    '<div class="frow t" style="margin-top:8px"><div class="fld"><label>Дом</label><input id="ncHouse"></div><div class="fld"><label>Квартира</label><input id="ncFlat"></div><div class="fld"><label>Этаж</label><input type="number" id="ncFloor"></div></div></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="create-client">'+icon('check')+'Создать</button></div>');
+  setTimeout(function(){var e=$('#ncName');if(e)e.focus()},60);
+}
+function newItemModal(){
+  modal('<div class="mh"><h3>Новая позиция</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="frow"><div class="fld"><label>Артикул</label><input id="niArt" placeholder="WRK-NEW"></div>'+
+    '<div class="fld"><label>Название</label><input id="niName"></div></div>'+
+    '<div class="frow t" style="margin-top:9px"><div class="fld"><label>Раздел</label><select id="niSec">'+SECTIONS.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join('')+'</select></div>'+
+    '<div class="fld"><label>Тип</label><select id="niKind">'+KINDS.map(function(k){return '<option value="'+k[0]+'">'+k[1]+'</option>'}).join('')+'</select></div>'+
+    '<div class="fld"><label>Единица</label><select id="niUnit">'+UNITS.map(function(u){return '<option value="'+u[0]+'">'+u[1]+'</option>'}).join('')+'</select></div></div>'+
+    '<div class="frow t" style="margin-top:9px"><div class="fld"><label>Клиенту ₽</label><input type="number" id="niPc" value="0"></div>'+
+    '<div class="fld"><label>Закуп ₽</label><input type="number" id="niPb" value="0"></div>'+
+    '<div class="fld"><label>Монтаж ₽</label><input type="number" id="niRi" value="0"></div></div>'+
+    '<div class="fld" style="margin-top:9px"><label>Подгруппа</label><input id="niSub"></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="create-item">'+icon('check')+'Создать</button></div>');
+}
+function mergeModal(){
+  var dups=[],byPhone={};
+  S.clients.filter(function(c){return !c.merged}).forEach(function(c){
+    var p=phoneNorm(c.phone);if(!p)return;
+    if(byPhone[p])dups.push([byPhone[p],c]);else byPhone[p]=c;
+  });
+  modal('<div class="mh"><h3>Объединение клиентов</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb">'+(dups.length?'<div class="note mag">'+icon('alert')+'<div>Найдено совпадений по телефону: <b>'+dups.length+'</b>. Объекты и заказы переходят к выбранной записи, исходная помечается как объединённая. Событие пишется в журнал.</div></div>'+
+      dups.map(function(d,i){return '<div class="card" style="--cc:var(--vio);margin-bottom:8px"><small>Совпадение '+phoneFmt(d[0].phone)+'</small>'+
+        '<b style="font-size:13px;font-family:Manrope">'+esc(d[0].name)+' ← '+esc(d[1].name)+'</b>'+
+        '<span>заказов: '+S.orders.filter(function(o){return o.client===d[0].id}).length+' и '+S.orders.filter(function(o){return o.client===d[1].id}).length+'</span>'+
+        '<button type="button" class="btn xs pri" data-merge="'+d[1].id+'|'+d[0].id+'" style="margin-top:7px">'+icon('merge')+'Объединить в «'+esc(d[0].name)+'»</button></div>'}).join('')
+      :'<div class="note grn">'+icon('check')+'<div>Дублей по телефону не найдено. Можно объединить вручную, выбрав две записи.</div></div>')+
+    '<div class="sec" style="margin-top:12px"><h5 style="font:800 9px Manrope;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);margin-bottom:7px">Вручную</h5>'+
+    '<div class="frow"><div class="fld"><label>Кого переносим</label><select id="mgFrom">'+S.clients.filter(function(c){return !c.merged}).map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join('')+'</select></div>'+
+    '<div class="fld"><label>В кого</label><select id="mgTo">'+S.clients.filter(function(c){return !c.merged}).map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join('')+'</select></div></div></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Закрыть</button>'+
+    '<button type="button" class="btn pri" data-act="merge-manual">'+icon('merge')+'Объединить</button></div>');
+}
+function bulkStatusModal(){
+  modal('<div class="mh"><h3>Сменить статус выбранных</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="fld"><label>Новый статус</label><select id="bsStatus">'+STATUSES.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join('')+'</select></div>'+
+    '<div class="fld" style="margin-top:9px"><label>Причина (для отказа)</label><input id="bsReason" placeholder="Обязательно при отказе"></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="bulk-apply">'+icon('check')+'Применить</button></div>');
+}
+function sqlModal(){
+  modal('<div class="mh"><h3>Миграции шага 0</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="note">'+icon('db')+'<div>Применять по порядку: сначала 001, затем 002. Обе идемпотентны. Права строятся на матрице R4 из настроек.</div></div>'+
+    '<div style="display:flex;gap:7px;margin-bottom:10px"><button type="button" class="btn sm cool" data-act="sql001">'+icon('dl')+'001 схема v2</button>'+
+    '<button type="button" class="btn sm cool" data-act="sql002">'+icon('dl')+'002 патч</button>'+
+    '<button type="button" class="btn sm" data-act="copy-sql">'+icon('copy')+'Копировать всё</button></div>'+
+    '<div class="codebox"><pre>'+esc(SQL001+'\n\n'+SQL002)+'</pre></div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Закрыть</button></div>',true);
+}
+function tolModal(){
+  modal('<div class="mh"><h3>Допуск приёмки</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="note">'+icon('scale')+'<div>Дельта в пределах допуска считается совпадением. Допуск 1 ₽ покрывает округление количеств при переносе из CAD.</div></div>'+
+    '<div style="display:flex;gap:7px">'+[0,1,5].map(function(t){
+      return '<button type="button" class="btn'+(S.settings.tol===t?' pri':'')+'" data-tol="'+t+'" style="flex:1">'+t+' ₽</button>'}).join('')+'</div></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Закрыть</button></div>');
+}
+function roomModal(oid){
+  modal('<div class="mh"><h3>Новое помещение</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="frow"><div class="fld"><label>Название</label><input id="rmName" placeholder="Зал"></div>'+
+    '<div class="fld"><label>Тип</label><select id="rmKind"><option value="living">Зал</option><option value="kitchen">Кухня</option><option value="bedroom">Спальня</option><option value="bath">Санузел</option><option value="hall">Коридор</option><option value="other">Другое</option></select></div></div>'+
+    '<div class="frow" style="margin-top:9px"><div class="fld"><label>Площадь м²</label><input type="number" id="rmArea" value="18" step="0.1"></div>'+
+    '<div class="fld"><label>Высота м</label><input type="number" id="rmH" value="2.7" step="0.05"></div></div>'+
+    '<input type="hidden" id="rmObj" value="'+oid+'"></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="create-room">'+icon('check')+'Добавить</button></div>');
+}
+function objModal(cid){
+  modal('<div class="mh"><h3>Новый объект</h3><button class="ib" data-close="1">'+icon('x')+'</button></div>'+
+    '<div class="mb"><div class="frow"><div class="fld"><label>Город</label><input id="obCity" value="Москва"></div><div class="fld"><label>Улица</label><input id="obStreet"></div></div>'+
+    '<div class="frow t" style="margin-top:9px"><div class="fld"><label>Дом</label><input id="obHouse"></div><div class="fld"><label>Квартира</label><input id="obFlat"></div><div class="fld"><label>Этаж</label><input type="number" id="obFloor"></div></div>'+
+    '<div class="frow t" style="margin-top:9px"><div class="fld"><label>Подъезд</label><input id="obEnt"></div><div class="fld"><label>Корпус</label><input id="obBlock"></div><div class="fld"><label>Домофон</label><input id="obInter"></div></div>'+
+    '<input type="hidden" id="obClient" value="'+cid+'"></div>'+
+    '<div class="mf"><div style="flex:1"></div><button type="button" class="btn" data-close="1">Отмена</button>'+
+    '<button type="button" class="btn pri" data-act="create-obj">'+icon('check')+'Добавить</button></div>');
+}
+
+/* ══════════ SQL ══════════ */
+var SQL001=[
+'-- ТИТАН · 001 · СХЕМА POSTGRES v2 (права enforced)',
+'create extension if not exists "pgcrypto";',
+'create extension if not exists "pg_trgm";',
+'',
+"do $$ begin",
+"  if not exists (select 1 from pg_roles where rolname='authenticator') then create role authenticator login password 'CHANGE_ME' noinherit; end if;",
+"  if not exists (select 1 from pg_roles where rolname='app_owner') then create role app_owner nologin; end if;",
+"  if not exists (select 1 from pg_roles where rolname='app_manager') then create role app_manager nologin; end if;",
+"  if not exists (select 1 from pg_roles where rolname='app_measurer') then create role app_measurer nologin; end if;",
+"  if not exists (select 1 from pg_roles where rolname='app_installer') then create role app_installer nologin; end if;",
+"  if not exists (select 1 from pg_roles where rolname='app_accountant') then create role app_accountant nologin; end if;",
+'end $$;',
+'grant app_owner, app_manager, app_measurer, app_installer, app_accountant to authenticator;',
+'',
+'create table if not exists schema_version(version int primary key, applied_at timestamptz not null default now(), note text);',
+'',
+"create type user_role as enum ('owner','manager','measurer','installer','accountant');",
+"create type client_kind as enum ('person','company','agent');",
+"create type room_kind as enum ('living','kitchen','bath','hall','bedroom','other');",
+"create type item_section as enum ('film','profile','light','electric','cornice','work','other');",
+"create type item_kind as enum ('goods','service','work','kit');",
+"create type item_unit as enum ('pcs','lm','m2','kit','reel','roll','visit');",
+"create type order_status as enum ('new','measure_set','measured','calc','approved','production','install','closed','rejected');",
+"create type line_source as enum ('manual','cad');",
+"create type order_evt as enum ('line_add','line_del','qty','status','markup','recalc');",
+"create type audit_evt as enum ('price','discount','status','sum','client_merge','delete','sync_conflict');",
+'',
+'create table app_user(id uuid primary key default gen_random_uuid(), name text not null,',
+"  role user_role not null default 'manager', phone text, pin_hash text not null,",
+'  active boolean not null default true, created_at timestamptz not null default now());',
+'',
+'create table device(id uuid primary key default gen_random_uuid(),',
+'  user_id uuid not null references app_user(id) on delete cascade,',
+'  title text not null, token_hash text, last_sync_at timestamptz, unique(user_id,title));',
+'',
+'create table client(id uuid primary key default gen_random_uuid(),',
+"  kind client_kind not null default 'person', name text not null, phone_norm text,",
+'  company_inn text, note text, merged_into uuid references client(id) on delete set null,',
+'  created_at timestamptz not null default now(),',
+"  check (phone_norm is null or phone_norm ~ '^[0-9]{10,15}$'),",
+'  check (merged_into is null or merged_into <> id));',
+'create index client_phone_idx on client(phone_norm);',
+'create index client_name_trgm on client using gin (name gin_trgm_ops);',
+'',
+'create table object(id uuid primary key default gen_random_uuid(),',
+'  client_id uuid not null references client(id) on delete cascade,',
+"  city text not null default 'Москва', street text, house text, block text, entrance text,",
+'  floor int, flat text, intercom text, lat numeric(9,6), lng numeric(9,6));',
+'',
+'create table room(id uuid primary key default gen_random_uuid(),',
+'  object_id uuid not null references object(id) on delete cascade, name text not null,',
+"  kind room_kind not null default 'other', height_m numeric(4,2), area_m2 numeric(8,2));",
+'',
+'create table catalog_item(id uuid primary key default gen_random_uuid(),',
+'  article text not null unique, section item_section not null, subgroup text,',
+'  name text not null, kind item_kind not null, unit item_unit not null,',
+'  has_install_rate boolean not null default false, active boolean not null default true);',
+'create index catalog_section_idx on catalog_item(section,subgroup);',
+'create index catalog_name_trgm on catalog_item using gin (name gin_trgm_ops);',
+'',
+'create table price(item_id uuid primary key references catalog_item(id) on delete cascade,',
+'  price_client numeric(12,2) not null default 0 check (price_client>=0),',
+'  price_buy numeric(12,2) not null default 0 check (price_buy>=0),',
+'  rate_install numeric(12,2) not null default 0 check (rate_install>=0),',
+'  updated_at timestamptz not null default now(), updated_by uuid references app_user(id));',
+'',
+'create table kit_component(kit_id uuid not null references catalog_item(id) on delete cascade,',
+'  component_id uuid not null references catalog_item(id) on delete cascade,',
+'  qty numeric(12,3) not null check (qty>0), note text,',
+'  primary key(kit_id,component_id), check (kit_id<>component_id));',
+'',
+'create table orders(id uuid primary key default gen_random_uuid(), number text not null unique,',
+'  client_id uuid not null references client(id) on delete restrict,',
+'  object_id uuid references object(id) on delete set null,',
+'  room_id uuid references room(id) on delete set null,',
+"  status order_status not null default 'new', reject_reason text,",
+'  markup_pct numeric(6,2) not null default 0, markup_sum numeric(12,2) not null default 0,',
+'  round_step numeric(12,2) not null default 500, min_order numeric(12,2) not null default 16000,',
+'  high_work boolean not null default false,',
+'  total_client numeric(14,2) not null default 0, total_buy numeric(14,2) not null default 0,',
+'  total_install numeric(14,2) not null default 0,',
+'  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),',
+"  check (status<>'rejected' or reject_reason is not null));",
+'',
+'create table order_assignment(order_id uuid not null references orders(id) on delete cascade,',
+'  user_id uuid not null references app_user(id) on delete cascade, planned_at date,',
+'  primary key(order_id,user_id));',
+'',
+'create table order_line(id uuid primary key default gen_random_uuid(),',
+'  order_id uuid not null references orders(id) on delete cascade,',
+'  item_id uuid not null references catalog_item(id) on delete restrict,',
+'  qty numeric(12,3) not null check (qty>0),',
+'  price_client numeric(12,2) not null default 0, price_buy numeric(12,2) not null default 0,',
+'  rate_install numeric(12,2) not null default 0,',
+'  sum_client numeric(14,2) not null default 0, sum_buy numeric(14,2) not null default 0,',
+'  sum_install numeric(14,2) not null default 0,',
+"  source line_source not null default 'manual', sort_no int not null default 0);",
+'',
+'create table order_event(id bigserial primary key,',
+'  order_id uuid not null references orders(id) on delete cascade,',
+"  kind order_evt not null, payload jsonb not null default '{}'::jsonb,",
+'  device_id uuid references device(id) on delete set null, local_id text,',
+'  created_at timestamptz not null default now(), unique(device_id,local_id));',
+'',
+'create table audit_log(id bigserial primary key, entity text not null, entity_id uuid,',
+'  field text, old_val text, new_val text, event audit_evt not null,',
+'  user_id uuid references app_user(id) on delete set null,',
+'  created_at timestamptz not null default now());',
+'create index audit_entity_idx on audit_log(entity,entity_id,created_at desc);',
+'',
+'create table file(id uuid primary key default gen_random_uuid(),',
+'  owner_entity text not null, owner_id uuid not null, url text not null,',
+'  size_bytes bigint, created_at timestamptz not null default now());',
+'',
+'create table sync_state(device_id uuid primary key references device(id) on delete cascade,',
+"  cursor timestamptz not null default 'epoch', pushed_at timestamptz, conflicts int not null default 0);",
+'',
+'create table backup_log(id bigserial primary key, taken_at timestamptz not null default now(),',
+'  target text not null, size_bytes bigint, ok boolean not null default true, note text);',
+'',
+'create table order_counter(year int primary key, last_no int not null default 0);',
+'',
+'-- представления по роли: менеджер без ставок и прибыли',
+'create view v_price_manager as select item_id,price_client,price_buy,updated_at from price;',
+'create view v_orders_manager as select id,number,client_id,object_id,room_id,status,reject_reason,',
+'  markup_pct,markup_sum,round_step,min_order,high_work,total_client,total_buy,created_at,updated_at from orders;',
+'create view v_line_manager as select id,order_id,item_id,qty,price_client,price_buy,sum_client,sum_buy,source,sort_no from order_line;',
+"create view v_audit_manager as select * from audit_log where not (entity='price' and field='rate_install');",
+'create view v_orders_installer as select o.id,o.number,o.object_id,o.room_id,o.status,o.created_at',
+'  from orders o join order_assignment a on a.order_id=o.id',
+"  where a.user_id = nullif(current_setting('request.jwt.claim.sub',true),'')::uuid;",
+'',
+'-- базовые таблицы закрыты, доступ только через представления и функции',
+'revoke all on all tables in schema public from public;',
+'grant usage on schema public to app_owner,app_manager,app_measurer,app_installer,app_accountant;',
+'grant select on v_price_manager,v_orders_manager,v_line_manager,v_audit_manager to app_manager;',
+'grant select on v_orders_installer to app_installer;',
+'grant select on catalog_item,kit_component to app_manager,app_measurer,app_installer,app_accountant;',
+'',
+"insert into schema_version values (1, now(), '001: схема v2') on conflict do nothing;"
+].join('\n');
+var SQL002=[
+'-- ТИТАН · 002 · ПАТЧ АРИФМЕТИКИ (по акту приёмки A)',
+'begin;',
+'',
+'-- V2: округление 0 = без округления',
+'alter table orders drop constraint if exists orders_round_step_check;',
+'alter table orders add constraint orders_round_step_check check (round_step >= 0);',
+'',
+'-- V3: цена клиенту в прайсе уже с наценкой',
+"comment on column price.price_client is 'Готовая цена клиенту, наценка включена';",
+"comment on column orders.markup_pct is 'Дополнительная надбавка на смету. 0 = обычная работа';",
+'',
+'-- V4: высотные по умолчанию выключены',
+'alter table orders alter column high_work set default false;',
+'',
+'-- V6: количества с точностью 3 знака',
+'alter table order_line alter column qty type numeric(12,3);',
+'',
+'create or replace function order_recalc(p_order uuid)',
+'returns table(total_client numeric, total_buy numeric, total_install numeric)',
+'language plpgsql as $fn$',
+'declare o orders; bc numeric; bb numeric; bi numeric; sub numeric; mk numeric; raw numeric; res numeric;',
+'begin',
+'  select * into o from orders where id=p_order for update;',
+"  if not found then raise exception 'order % not found', p_order; end if;",
+'  select coalesce(sum(sum_client),0),coalesce(sum(sum_buy),0),coalesce(sum(sum_install),0)',
+'    into bc,bb,bi from order_line where order_id=p_order;',
+'  sub := bc + case when o.high_work then round(bc*0.15) else 0 end;',
+'  mk  := sub*o.markup_pct/100 + round(o.markup_sum);   -- % НЕ округляется',
+'  raw := sub + mk;',
+'  if o.round_step > 0 then res := round(raw/o.round_step)*o.round_step;',
+'  else res := round(raw,2); end if;',
+'  total_client := case when raw>0 then greatest(res,o.min_order) else 0 end;',
+'  total_buy := bb; total_install := bi;',
+'  update orders set total_client=total_client,total_buy=total_buy,total_install=total_install,',
+'    updated_at=now() where id=p_order;',
+'  return next;',
+'end $fn$;',
+'',
+'create or replace function order_line_calc() returns trigger language plpgsql as $fn$',
+'begin',
+'  new.sum_client := round(new.qty*new.price_client,2);',
+'  new.sum_buy := round(new.qty*new.price_buy,2);',
+'  new.sum_install := round(new.qty*new.rate_install,2);',
+'  return new;',
+'end $fn$;',
+'create trigger order_line_sum before insert or update on order_line',
+'  for each row execute function order_line_calc();',
+'',
+'-- V4: автопересчёт итога после изменения строк',
+'create or replace function order_line_touch() returns trigger language plpgsql as $fn$',
+'begin perform order_recalc(coalesce(new.order_id,old.order_id)); return null; end $fn$;',
+'create trigger order_line_recalc after insert or update or delete on order_line',
+'  for each row execute function order_line_touch();',
+'',
+'-- V6 правило R3 на уровне БД',
+'create or replace function price_kind_rule() returns trigger language plpgsql as $fn$',
+'declare k item_kind; begin',
+'  select kind into k from catalog_item where id=new.item_id;',
+"  if k='work' and new.rate_install<=0 then raise exception 'R3: работа требует ставку > 0'; end if;",
+"  if k='service' and new.rate_install>0 then raise exception 'R3: услуга без ставки'; end if;",
+'  update catalog_item set has_install_rate=(new.rate_install>0) where id=new.item_id;',
+'  return new;',
+'end $fn$;',
+'create trigger price_kind before insert or update on price',
+'  for each row execute function price_kind_rule();',
+'',
+'-- V7: защита от циклов в комплектах',
+'create or replace function kit_no_cycle() returns trigger language plpgsql as $fn$',
+'declare cyc boolean; begin',
+'  with recursive walk(id) as (select new.component_id union all',
+'    select kc.component_id from kit_component kc join walk w on kc.kit_id=w.id)',
+'  select exists(select 1 from walk where id=new.kit_id) into cyc;',
+"  if cyc then raise exception 'комплект образует цикл'; end if;",
+'  return new;',
+'end $fn$;',
+'create trigger kit_cycle before insert or update on kit_component',
+'  for each row execute function kit_no_cycle();',
+'',
+'-- V1: приёмка по трём суммам',
+'create table if not exists acceptance_fixture(slot int primary key, title text,',
+'  expected_client numeric(14,2), expected_buy numeric(14,2), expected_install numeric(14,2),',
+'  fact_client numeric(14,2), fact_buy numeric(14,2), fact_install numeric(14,2),',
+'  tolerance numeric(8,2) not null default 1, payload jsonb not null);',
+'',
+'create or replace function acceptance_check(p_tol numeric default 1)',
+'returns table(slot int, d_client numeric, d_buy numeric, d_install numeric, passed boolean)',
+'language sql stable as $fn$',
+'  select f.slot, round(f.expected_client-f.fact_client,2), round(f.expected_buy-f.fact_buy,2),',
+'    round(f.expected_install-f.fact_install,2),',
+'    (abs(f.expected_client-f.fact_client)<=p_tol and abs(f.expected_buy-f.fact_buy)<=p_tol',
+'     and abs(f.expected_install-f.fact_install)<=p_tol)',
+'  from acceptance_fixture f order by f.slot;',
+'$fn$;',
+'',
+"insert into schema_version values (2, now(), '002: арифметика по акту A') on conflict (version) do update set note=excluded.note;",
+'commit;'
+].join('\n');
+
+/* ══════════ ЭКСПОРТЫ ══════════ */
+function catalogCSV(){
+  var rows=['article;section;subgroup;name;kind;unit;price_client;price_buy;rate_install;active'];
+  S.items.forEach(function(i){
+    rows.push([i.article,i.section,i.subgroup||'',i.name,i.kind,i.unit,i.pc,can('price_buy')?i.pb:'',can('rate_install')?i.ri:'',i.active?1:0].join(';'));
+  });
+  return rows.join('\n');
+}
+function ordersCSV(){
+  var rows=['number;client;object;status;lines;total_client'+(can('total_buy')?';total_buy':'')+(can('total_install')?';total_install':'')+';created'];
+  S.orders.forEach(function(o){
+    var c=clientById(o.client),ob=S.objects.find(function(x){return x.id===o.object});
+    rows.push([o.number,c?c.name:'',addrOf(ob),o.status,(o.lines||[]).length,o.tc,
+      can('total_buy')?o.tb:'',can('total_install')?o.ti:'',new Date(o.created).toLocaleDateString('ru-RU')].join(';'));
+  });
+  return rows.join('\n');
+}
+function orderCSV(o){
+  var c=clientById(o.client);
+  var rows=['Заказ;'+o.number,'Клиент;'+(c?c.name:''),'Статус;'+stMap[o.status].n,'',
+    'Артикул;Позиция;Кол-во;Цена клиенту;Сумма'+(can('total_buy')?';Закуп;Сумма закуп':'')+(can('total_install')?';Ставка;Сумма монтаж':'')];
+  (o.lines||[]).forEach(function(l){
+    rows.push([l.article||'',l.name,l.qty,l.pc,r2(num(l.qty)*num(l.pc)),
+      can('total_buy')?l.pb:'',can('total_buy')?r2(num(l.qty)*num(l.pb)):'',
+      can('total_install')?l.ri:'',can('total_install')?r2(num(l.qty)*num(l.ri)):''].join(';'));
+  });
+  var cc=calc(o);
+  rows.push('','Итого клиенту;'+cc.total);
+  if(can('total_buy'))rows.push('Материалы;'+cc.buy);
+  if(can('total_install'))rows.push('Монтаж;'+cc.inst);
+  if(can('profit'))rows.push('Прибыль;'+cc.profit);
+  return rows.join('\n');
+}
+function fixturesJSON(){
+  var run=S.accRun;
+  return JSON.stringify({source:'titan-acceptance-B',version:1,tolerance:S.settings.tol,
+    run:run?{ts:run.ts,pass:run.pass}:null,
+    orders:FIX.map(function(f){
+      var o={lines:f.lines.map(function(l){return{qty:l[2],pc:l[3],pb:l[4],ri:l[5]}}),pct:f.pct,sum:f.sum,round:f.round,min:f.min,high:f.high};
+      var c=calc(o);
+      return{slot:f.slot,title:f.title,client:f.client,object:f.object,room:f.room,source:f.src,
+        params:{markup_pct:f.pct,markup_sum:f.sum,round_step:f.round,min_order:f.min,high_work:f.high},
+        lines:f.lines.map(function(l){return{article:l[0],name:l[1],qty:l[2],price_client:l[3],price_buy:l[4],rate_install:l[5]}}),
+        expected:{total_client:c.total,total_buy:c.buy,total_install:c.inst},
+        fact:{total_client:f.factC,total_buy:f.factB,total_install:f.factI},
+        delta:{client:r2(c.total-f.factC),buy:r2(c.buy-f.factB),install:r2(c.inst-f.factI)},
+        passed:Math.abs(c.total-f.factC)<=S.settings.tol&&Math.abs(c.buy-f.factB)<=S.settings.tol&&Math.abs(c.inst-f.factI)<=S.settings.tol};
+    })},null,1);
+}
+function backupJSON(){
+  return JSON.stringify({source:'titan-crm-backup',version:1,ts:Date.now(),
+    clients:S.clients,objects:S.objects,rooms:S.rooms,items:S.items,kits:S.kits,orders:S.orders,
+    audit:S.audit,events:S.events,views:S.views,counter:S.counter,settings:S.settings},null,1);
+}
+function auditCSV(){
+  var rows=['ts;event;entity;field;old;new;user'];
+  S.audit.forEach(function(a){
+    if(S.role==='manager'&&a.entity==='price'&&a.field==='rate_install')return;
+    var u=USERS.find(function(x){return x.id===a.user});
+    rows.push([new Date(a.ts).toLocaleString('ru-RU'),a.event,a.entity,a.field||'',a.old||'',a.new||'',u?u.short:'system'].join(';'));
+  });
+  return rows.join('\n');
+}
+
+/* ══════════ ДЕЙСТВИЯ ══════════ */
+function recalcOrder(o,quiet){
+  var c=calc(o);o.tc=c.total;o.tb=c.buy;o.ti=c.inst;o.updated=Date.now();
+  if(!quiet)pushQueue('recalc',{order:o.id,total:c.total});
+  persist();
+}
+function createOrder(){
+  var cid=$('#noClient').value,st=$('#noStatus').value;
+  var ob=objsOf(cid)[0],rm=ob?roomsOf(ob.id)[0]:null;
+  var y=new Date().getFullYear()%100;
+  S.counter[y]=(S.counter[y]||0)+1;
+  var o={id:uid('or'),number:String(y)+'-'+String(S.counter[y]).padStart(4,'0'),
+    client:cid,object:ob?ob.id:null,room:rm?rm.id:null,status:st,reason:'',
+    pct:num($('#noPct').value),sum:0,round:num($('#noRound').value),min:num($('#noMin').value),high:false,
+    lines:[],factC:'',factB:'',factI:'',fixture:0,src:'',created:Date.now(),updated:Date.now()};
+  recalcOrder(o,true);S.orders.unshift(o);
+  logAudit('orders',o.id,'number','',o.number,'sum');
+  pushQueue('status',{order:o.id,status:st});
+  persist();closeModal();SFX.cash();
+  toast('Заказ '+o.number+' создан',{sub:'добавь позиции из каталога',dur:3400});
+  render();openDrawer('order',o.id,'lines');
+  burst(window.innerWidth/2,140);
+}
+function createClient(){
+  var name=($('#ncName').value||'').trim();
+  if(!name){SFX.warn();toast('Введи имя или название',{type:'warn'});return}
+  var ph=phoneNorm($('#ncPhone').value);
+  var dup=S.clients.find(function(c){return !c.merged&&ph&&phoneNorm(c.phone)===ph});
+  if(dup&&!confirmDup){confirmDup=true;
+    var w=$('#dupWarn');
+    if(w)w.innerHTML='<div class="note mag" style="margin-top:10px">'+icon('alert')+'<div>Телефон уже у клиента <b>'+esc(dup.name)+'</b>. Нажми «Создать» ещё раз, чтобы всё равно создать, или закрой и открой объединение дублей.</div></div>';
+    SFX.warn();toast('Найден дубль по телефону',{type:'warn',sub:dup.name,dur:4200});return}
+  confirmDup=false;
+  var cid=uid('cl');
+  S.clients.unshift({id:cid,kind:$('#ncKind').value,name:name,phone:ph,inn:$('#ncInn').value,note:'',merged:null,created:Date.now()});
+  var street=($('#ncStreet').value||'').trim();
+  if(street){
+    var oid=uid('ob');
+    S.objects.push({id:oid,client:cid,city:$('#ncCity').value||'Москва',street:street,house:$('#ncHouse').value,
+      flat:$('#ncFlat').value,floor:num($('#ncFloor').value),entrance:'',block:'',intercom:'',created:Date.now()});
+    S.rooms.push({id:uid('rm'),object:oid,name:'Зал',kind:'living',height:2.7,area:18});
+  }
+  logAudit('client',cid,'name','',name,'sum');
+  pushQueue('client_add',{client:cid});
+  persist();closeModal();SFX.ok();toast('Клиент создан',{sub:name,dur:2800});
+  render();openDrawer('client',cid,'main');
+}
+var confirmDup=false;
+function createItem(){
+  var art=($('#niArt').value||'').trim().toUpperCase();
+  if(!art){SFX.warn();toast('Введи артикул',{type:'warn'});return}
+  if(itemByArt(art)){SFX.warn();toast('Артикул уже существует',{type:'warn',sub:art});return}
+  var kind=$('#niKind').value,ri=num($('#niRi').value);
+  if(kind==='work'&&ri<=0){SFX.warn();toast('Правило R3',{type:'warn',sub:'работа обязана иметь ставку монтажа > 0'});return}
+  if(kind==='service'&&ri>0){SFX.warn();toast('Правило R3',{type:'warn',sub:'услуга не может иметь ставку монтажа'});return}
+  var it={id:uid('it'),article:art,section:$('#niSec').value,subgroup:$('#niSub').value,
+    name:($('#niName').value||art).trim(),kind:kind,unit:$('#niUnit').value,
+    pc:num($('#niPc').value),pb:num($('#niPb').value),ri:ri,active:true,created:Date.now()};
+  S.items.unshift(it);
+  logAudit('price',it.id,'price_client','',it.pc,'price');
+  pushQueue('catalog_add',{item:it.id});
+  persist();closeModal();SFX.ok();toast('Позиция создана',{sub:art,dur:2600});
+  render();openDrawer('item',it.id);
+}
+function mergeClients(from,to){
+  if(from===to){SFX.warn();toast('Нельзя объединить в себя',{type:'warn'});return}
+  var cf=clientById(from),ct=clientById(to);if(!cf||!ct)return;
+  S.objects.forEach(function(o){if(o.client===from)o.client=to});
+  S.orders.forEach(function(o){if(o.client===from){o.client=to;var ob=objsOf(to)[0];if(ob)o.object=ob.id}});
+  cf.merged=to;
+  logAudit('client',from,'merged_into','',to,'client_merge');
+  pushQueue('client_merge',{from:from,to:to});
+  persist();closeModal();SFX.ok();
+  toast('Клиенты объединены',{sub:cf.name+' → '+ct.name,dur:3600});
+  render();
+}
+function delOrder(id){
+  var o=orderById(id);if(!o)return;
+  var idx=S.orders.indexOf(o),copy=JSON.parse(JSON.stringify(o));
+  S.orders.splice(idx,1);delete S.sel[id];
+  logAudit('orders',id,'number',o.number,'','delete');
+  pushQueue('delete',{order:id});
+  persist();closeDrawer();SFX.del();render();
+  toast('Заказ '+o.number+' удалён',{type:'danger',dur:7000,action:{label:'Вернуть',fn:function(){
+    S.orders.splice(idx,0,copy);logAudit('orders',id,'restore','',o.number,'sum');persist();SFX.ok();render();toast('Заказ возвращён',{type:'info'})}}});
+}
+function delClient(id){
+  var c=clientById(id);if(!c)return;
+  var or=S.orders.filter(function(o){return o.client===id});
+  if(or.length){SFX.warn();toast('У клиента есть заказы',{type:'warn',sub:'сначала удали или перенеси '+or.length+' заказов'});return}
+  var idx=S.clients.indexOf(c),copy=JSON.parse(JSON.stringify(c));
+  var obs=objsOf(id),obIds=obs.map(function(o){return o.id});
+  S.rooms=S.rooms.filter(function(r){return obIds.indexOf(r.object)<0});
+  S.objects=S.objects.filter(function(o){return o.client!==id});
+  S.clients.splice(idx,1);
+  logAudit('client',id,'name',c.name,'','delete');
+  pushQueue('delete',{client:id});
+  persist();closeDrawer();SFX.del();render();
+  toast('Клиент удалён',{type:'danger',dur:7000,action:{label:'Вернуть',fn:function(){
+    S.clients.splice(idx,0,copy);obs.forEach(function(o){S.objects.push(o)});
+    persist();SFX.ok();render();toast('Клиент возвращён',{type:'info'})}}});
+}
+function delItem(id){
+  var it=itemById(id);if(!it)return;
+  var used=S.orders.some(function(o){return (o.lines||[]).some(function(l){return l.item===id})});
+  if(used){SFX.warn();toast('Позиция используется в заказах',{type:'warn',sub:'сними её со строк или отключи активность'});return}
+  var idx=S.items.indexOf(it),copy=JSON.parse(JSON.stringify(it));
+  S.items.splice(idx,1);
+  logAudit('price',id,'article',it.article,'','delete');
+  persist();closeDrawer();SFX.del();render();
+  toast('Позиция удалена',{type:'danger',dur:7000,action:{label:'Вернуть',fn:function(){
+    S.items.splice(idx,0,copy);persist();SFX.ok();render();toast('Позиция возвращена',{type:'info'})}}});
+}
+function addLine(itemId){
+  if(!S.drawer||S.drawer.kind!=='order')return;
+  var o=orderById(S.drawer.id),it=itemById(itemId);if(!o||!it)return;
+  if(it.kind==='kit'){
+    var kit=S.kits.find(function(k){return k.kit===it.id});
+    if(kit){kit.components.forEach(function(cmp){
+      var ci=itemByArt(cmp.article);if(!ci)return;
+      o.lines.push({id:uid('ln'),item:ci.id,article:ci.article,name:ci.name,qty:cmp.qty,pc:ci.pc,pb:ci.pb,ri:ci.ri,source:'manual'});
+    });
+    toast('Комплект разложен',{sub:it.name+' → '+(kit?kit.components.length:0)+' строк',dur:3200});
+    }
+  } else {
+    o.lines.push({id:uid('ln'),item:it.id,article:it.article,name:it.name,qty:1,pc:it.pc,pb:it.pb,ri:it.ri,source:'manual'});
+  }
+  recalcOrder(o);logAudit('orders',o.id,'lines','',it.name,'sum');
+  closeModal();SFX.pick();renderDrawer();render();
+}
+
+/* ══════════ СОБЫТИЯ ══════════ */
+function bind(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest('[data-close]')){closeModal();return}
+    var v=t.closest('[data-view]');if(v){S.view=v.getAttribute('data-view');S.sel={};closeDrawer();render();SFX.tick();return}
+    var so=t.closest('[data-sort]');
+    if(so){var key=so.getAttribute('data-sort'),f=S.filters[S.view==='orders'?'orders':S.view==='clients'?'clients':'catalog'];
+      if(f.sort===key)f.dir=-f.dir;else{f.sort=key;f.dir=1}render();SFX.tick();return}
+    var stg=t.closest('[data-status]');if(stg){S.filters.orders.status=stg.getAttribute('data-status');render();SFX.tick();return}
+    var kd=t.closest('[data-kind]');if(kd){S.filters.clients.kind=kd.getAttribute('data-kind');render();SFX.tick();return}
+    var sc=t.closest('[data-sec]');if(sc){S.filters.catalog.section=sc.getAttribute('data-sec');render();SFX.tick();return}
+    var ik=t.closest('[data-ikind]');if(ik){S.filters.catalog.kind=ik.getAttribute('data-ikind');render();SFX.tick();return}
+    var ev=t.closest('[data-ev]');if(ev){S.filters.audit.event=ev.getAttribute('data-ev');render();SFX.tick();return}
+    var tl=t.closest('[data-tol]');if(tl){S.settings.tol=parseInt(tl.getAttribute('data-tol'),10);persist();closeModal();
+      if(S.accRun)runAccept();else render();SFX.tick();return}
+    var pk=t.closest('[data-pick]');if(pk){addLine(pk.getAttribute('data-pick'));return}
+    var mg=t.closest('[data-merge]');if(mg){var pp=mg.getAttribute('data-merge').split('|');mergeClients(pp[0],pp[1]);return}
+    var sl=t.closest('[data-sel]');
+    if(sl){var id=sl.getAttribute('data-sel');S.sel[id]=!S.sel[id];render();SFX.tick();e.stopPropagation();return}
+    var sa=t.closest('[data-selall]');
+    if(sa){var all=S.orders.every(function(o){return S.sel[o.id]});S.orders.forEach(function(o){S.sel[o.id]=!all});render();SFX.tick();return}
+    var dt=t.closest('[data-dtab]');if(dt){S.dtab=dt.getAttribute('data-dtab');renderDrawer();SFX.tick();return}
+    var ao=t.closest('[data-addobj]');if(ao){objModal(ao.getAttribute('data-addobj'));return}
+    var ar=t.closest('[data-addroom]');if(ar){roomModal(ar.getAttribute('data-addroom'));return}
+    var nof=t.closest('[data-neworderfor]');if(nof){newOrderModal(nof.getAttribute('data-neworderfor'));return}
+    var lv=t.closest('[data-loadview]');
+    if(lv){var vv=S.views[parseInt(lv.getAttribute('data-loadview'),10)];
+      if(vv){S.filters.orders.status=vv.status;S.filters.orders.q=vv.q;render();SFX.pick();toast('Вид «'+vv.name+'» применён',{type:'info',dur:2200})}return}
+    var or=t.closest('[data-order]');if(or&&!t.closest('[data-sel]')){openDrawer('order',or.getAttribute('data-order'));return}
+    var cl=t.closest('[data-client]');if(cl){openDrawer('client',cl.getAttribute('data-client'));return}
+    var it=t.closest('[data-item]');if(it){openDrawer('item',it.getAttribute('data-item'));return}
+    var ld=t.closest('[data-ldel]');
+    if(ld){var p=ld.getAttribute('data-ldel').split('|'),o=orderById(p[0]);
+      if(o){var rm=o.lines.splice(parseInt(p[1],10),1)[0];recalcOrder(o);
+        logAudit('orders',o.id,'lines',rm.name,'','delete');SFX.del();renderDrawer();render();
+        toast('Строка удалена',{type:'danger',dur:6000,action:{label:'Вернуть',fn:function(){
+          o.lines.splice(parseInt(p[1],10),0,rm);recalcOrder(o);renderDrawer();render();SFX.ok()}}})}
+      return}
+    var a=t.closest('[data-act]');if(!a)return;
+    var act=a.getAttribute('data-act');
+    if(act==='new-order')newOrderModal();
+    else if(act==='create-order')createOrder();
+    else if(act==='new-client')newClientModal();
+    else if(act==='create-client')createClient();
+    else if(act==='new-item')newItemModal();
+    else if(act==='create-item')createItem();
+    else if(act==='add-line')pickItemModal();
+    else if(act==='merge-tool')mergeModal();
+    else if(act==='merge-manual')mergeClients($('#mgFrom').value,$('#mgTo').value);
+    else if(act==='create-room'){
+      var oid=$('#rmObj').value;
+      S.rooms.push({id:uid('rm'),object:oid,name:($('#rmName').value||'Помещение').trim(),kind:$('#rmKind').value,
+        height:num($('#rmH').value),area:num($('#rmArea').value)});
+      persist();closeModal();SFX.ok();renderDrawer();toast('Помещение добавлено',{dur:2400});
+    }
+    else if(act==='create-obj'){
+      var cid=$('#obClient').value,oid2=uid('ob');
+      S.objects.push({id:oid2,client:cid,city:$('#obCity').value||'Москва',street:$('#obStreet').value,
+        house:$('#obHouse').value,flat:$('#obFlat').value,floor:num($('#obFloor').value),
+        entrance:$('#obEnt').value,block:$('#obBlock').value,intercom:$('#obInter').value,created:Date.now()});
+      S.rooms.push({id:uid('rm'),object:oid2,name:'Зал',kind:'living',height:2.7,area:18});
+      persist();closeModal();SFX.ok();renderDrawer();toast('Объект добавлен',{dur:2400});
+    }
+    else if(act==='bulk-status')bulkStatusModal();
+    else if(act==='bulk-apply'){
+      var st2=$('#bsStatus').value,rs=$('#bsReason').value;
+      if(st2==='rejected'&&!rs.trim()){SFX.warn();toast('Нужна причина отказа',{type:'warn'});return}
+      var n=0;S.orders.forEach(function(o){if(S.sel[o.id]){
+        logAudit('orders',o.id,'status',o.status,st2,'status');
+        o.status=st2;o.reason=st2==='rejected'?rs:'';o.updated=Date.now();
+        pushQueue('status',{order:o.id,status:st2});n++}});
+      S.sel={};persist();closeModal();SFX.ok();render();toast('Статус изменён у '+n+' заказов',{dur:3000});
+    }
+    else if(act==='bulk-del'){
+      var ids=Object.keys(S.sel).filter(function(k){return S.sel[k]});
+      var copies=ids.map(function(id){var o=orderById(id);return{o:JSON.parse(JSON.stringify(o)),i:S.orders.indexOf(o)}});
+      S.orders=S.orders.filter(function(o){return !S.sel[o.id]});S.sel={};
+      ids.forEach(function(id){logAudit('orders',id,'number','','','delete')});
+      persist();closeDrawer();SFX.del();render();
+      toast('Удалено заказов: '+ids.length,{type:'danger',dur:8000,action:{label:'Вернуть',fn:function(){
+        copies.sort(function(a,b){return a.i-b.i}).forEach(function(c){S.orders.splice(c.i,0,c.o)});
+        persist();SFX.ok();render();toast('Заказы возвращены',{type:'info'})}}});
+    }
+    else if(act==='dup-order'){
+      var o2=orderById(S.drawer.id);if(!o2)return;
+      var y=new Date().getFullYear()%100;S.counter[y]=(S.counter[y]||0)+1;
+      var cp=JSON.parse(JSON.stringify(o2));cp.id=uid('or');cp.number=String(y)+'-'+String(S.counter[y]).padStart(4,'0');
+      cp.status='new';cp.fixture=0;cp.src='';cp.factC='';cp.factB='';cp.factI='';cp.created=Date.now();
+      cp.lines.forEach(function(l){l.id=uid('ln')});
+      S.orders.unshift(cp);recalcOrder(cp,true);persist();SFX.cash();render();openDrawer('order',cp.id);
+      toast('Заказ продублирован',{sub:cp.number,dur:2800});
+    }
+    else if(act==='del-order')delOrder(S.drawer.id);
+    else if(act==='del-client')delClient(S.drawer.id);
+    else if(act==='del-item')delItem(S.drawer.id);
+    else if(act==='dup-item'){
+      var i2=itemById(S.drawer.id);if(!i2)return;
+      var cp2=JSON.parse(JSON.stringify(i2));cp2.id=uid('it');cp2.article=i2.article+'-COPY';cp2.created=Date.now();
+      S.items.unshift(cp2);persist();SFX.pick();render();openDrawer('item',cp2.id);toast('Позиция продублирована',{dur:2400});
+    }
+    else if(act==='order-csv'){var o3=orderById(S.drawer.id);if(o3)dl('order-'+o3.number+'.csv',orderCSV(o3),'text/csv')}
+    else if(act==='saveview'){
+      var nm=prompt('Название вида','Мой вид');
+      if(nm){S.views.push({name:nm,status:S.filters.orders.status,q:S.filters.orders.q});persist();render();SFX.ok();toast('Вид сохранён',{sub:nm,dur:2400})}
+    }
+    else if(act==='run-accept'){S.view='accept';render();setTimeout(runAccept,180)}
+    else if(act==='acc-tol')tolModal();
+    else if(act==='toggle-offline'){S.settings.offline=!S.settings.offline;persist();renderSync();render();
+      toast(S.settings.offline?'Оффлайн включён':'Онлайн',{type:'info',sub:S.settings.offline?'правки копятся в очереди':'очередь отправится на сервер',dur:2600});
+      if(!S.settings.offline)syncNow()}
+    else if(act==='toggle-auto'){S.settings.autoSync=!S.settings.autoSync;persist();render();SFX.tick()}
+    else if(act==='sync-now')syncNow();
+    else if(act==='sql001')dl('001_schema_v2.sql',SQL001,'text/plain');
+    else if(act==='sql002')dl('002_arithmetic.sql',SQL002,'text/plain');
+    else if(act==='show-sql')sqlModal();
+    else if(act==='copy-sql')copyText(SQL001+'\n\n'+SQL002,'Миграции скопированы');
+    else if(act==='export-csv')dl('titan-catalog.csv',catalogCSV(),'text/csv');
+    else if(act==='export-orders')dl('titan-orders.csv',ordersCSV(),'text/csv');
+    else if(act==='export-audit')dl('titan-audit.csv',auditCSV(),'text/csv');
+    else if(act==='export-fixtures')dl('titan-fixtures.json',fixturesJSON(),'application/json');
+    else if(act==='export-backup'){dl('titan-backup.json',backupJSON(),'application/json');
+      logAudit('system',null,'backup','','копия '+new Date().toLocaleString('ru-RU'),'sum');persist();
+      toast('Бэкап сохранён',{sub:'все данные одним файлом',icon:'save',dur:3200})}
+    else if(act==='import-backup'){importMode='backup';$('#fileIn').click()}
+    else if(act==='import-csv'){importMode='csv';$('#fileIn').click()}
+    else if(act==='reset-all'){
+      var prev=backupJSON();
+      var s=seed();S.clients=s.clients;S.objects=s.objects;S.rooms=s.rooms;S.items=s.items;S.kits=s.kits;
+      S.orders=s.orders;S.audit=s.audit;S.events=s.events;S.counter={26:14};S.accRun=null;S.sel={};
+      persist();closeDrawer();SFX.del();render();
+      toast('Данные сброшены к сиду',{type:'danger',dur:8000,action:{label:'Вернуть',fn:function(){
+        applyBackup(JSON.parse(prev));SFX.ok();toast('Данные возвращены',{type:'info'})}}});
+    }
+  });
+  document.addEventListener('input',function(e){
+    var el=e.target;
+    if(el.id==='gq'){var q=el.value;
+      if(S.view==='orders')S.filters.orders.q=q;
+      else if(S.view==='clients')S.filters.clients.q=q;
+      else if(S.view==='catalog')S.filters.catalog.q=q;
+      else if(S.view==='audit')S.filters.audit.q=q;
+      else{S.view='orders';S.filters.orders.q=q}
+      render();return}
+    if(el.id==='pickQ'){
+      var q2=el.value.toLowerCase(),body=$('#pickBody');if(!body)return;
+      var list=S.items.filter(function(i){return i.active&&(i.name+' '+i.article).toLowerCase().indexOf(q2)>=0}).slice(0,300);
+      body.innerHTML=list.map(function(i){return '<tr data-pick="'+i.id+'"><td class="m" style="color:var(--cyan)">'+esc(i.article)+'</td><td>'+esc(i.name)+'</td>'+
+        '<td><span class="chip" style="--c:'+secMap[i.section].c+'"><i></i>'+esc(secMap[i.section].n)+'</span></td>'+
+        '<td class="m" style="color:var(--amber)">'+money(i.pc)+'</td><td><button type="button" class="btn xs pri" data-pick="'+i.id+'">'+icon('plus')+'</button></td></tr>'}).join('');
+      return}
+    if(el.id==='ncPhone'){confirmDup=false;var w=$('#dupWarn');if(w)w.innerHTML='';return}
+    var f=el.getAttribute('data-f');
+    if(f){var pp=f.split('.');S.filters[pp[0]][pp[1]]=el.value;render();
+      setTimeout(function(){var again=document.querySelector('[data-f="'+f+'"]');if(again){again.focus();again.setSelectionRange(again.value.length,again.value.length)}},0);return}
+    var oq=el.getAttribute('data-lq');
+    if(oq){var p=oq.split('|'),o=orderById(p[0]);if(o&&o.lines[+p[1]]){o.lines[+p[1]].qty=num(el.value);recalcOrder(o,true);
+      var ft=$('#dFoot');if(ft)renderDrawer();render();}return}
+    var op=el.getAttribute('data-lp');
+    if(op){var p2=op.split('|'),o2=orderById(p2[0]);if(o2&&o2.lines[+p2[1]]){o2.lines[+p2[1]].pc=num(el.value);recalcOrder(o2,true);renderDrawer();render()}return}
+  });
+  document.addEventListener('change',function(e){
+    var el=e.target;
+    var oa=el.getAttribute('data-o');
+    if(oa){var p=oa.split('|'),o=orderById(p[0]),k=p[1];if(!o)return;
+      var old=o[k];
+      if(k==='high')o.high=el.value==='1';
+      else if(['pct','sum','round','min','factC','factB','factI'].indexOf(k)>=0)o[k]=num(el.value);
+      else o[k]=el.value;
+      if(k==='status'){if(el.value==='rejected'&&!o.reason){o.reason='Клиент отложил';}
+        logAudit('orders',o.id,'status',old,el.value,'status');pushQueue('status',{order:o.id,status:el.value})}
+      else if(k==='client'){var ob=objsOf(o.client)[0];o.object=ob?ob.id:null;o.room=null}
+      else if(k==='object'){var rm=roomsOf(o.object)[0];o.room=rm?rm.id:null}
+      else if(['pct','sum'].indexOf(k)>=0)logAudit('orders',o.id,'markup',old,o[k],'discount');
+      recalcOrder(o);SFX.tick();renderDrawer();render();return}
+    var ca=el.getAttribute('data-c');
+    if(ca){var p3=ca.split('|'),c=clientById(p3[0]);if(!c)return;
+      var k3=p3[1],old3=c[k3];
+      c[k3]=k3==='phone'?phoneNorm(el.value):el.value;
+      if(k3==='phone'&&old3!==c[k3])logAudit('client',c.id,'phone',old3,c[k3],'sum');
+      persist();SFX.tick();render();renderDrawer();return}
+    var ia=el.getAttribute('data-i');
+    if(ia){var p4=ia.split('|'),i=itemById(p4[0]);if(!i)return;
+      var k4=p4[1],old4=i[k4];
+      if(['pc','pb','ri'].indexOf(k4)>=0){
+        var nv=num(el.value);
+        if(k4==='ri'&&i.kind==='work'&&nv<=0){SFX.warn();toast('Правило R3',{type:'warn',sub:'работа требует ставку > 0'});el.value=i.ri;return}
+        if(k4==='ri'&&i.kind==='service'&&nv>0){SFX.warn();toast('Правило R3',{type:'warn',sub:'услуга без ставки'});el.value=i.ri;return}
+        i[k4]=nv;logAudit('price',i.id,k4==='pc'?'price_client':k4==='pb'?'price_buy':'rate_install',old4,nv,'price');
+      } else i[k4]=el.value;
+      persist();SFX.tick();render();renderDrawer();return}
+  });
+  /* drag строк */
+  var dragIdx=null;
+  document.addEventListener('dragstart',function(e){
+    var lr=e.target.closest('[data-line]');if(!lr)return;
+    dragIdx=parseInt(lr.getAttribute('data-line'),10);lr.classList.add('drag');
+    try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragIdx))}catch(x){}
+  });
+  document.addEventListener('dragover',function(e){
+    var lr=e.target.closest('[data-line]');if(!lr||dragIdx===null)return;
+    e.preventDefault();lr.classList.add('over');
+  });
+  document.addEventListener('dragleave',function(e){var lr=e.target.closest('[data-line]');if(lr)lr.classList.remove('over')});
+  document.addEventListener('drop',function(e){
+    var lr=e.target.closest('[data-line]');if(!lr||dragIdx===null)return;
+    e.preventDefault();
+    var to=parseInt(lr.getAttribute('data-line'),10);
+    if(S.drawer&&S.drawer.kind==='order'){
+      var o=orderById(S.drawer.id);
+      if(o&&to!==dragIdx){var m=o.lines.splice(dragIdx,1)[0];o.lines.splice(to,0,m);
+        recalcOrder(o,true);persist();SFX.pick();renderDrawer();toast('Порядок строк изменён',{type:'info',dur:1800})}
+    }
+    dragIdx=null;
+  });
+  document.addEventListener('dragend',function(){dragIdx=null;
+    [].slice.call(document.querySelectorAll('.lrow')).forEach(function(x){x.classList.remove('drag','over')})});
+  $('#dClose').addEventListener('click',closeDrawer);
+  $('#bHome').addEventListener('click',function(){S.view='orders';render();SFX.tick()});
+  $('#bSync').addEventListener('click',syncNow);
+  $('#bRole').addEventListener('click',function(){
+    var i=USERS.findIndex(function(u){return u.id===S.uid});
+    var nx=USERS[(i+1)%USERS.length];
+    S.uid=nx.id;S.role=nx.role;persistSession();closeDrawer();render();
+    SFX.pick();toast('Роль: '+ROLES.find(function(r){return r[0]===S.role})[1],{type:'info',sub:'права на поля применены сразу',dur:3000});
+  });
+  $('#bSnd').addEventListener('click',function(){S.snd=!S.snd;persistSession();chrome();if(S.snd)SFX.tick();
+    toast(S.snd?'Звук включён':'Звук выключен',{type:'info',dur:1400})});
+  $('#bThm').addEventListener('click',function(){S.theme=S.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('titan_theme',S.theme)}catch(e){}persistSession();chrome();SFX.tick()});
+  $('#bLock').addEventListener('click',lock);
+  $('#fileIn').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      if(importMode==='backup'){
+        try{var p=JSON.parse(rd.result);applyBackup(p);SFX.ok();toast('Бэкап восстановлен',{sub:'данные заменены',dur:3600})}
+        catch(x){SFX.warn();toast('Не удалось прочитать бэкап',{type:'warn'})}
+      } else {
+        var txt=String(rd.result).replace(/^\uFEFF/,'');
+        var lines=txt.split(/\r?\n/).filter(function(l){return l.trim()});
+        if(lines.length<2){SFX.warn();toast('Файл пуст',{type:'warn'});return}
+        var d=lines[0].indexOf(';')>=0?';':',';
+        var head=lines[0].split(d).map(function(s){return s.trim().toLowerCase()});
+        var idx={};head.forEach(function(h,i){idx[h]=i});
+        var added=0,upd=0,err=0;
+        lines.slice(1).forEach(function(ln){
+          var c=ln.split(d).map(function(s){return s.trim()});
+          var g=function(k){return idx[k]!==undefined?c[idx[k]]||'':''};
+          var art=g('article');if(!art){err++;return}
+          var kind=g('kind')||'goods',ri=num(g('rate_install'));
+          if(kind==='work'&&ri<=0){err++;return}
+          if(kind==='service'&&ri>0){err++;return}
+          var ex=itemByArt(art);
+          if(ex){ex.name=g('name')||ex.name;ex.pc=num(g('price_client'))||ex.pc;
+            if(can('price_buy'))ex.pb=num(g('price_buy'))||ex.pb;
+            if(can('rate_install'))ex.ri=ri;upd++}
+          else{S.items.push({id:uid('it'),article:art,section:SECTIONS.some(function(s){return s[0]===g('section')})?g('section'):'other',
+            subgroup:g('subgroup'),name:g('name')||art,kind:kind,
+            unit:UNITS.some(function(u){return u[0]===g('unit')})?g('unit'):'pcs',
+            pc:num(g('price_client')),pb:num(g('price_buy')),ri:ri,active:g('active')!=='0',created:Date.now()});added++}
+        });
+        logAudit('price',null,'import','',added+' новых, '+upd+' обновлено','price');
+        persist();SFX.ok();render();
+        toast('Импорт: +'+added+' новых, '+upd+' обновлено',{type:err?'warn':'success',sub:err?'пропущено строк: '+err:'правило R3 проверено',dur:4600});
+      }
+      e.target.value='';
+    };
+    rd.readAsText(f);
+  });
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select'){if(e.key==='Escape')e.target.blur();return}
+    if(e.key==='/'){e.preventDefault();var g=$('#gq');if(g)g.focus();return}
+    if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else if(S.drawer)closeDrawer();return}
+    var n=parseInt(e.key,10);
+    if(n>=1&&n<=VIEWDef.length){S.view=VIEWDef[n-1][0];S.sel={};closeDrawer();render();SFX.tick()}
+  });
+}
+var importMode='backup';
+function applyBackup(p){
+  if(!p||!p.items||!p.orders){SFX.warn();toast('Не похоже на бэкап',{type:'warn'});return}
+  S.clients=p.clients||[];S.objects=p.objects||[];S.rooms=p.rooms||[];S.items=p.items||[];
+  S.kits=p.kits||[];S.orders=p.orders||[];S.audit=p.audit||[];S.events=p.events||[];
+  S.views=p.views||[];S.counter=p.counter||{26:14};S.settings=Object.assign(S.settings,p.settings||{});
+  S.accRun=null;S.sel={};persist();closeDrawer();render();
+}
+
+/* ══════════ ВХОД ══════════ */
+function renderLogin(){
+  var us=$('#loginUsers');
+  if(us)us.innerHTML=USERS.map(function(u){
+    return '<button type="button" class="ub'+(S.loginUser===u.id?' on':'')+'" data-lu="'+u.id+'">'+
+      '<span class="av">'+esc(u.short[0])+'</span>'+esc(u.short)+' · '+esc(ROLES.find(function(r){return r[0]===u.role})[1])+'</button>'}).join('');
+  var pb=$('#pinBox');
+  if(pb){pb.innerHTML='';for(var i=0;i<6;i++){
+    var inp=document.createElement('input');inp.type='password';inp.inputMode='numeric';inp.maxLength=1;
+    inp.setAttribute('data-pin',i);inp.value=S.pin[i]||'';pb.appendChild(inp)}}
+}
+function tryLogin(){
+  var u=USERS.find(function(x){return x.id===S.loginUser});
+  var pin=S.pin;
+  if(u&&pin===u.pin){
+    S.uid=u.id;S.role=u.role;persistSession();
+    $('#login').classList.add('off');$('#app').style.display='';
+    SFX.ok();render();
+    toast('Вход выполнен',{sub:u.name+' · '+ROLES.find(function(r){return r[0]===u.role})[1],dur:3200});
+    if(!S.accRun)setTimeout(function(){toast('Прогони приёмку B',{type:'info',sub:'5 эталонов против системы · клавиша 4',dur:5200,action:{label:'Прогнать',fn:function(){S.view='accept';render();setTimeout(runAccept,180)}}})},1400);
+  } else {
+    SFX.warn();
+    [].slice.call(document.querySelectorAll('#pinBox input')).forEach(function(x){x.classList.add('err');setTimeout(function(){x.classList.remove('err')},320)});
+    toast('PIN неверный',{type:'warn',sub:'владелец 123456 · менеджер 112233',dur:3400});
+    S.pin='';renderLogin();var f=document.querySelector('[data-pin="0"]');if(f)f.focus();
+  }
+}
+function lock(){
+  S.uid=null;S.pin='';closeDrawer();closeModal();
+  $('#app').style.display='none';$('#login').classList.remove('off');
+  renderLogin();persistSession();SFX.tick();
+  setTimeout(function(){var f=document.querySelector('[data-pin="0"]');if(f)f.focus()},80);
+}
+document.addEventListener('click',function(e){
+  var lu=e.target.closest('[data-lu]');
+  if(lu){S.loginUser=lu.getAttribute('data-lu');S.pin='';renderLogin();SFX.tick();
+    setTimeout(function(){var f=document.querySelector('[data-pin="0"]');if(f)f.focus()},50);return}
+  if(e.target.closest('#bLogin')){tryLogin();return}
+});
+document.addEventListener('input',function(e){
+  var pi=e.target.getAttribute&&e.target.getAttribute('data-pin');
+  if(pi===null||pi===undefined)return;
+  var i=parseInt(pi,10),v=e.target.value.replace(/\D/g,'');
+  e.target.value=v;
+  var arr=S.pin.split('');arr[i]=v||'';S.pin=arr.join('').slice(0,6);
+  if(v){SFX.tick();var nx=document.querySelector('[data-pin="'+(i+1)+'"]');if(nx)nx.focus();
+    else if(S.pin.length===6)setTimeout(tryLogin,120)}
+});
+document.addEventListener('keydown',function(e){
+  if($('#login').classList.contains('off'))return;
+  var pi=e.target.getAttribute&&e.target.getAttribute('data-pin');
+  if(pi!==null&&pi!==undefined){
+    var i=parseInt(pi,10);
+    if(e.key==='Backspace'&&!e.target.value&&i>0){var pv=document.querySelector('[data-pin="'+(i-1)+'"]');if(pv){pv.focus();pv.value=''}
+      var arr=S.pin.split('');arr[i-1]='';S.pin=arr.join('')}
+    if(e.key==='Enter')tryLogin();
+  } else if(e.key==='Enter')tryLogin();
+});
+
+/* ══════════ INIT ══════════ */
+function init(){
+  try{var t=localStorage.getItem('titan_theme');if(t==='light'||t==='dark')S.theme=t}catch(e){}
+  var sess=null;try{sess=JSON.parse(localStorage.getItem(LS+'_sess')||'null')}catch(e){}
+  if(sess){if(sess.theme)S.theme=sess.theme;S.snd=sess.snd!==false}
+  idbOpen().then(function(ok){
+    return idbGet('kv','state').then(function(stored){
+      var pack=stored;
+      if(!pack){try{pack=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}}
+      if(pack&&pack.items&&pack.items.length){
+        S.clients=pack.clients||[];S.objects=pack.objects||[];S.rooms=pack.rooms||[];
+        S.items=pack.items;S.kits=pack.kits||[];S.orders=pack.orders||[];
+        S.audit=pack.audit||[];S.events=pack.events||[];S.views=pack.views||[];
+        S.counter=pack.counter||{26:14};S.settings=Object.assign(S.settings,pack.settings||{});
+      } else {
+        var s=seed();S.clients=s.clients;S.objects=s.objects;S.rooms=s.rooms;S.items=s.items;
+        S.kits=s.kits;S.orders=s.orders;S.audit=s.audit;S.events=s.events;
+        persist();
+      }
+      return idbAll('queue');
+    }).then(function(q){
+      S.queue=q||[];
+      bind();chrome();renderLogin();
+      if(sess&&sess.uid&&USERS.some(function(u){return u.id===sess.uid})){
+        S.uid=sess.uid;S.role=USERS.find(function(u){return u.id===sess.uid}).role;
+        $('#login').classList.add('off');$('#app').style.display='';render();
+        if(S.queue.length&&S.settings.autoSync&&!S.settings.offline)setTimeout(syncNow,900);
+      } else {
+        render();
+        setTimeout(function(){var f=document.querySelector('[data-pin="0"]');if(f)f.focus()},120);
+      }
+      renderFoot();renderSync();
+    });
+  });
+}
+window.addEventListener('error',function(ev){
+  var b=document.getElementById('err');
+  if(b){b.style.display='block';b.textContent='Ошибка: '+(ev.message||'')+' · строка '+(ev.lineno||'?')}
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>

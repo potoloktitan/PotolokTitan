@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-dens="cozy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070A12">
+<title>ТИТАН · Установка конструктора комплектов</title>
+<style>
+:root{
+--cy:#35E0FF;--bl:#4C7DFF;--vi:#8B5CF6;--mg:#FF5C8A;--am:#FFB03A;--gr:#3DDC97;--rd:#FF5C6E;--tl:#2BB3A3;
+--i9:#070A12;--i8:#0A0F1A;--i7:#0E1420;--i6:#131B2A;--i5:#18213A;
+--tx:#EAF0FF;--t2:#A7B4D4;--t3:#6F7E9F;--t4:#4C5878;
+--ln:rgba(147,160,196,.15);--l2:rgba(147,160,196,.30);
+--fl:rgba(255,255,255,.035);--fh:rgba(255,255,255,.07);
+--gl:rgba(10,15,26,.94);--scrim:rgba(4,7,14,.74);
+--ez:cubic-bezier(.22,.9,.28,1);--fs:1;--pad:10px;
+--s2:0 18px 50px -12px rgba(0,0,0,.62);
+--fu:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--fm:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-theme=light]{
+--i9:#E9E7DF;--i8:#F2F0E9;--i7:#FFF;--i6:#FAF9F5;--i5:#F1EFE7;
+--tx:#111725;--t2:#4C5872;--t3:#7C88A3;--t4:#9AA5BC;
+--ln:rgba(30,42,68,.14);--l2:rgba(30,42,68,.26);
+--fl:rgba(20,30,50,.035);--fh:rgba(20,30,50,.07);
+--gl:rgba(255,255,255,.94);--scrim:rgba(28,32,44,.42);
+--cy:#0E93B8;--bl:#2F5FD0;--vi:#6D3FD1;--mg:#D63F6B;--am:#B87508;--gr:#12996B;--rd:#D63B4E;
+}
+html[data-dens=compact]{--pad:6px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--fu);background:var(--i9);color:var(--tx);font-size:calc(14px*var(--fs));line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
+.aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(78px);opacity:.4}
+html[data-theme=light] .aura{opacity:.2}
+.aura i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+html[data-theme=light] .aura i{mix-blend-mode:multiply;opacity:.5}
+.aura i:nth-child(1){width:52vw;height:52vw;left:-8vw;top:-14vw;background:radial-gradient(circle,var(--cy),transparent 66%);animation:a1 36s var(--ez) infinite alternate}
+.aura i:nth-child(2){width:46vw;height:46vw;right:-10vw;top:-6vw;background:radial-gradient(circle,var(--vi),transparent 66%);animation:a2 43s var(--ez) infinite alternate}
+.aura i:nth-child(3){width:40vw;height:40vw;left:32vw;bottom:-20vw;background:radial-gradient(circle,var(--gr),transparent 68%);animation:a3 49s var(--ez) infinite alternate}
+@keyframes a1{to{transform:translate3d(10vw,7vh,0) scale(1.16)}}
+@keyframes a2{to{transform:translate3d(-9vw,10vh,0) scale(1.1)}}
+@keyframes a3{to{transform:translate3d(6vw,-9vh,0) scale(1.2)}}
+html[data-motion=off] .aura i{animation:none}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.seams{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:96px 96px;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000,transparent 78%);mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000,transparent 78%)}
+*{scrollbar-width:thin;scrollbar-color:var(--l2) var(--fl)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--fl);border-radius:20px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cy),var(--vi));border-radius:20px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gr),var(--cy));background-clip:padding-box;border:2px solid transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+input,select,textarea{background:var(--fl);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;outline:none;width:100%;min-width:0;transition:.16s var(--ez)}
+input:hover,select:hover,textarea:hover{background:var(--fh);border-color:var(--l2)}
+input:focus,select:focus,textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px color-mix(in srgb,var(--cy) 18%,transparent)}
+textarea{font-family:var(--fm);font-size:11.5px;line-height:1.6;min-height:110px;resize:vertical}
+select{appearance:none;cursor:pointer;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%238899bb' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+select option{background:var(--i6);color:var(--tx)}
+svg{display:block}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:11px;padding:11px 18px;background:var(--gl);backdrop-filter:blur(20px);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.top:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cy),var(--bl),var(--vi),var(--gr),var(--am),transparent);opacity:.85}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,var(--cy),var(--bl) 52%,var(--vi));color:#04070E;box-shadow:0 0 24px -6px var(--cy)}
+.mark .ic{width:20px;height:20px;stroke-width:2.2}
+.bn{font-weight:800;font-size:14px;letter-spacing:.15em;line-height:1}
+.bs{font-size:9px;letter-spacing:.2em;color:var(--t3);font-weight:800;margin-top:4px}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;height:29px;padding:0 11px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.pill.wait{color:var(--t3);border-color:var(--l2);background:var(--fl)}
+.pill.run{color:var(--am);border-color:color-mix(in srgb,var(--am) 40%,transparent);background:color-mix(in srgb,var(--am) 12%,transparent)}
+.pill.ok{color:var(--gr);border-color:color-mix(in srgb,var(--gr) 40%,transparent);background:color-mix(in srgb,var(--gr) 12%,transparent)}
+.pill.bad{color:var(--rd);border-color:color-mix(in srgb,var(--rd) 40%,transparent);background:color-mix(in srgb,var(--rd) 12%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:35px;padding:0 13px;border-radius:10px;font-weight:700;font-size:12.5px;border:1px solid var(--l2);background:var(--fl);transition:.16s var(--ez);white-space:nowrap}
+.btn:hover{background:var(--fh);border-color:var(--cy);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(120deg,var(--cy),var(--bl) 55%,var(--vi));color:#04070E;border-color:transparent}
+.btn.gr{background:linear-gradient(120deg,var(--gr),var(--tl));color:#04140E;border-color:transparent}
+.btn.gh{border-color:transparent;background:transparent}
+.btn.sm{height:30px;padding:0 10px;font-size:11.5px;border-radius:9px}
+.btn.xs{height:26px;padding:0 9px;font-size:11px;border-radius:8px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.shell{display:flex;align-items:flex-start;max-width:1520px;margin:0 auto}
+.rail{width:302px;flex:none;border-right:1px solid var(--ln);background:var(--i8);padding:14px 12px;position:sticky;top:59px;height:calc(100vh - 59px);overflow-y:auto}
+.main{flex:1;min-width:0;padding:18px 20px 90px}
+.rh{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;letter-spacing:.15em;font-weight:800;color:var(--t3);text-transform:uppercase;margin-bottom:9px}
+.rh b{font-family:var(--fm);color:var(--cy);letter-spacing:0;font-size:11px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px dashed var(--ln)}
+.rule:last-child{border-bottom:none}
+.rule span{font-size:11.5px;color:var(--t2);flex:1;font-weight:600}
+.rule small{display:block;font-size:9.5px;color:var(--t4);font-weight:600;margin-top:1px}
+.sw{width:34px;height:19px;border-radius:99px;background:var(--fl);border:1px solid var(--l2);position:relative;flex:none;transition:.2s}
+.sw:after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--t3);transition:.2s}
+.sw.on{background:color-mix(in srgb,var(--cy) 34%,transparent);border-color:var(--cy)}
+.sw.on:after{left:17px;background:var(--cy);box-shadow:0 0 9px var(--cy)}
+.mini{height:29px;font-size:11.5px;padding:0 24px 0 9px}
+.card{background:var(--i7);border:1px solid var(--ln);border-radius:16px;padding:16px;position:relative;overflow:hidden;margin-bottom:14px}
+.card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k,var(--cy))}
+.card h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card h3 .ic{color:var(--k,var(--cy))}
+.card h3 .n{margin-left:auto;font-family:var(--fm);font-size:11px;color:var(--t3);font-weight:700}
+.card .d{font-size:12px;color:var(--t3);margin-bottom:13px;line-height:1.5}
+.drop{border:2px dashed var(--l2);border-radius:14px;padding:26px 18px;text-align:center;cursor:pointer;background:linear-gradient(150deg,color-mix(in srgb,var(--cy) 5%,transparent),color-mix(in srgb,var(--vi) 4%,transparent));transition:.2s}
+.drop:hover,.drop.hot{border-color:var(--cy);background:color-mix(in srgb,var(--cy) 10%,transparent)}
+.drop .ic{width:32px;height:32px;margin:0 auto 9px;color:var(--cy)}
+.drop h4{font-size:14.5px;margin-bottom:5px}
+.drop p{font-size:12px;color:var(--t3)}
+.orl{display:flex;align-items:center;gap:11px;margin:14px 0 9px;font-size:9.5px;font-weight:800;letter-spacing:.15em;color:var(--t4)}
+.orl:before,.orl:after{content:'';flex:1;height:1px;background:var(--ln)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{display:flex;gap:9px;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5;border:1px solid;margin-bottom:11px}
+.note .ic{margin-top:1px;flex:none}
+.note.i{background:color-mix(in srgb,var(--cy) 8%,transparent);border-color:color-mix(in srgb,var(--cy) 26%,transparent)}.note.i .ic{color:var(--cy)}
+.note.w{background:color-mix(in srgb,var(--am) 9%,transparent);border-color:color-mix(in srgb,var(--am) 30%,transparent)}.note.w .ic{color:var(--am)}
+.note.e{background:color-mix(in srgb,var(--rd) 9%,transparent);border-color:color-mix(in srgb,var(--rd) 30%,transparent)}.note.e .ic{color:var(--rd)}
+.note.g{background:color-mix(in srgb,var(--gr) 8%,transparent);border-color:color-mix(in srgb,var(--gr) 28%,transparent)}.note.g .ic{color:var(--gr)}
+.note b{color:var(--tx)}
+.chk{display:flex;gap:10px;padding:9px 11px;border-radius:11px;background:var(--i6);border-left:3px solid var(--c,var(--t4));margin-bottom:6px;font-size:12.5px;align-items:flex-start}
+.chk .ic{color:var(--c,var(--t4));margin-top:1px}
+.chk .t{flex:1;min-width:0}
+.chk b{display:block;font-weight:700}
+.chk small{display:block;color:var(--t3);font-size:11px;line-height:1.5;margin-top:2px;font-family:var(--fm);word-break:break-word}
+.chk .st{font-family:var(--fm);font-size:10.5px;font-weight:800;color:var(--c,var(--t4));flex:none}
+.feat{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--ln);font-size:12px;align-items:flex-start}
+.feat:last-child{border-bottom:none}
+.feat .ic{color:var(--gr);margin-top:2px;width:14px;height:14px}
+.feat b{font-weight:700}
+.feat small{display:block;color:var(--t3);font-size:10.5px;margin-top:1px}
+.toasts{position:fixed;right:15px;bottom:15px;z-index:90;display:flex;flex-direction:column;gap:8px;max-width:min(370px,calc(100vw - 30px))}
+.toast{display:flex;gap:10px;padding:11px 13px;border-radius:13px;background:var(--i6);border:1px solid var(--l2);border-left:3px solid var(--c,var(--cy));box-shadow:var(--s2);animation:sl .24s var(--ez)}
+@keyframes sl{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.toast .ic{color:var(--c,var(--cy));margin-top:1px}
+.toast b{font-size:12.5px;display:block}
+.toast small{font-size:11px;color:var(--t3);display:block;margin-top:1px}
+.mob{display:none}
+@media(max-width:960px){
+.shell{flex-direction:column}
+.rail{width:100%;position:static;height:auto;border-right:none;border-bottom:1px solid var(--ln)}
+.rail.col .rbody{display:none}
+.main{padding:14px 12px 80px;width:100%}
+.mob{display:inline-flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aura"><i></i><i></i><i></i></div><div class="seams"></div><div class="grain"></div>
+<svg style="display:none">
+<symbol id="i-kit" viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+</svg>
+
+<header class="top">
+<div class="brand"><div class="mark"><svg class="ic"><use href="#i-kit"/></svg></div>
+<div><div class="bn">ТИТАН</div><div class="bs">УСТАНОВКА КОНСТРУКТОРА КОМПЛЕКТОВ</div></div></div>
+<div class="sp"></div>
+<div class="pill wait" id="stat"><i></i><span>Жду файл прайса</span></div>
+<button class="btn sm mob" data-act="rail"><svg class="ic"><use href="#i-menu"/></svg></button>
+<button class="btn sm" data-act="reset"><svg class="ic"><use href="#i-refresh"/></svg>Заново</button>
+<button class="btn sm" data-act="orig" id="bOrig" disabled><svg class="ic"><use href="#i-dl"/></svg>Копия исходника</button>
+<button class="btn pri" data-act="save" id="bSave" disabled><svg class="ic"><use href="#i-dl"/></svg>Скачать готовый прайс</button>
+</header>
+
+<div class="shell">
+<aside class="rail" id="rail"><div class="rbody">
+<div class="rh"><span>Что добавится</span><b>9</b></div>
+<div id="feats"></div>
+<div class="rh" style="margin-top:16px"><span>Настройки вшивки</span></div>
+<div class="card" style="padding:12px;margin:0" id="opts"></div>
+<div class="rh" style="margin-top:16px"><span>Оформление</span></div>
+<div class="card" style="padding:12px;margin:0" id="ui"></div>
+</div></aside>
+<main class="main" id="main"></main>
+</div>
+<div class="toasts" id="toasts"></div>
+<input type="file" id="file" accept=".html,.htm,.txt" class="hide">
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ic(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'}
+function uid(p){return (p||'id')+'-'+Math.random().toString(36).slice(2,9)}
+function fmtN(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Math.round(n*100)/100)}
+function rx(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+
+/* ═════════ КОД, КОТОРЫЙ ВШИВАЕТСЯ В ПРАЙС ═════════ */
+var KITS_ID='kits';
+var KIT_OPT={step:0.5,showBuy:true,showInstall:true,showProfit:true,openOnCreate:true};
+var KITS={sel:null,q:'',pq:''};
+
+function kitEnsureCfg(){
+  if(typeof CFG==='undefined'||!CFG||!Array.isArray(CFG.sections))return;
+  if(!CFG.sections.some(function(s){return s.id===KITS_ID})){
+    CFG.sections.push({id:KITS_ID,name:'Комплекты',color:'#3DDC97',icon:'box',prefix:'KIT',
+      hint:'Готовые наборы позиций',sub:'Состав',accent:'состав и три цены',
+      desc:'Набор из любых позиций прайса. Закуп — сумма состава, клиенту и монтаж — сумма или своя цена.',
+      aliases:['комплекты','комплект','наборы','kit']});
+  }
+  if(!CFG.subSuggest)CFG.subSuggest={};
+  if(!CFG.subSuggest[KITS_ID])CFG.subSuggest[KITS_ID]=['Свет','Карниз','Ниша','Точечные','Трек'];
+  if(Array.isArray(CFG.units)&&CFG.units.indexOf('компл')<0)CFG.units.push('компл');
+}
+function kitMoney(n){if(n==null||isNaN(n))return '—';return fmtN(n)+' '+(typeof cur==='function'?cur():'₽')}
+function kitFind(a){var n=nm(a);if(!n)return null;
+  for(var i=0;i<S.items.length;i++)if(nm(S.items[i].article)===n)return S.items[i];return null}
+function kitSums(k){
+  var b=0,c=0,m=0,noClient=[],missing=[];
+  ((k&&k.kit)||[]).forEach(function(r){
+    var p=kitFind(r.article);
+    if(!p){missing.push(r.article);return}
+    var q=Number(r.qty)||0;
+    b+=(Number(p.buy)||0)*q;m+=(Number(p.install)||0)*q;
+    if(Number(p.client)>0)c+=Number(p.client)*q;else noClient.push(p.name);
+  });
+  return {buy:b,client:c,install:m,profit:c-b-m,noClient:noClient,missing:missing,count:((k&&k.kit)||[]).length};
+}
+function kitNum(v){if(v===''||v==null)return null;var n=pn(v);return isNaN(n)?null:Math.max(0,n)}
+function kitRecalc(k){
+  if(!k||k.kind!=='kit')return false;
+  if(!Array.isArray(k.kit))k.kit=[];
+  var s=kitSums(k),before=[k.buy,k.client,k.install].join('|');
+  k.buy=s.buy;
+  var oc=kitNum(k.kitOwn),oi=kitNum(k.kitOwnInstall);
+  k.kitOwn=oc;k.kitOwnInstall=oi;
+  k.client=oc!=null?oc:s.client;
+  k.install=oi!=null?oi:s.install;
+  k.unit='компл';k.section=KITS_ID;
+  if(!k.subtype)k.subtype='Состав';
+  if([k.buy,k.client,k.install].join('|')!==before){k.updated=Date.now();return true}
+  return false;
+}
+function kitRecalcAll(){var n=0;S.items.forEach(function(i){if(i.kind==='kit'&&kitRecalc(i))n++});return n}
+function kitNextArt(){
+  var mx=0;S.items.forEach(function(i){var m=String(i.article||'').match(/^KIT-(\d+)$/i);if(m)mx=Math.max(mx,parseInt(m[1],10))});
+  var s=String(mx+1);while(s.length<3)s='0'+s;return 'KIT-'+s;
+}
+function kitCreate(){
+  if(!can('edit')){toast('w','Недостаточно прав','Роль '+role().name+' не может создавать комплекты.');return null}
+  kitEnsureCfg();snap('новый комплект');
+  var k={id:uid('it'),article:kitNextArt(),name:'Новый комплект',section:KITS_ID,subtype:'Состав',
+    brand:'Потолок Титан',kind:'kit',unit:'компл',width:null,texture:'',power:null,powerUnit:'Вт',pack:1,
+    buy:0,client:0,install:0,kit:[],kitOwn:null,kitOwnInstall:null,active:true,note:'',photos:[],src:'manual',updated:Date.now()};
+  S.items.unshift(k);KITS.sel=k.id;save();renderAll();
+  toast('o','Комплект создан',k.article+' — добавь позиции в состав',{label:'Вернуть',fn:undo});
+  return k;
+}
+function kitAdd(k,article,qty){
+  if(!k||k.kind!=='kit')return false;
+  var p=kitFind(article);
+  if(!p){toast('w','Позиция не найдена',article);return false}
+  if(p.kind==='kit'){toast('w','Комплект в комплект нельзя','Вложенность запрещена.');return false}
+  if(p.id===k.id)return false;
+  if(!Array.isArray(k.kit))k.kit=[];
+  var ex=k.kit.filter(function(r){return nm(r.article)===nm(article)})[0];
+  var q=Number(qty)||KIT_OPT.step||1;
+  if(ex)ex.qty=Math.round((Number(ex.qty)+q)*1000)/1000;else k.kit.push({article:p.article,qty:q});
+  kitRecalc(k);save();
+  if(!(Number(p.client)>0))toast('w','У позиции нет цены клиенту','«'+p.name+'» даёт 0 в цену комплекта — поставь свою цену комплекту.');
+  return true;
+}
+function kitSetQty(k,idx,qty){
+  if(!k||!Array.isArray(k.kit)||!k.kit[idx])return;
+  var q=Math.max(0,Number(qty)||0);
+  if(q===0)k.kit.splice(idx,1);else k.kit[idx].qty=Math.round(q*1000)/1000;
+  kitRecalc(k);save();
+}
+function kitDel(k,idx){if(!k||!Array.isArray(k.kit))return;k.kit.splice(idx,1);kitRecalc(k);save()}
+function kitOwn(k,field,v){
+  if(!k)return;
+  k[field==='install'?'kitOwnInstall':'kitOwn']=kitNum(v);
+  kitRecalc(k);save();
+}
+function kitSearch(q,limit){
+  var n=nm(q),pool=S.items.filter(function(i){return i.kind!=='kit'&&i.active!==false});
+  if(!n)return pool.slice(0,limit||40);
+  var w=n.split(' ');
+  return pool.filter(function(i){
+    var hay=nm(i.name+' '+i.article+' '+i.brand+' '+(i.subtype||'')+' '+sec(i.section).name);
+    return w.every(function(x){return hay.indexOf(x)>=0});
+  }).slice(0,limit||40);
+}
+function kitList(){
+  var n=nm(KITS.q);
+  return S.items.filter(function(i){
+    if(i.kind!=='kit')return false;
+    if(!n)return true;
+    return nm(i.name+' '+i.article+' '+(i.subtype||'')).indexOf(n)>=0;
+  });
+}
+function kitCur(){
+  var k=S.items.filter(function(i){return i.id===KITS.sel})[0];
+  if(!k||k.kind!=='kit'){var l=kitList();k=l[0]||null;KITS.sel=k?k.id:null}
+  return k;
+}
+function kitDeltaBox(label,own,sum,cls){
+  var d=own-sum;
+  return '<div class="kdelta '+(d<0?'bad':'good')+'"><small>'+label+'</small><b>'+(d>=0?'+':'')+kitMoney(d)+'</b><i>своя '+kitMoney(own)+' · сумма '+kitMoney(sum)+'</i></div>';
+}
+function kitPricesBlock(i,ed,dis){
+  if(i.kind!=='kit'){
+    return '<div class="grp"><h4>Три цены</h4><div class="g3">'+
+    '<div class="f"><label style="color:var(--al)">Закуп</label>'+(can('buy')?'<input data-fld="buy" type="number" min="0" step="10" value="'+i.buy+'"'+dis+'>':'<input value="скрыто" disabled>')+'</div>'+
+    '<div class="f"><label style="color:var(--cy)">Клиенту</label>'+(can('client')?'<input data-fld="client" type="number" min="0" step="10" value="'+i.client+'"'+dis+'>':'<input value="скрыто" disabled>')+'</div>'+
+    '<div class="f"><label style="color:var(--am)">Монтаж</label>'+(can('install')?'<input data-fld="install" type="number" min="0" step="10" value="'+i.install+'"'+dis+'>':'<input value="скрыто" disabled>')+'</div></div></div>';
+  }
+  var s=kitSums(i),oc=kitNum(i.kitOwn),oi=kitNum(i.kitOwnInstall);
+  var h='<div class="grp"><h4>Три цены · по составу</h4><div class="g3">'+
+    '<div class="f"><label style="color:var(--al)">Закуп · сумма</label><input value="'+(can('buy')?kitMoney(s.buy):'скрыто')+'" disabled></div>'+
+    '<div class="f"><label style="color:var(--cy)">Клиенту</label><input value="'+(can('client')?kitMoney(i.client):'скрыто')+'" disabled></div>'+
+    '<div class="f"><label style="color:var(--am)">Монтаж</label><input value="'+(can('install')?kitMoney(i.install):'скрыто')+'" disabled></div></div>'+
+    '<div class="hint">Закуп всегда сумма состава. Клиенту и монтаж — сумма или твоя цена ниже.</div>';
+  if(ed){
+    h+='<div class="g2" style="margin-top:11px">';
+    if(can('client'))h+='<div class="f"><label style="color:var(--mg)">Своя цена клиенту</label><input data-kown="client" type="number" min="0" step="1" value="'+(oc!=null?oc:'')+'" placeholder="'+fmtN(s.client)+' — как сумма"></div>';
+    if(can('install'))h+='<div class="f"><label style="color:var(--mg)">Своя цена монтажа</label><input data-kown="install" type="number" min="0" step="1" value="'+(oi!=null?oi:'')+'" placeholder="'+fmtN(s.install)+' — как сумма"></div>';
+    h+='</div>';
+  }
+  if(oc!=null&&can('client'))h+='<div style="margin-top:9px">'+kitDeltaBox('Своя клиенту минус сумма',oc,s.client)+'</div>';
+  if(oi!=null&&can('install'))h+='<div style="margin-top:9px">'+kitDeltaBox('Своя монтаж минус сумма',oi,s.install)+'</div>';
+  return h+'</div>';
+}
+function kitProfitBlock(i){
+  var M=(i.kind==='kit')?kitMoney:money;
+  var m=margin(i),p=profit(i),rn=i.client?p/i.client*100:0;
+  return '<div class="grp"><h4>Что получается с '+(i.kind==='kit'?'комплекта':'единицы')+'</h4><div class="pcard">'+
+  '<div class="r"><span><i style="background:var(--cy)"></i>Цена клиенту</span><b class="pc" id="pcC">'+M(i.client)+'</b></div>'+
+  '<div class="r"><span><i style="background:var(--al)"></i>Материал</span><b class="pb" id="pcB">−'+M(i.buy)+'</b></div>'+
+  '<div class="r"><span><i style="background:var(--am)"></i>Работа монтажника</span><b class="pi" id="pcI">−'+M(i.install)+'</b></div>'+
+  '<div class="r tt"><span><i style="background:var(--gr)"></i>Прибыль</span><b id="pcP">'+M(p)+'</b></div>'+
+  '<div class="r"><span>Наценка к закупу</span><b id="pcM" style="color:var(--sk)">'+(m===null?'—':Math.round(m)+' %')+'</b></div>'+
+  '<div class="r"><span>Рентабельность</span><b id="pcR" style="color:var(--vi)">'+Math.round(rn)+' %</b></div></div></div>';
+}
+function kitDrawerBlock(i,ed,dis){
+  var s=kitSums(i);
+  var h='<div class="grp"><h4>Состав комплекта · '+s.count+'</h4>';
+  if(!s.count)h+='<p class="hint">Состав пуст. Открой конструктор и добавь позиции.</p>';
+  (i.kit||[]).forEach(function(c,ci){
+    var p=kitFind(c.article),q=Number(c.qty)||0;
+    h+='<div class="kit"><div class="kn"><b>'+esc(p?p.name:c.article)+'</b><small>'+esc(c.article)+' · '+q+' '+(p?esc(p.unit):'')+' · '+(p?kitMoney((p.client||0)*q):'не найдена')+'</small></div>'+
+      '<div class="step"><button data-kit="m" data-ci="'+ci+'"'+dis+'>−</button><input data-kq="'+ci+'" type="number" min="0" step="'+KIT_OPT.step+'" value="'+q+'"'+dis+'><button data-kit="p" data-ci="'+ci+'"'+dis+'>+</button></div>'+
+      (ed?'<button class="ob" data-kdel="'+ci+'">'+ic('close')+'</button>':'')+'</div>';
+  });
+  if(ed)h+='<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap"><button class="btn sm pri" id="kOpen">'+ic('box')+'Открыть конструктор</button>'+
+    '<select id="kPick" style="flex:1;min-width:150px"><option value="">Быстро добавить…</option>'+kitSearch('',300).map(function(x){return '<option value="'+esc(x.article)+'">'+esc(x.name)+'</option>'}).join('')+'</select><button class="btn sm" id="kAdd">'+ic('plus')+'</button></div>';
+  h+='<div class="pcard" style="margin-top:10px">'+
+    (KIT_OPT.showBuy&&can('buy')?'<div class="r"><span><i style="background:var(--al)"></i>Закуп состава</span><b class="pb">'+kitMoney(s.buy)+'</b></div>':'')+
+    (can('client')?'<div class="r"><span><i style="background:var(--cy)"></i>Сумма клиенту</span><b class="pc">'+kitMoney(s.client)+'</b></div>':'')+
+    (KIT_OPT.showInstall&&can('install')?'<div class="r"><span><i style="background:var(--am)"></i>Сумма монтажа</span><b class="pi">'+kitMoney(s.install)+'</b></div>':'')+
+    (KIT_OPT.showProfit&&can('margin')?'<div class="r tt"><span><i style="background:var(--gr)"></i>Прибыль</span><b>'+kitMoney(profit(i))+'</b></div>':'')+'</div>';
+  if(s.noClient.length)h+='<div class="note w" style="margin-top:9px">'+ic('warn')+'<div>Без цены клиенту: <b>'+esc(s.noClient.slice(0,4).join(', '))+'</b>'+(s.noClient.length>4?' и ещё '+(s.noClient.length-4):'')+'. В цену комплекта дают ноль — поставь свою цену.</div></div>';
+  if(s.missing.length)h+='<div class="note e" style="margin-top:9px">'+ic('warn')+'<div>Не найдены в прайсе: <b>'+esc(s.missing.join(', '))+'</b>.</div></div>';
+  return h+'</div>';
+}
+function kitRender(){
+  var box=$('#kitw');if(!box)return;
+  var l=kitList(),k=kitCur(),ed=can('edit');
+  var head='<div class="khead"><div class="khead-t"><h2>Конструктор комплектов</h2><p>Набор из любых позиций прайса. Закуп — сумма состава. Клиенту и монтаж — сумма или своя цена. Без округлений.</p></div>'+
+    (ed?'<button class="btn pri" data-knew="1">'+ic('plus')+'Собрать комплект</button>':'<span class="hint">Роль '+esc(role().name)+' — только просмотр</span>')+'</div>';
+  if(!l.length){
+    box.innerHTML=head+'<div class="empty"><svg viewBox="0 0 120 90" fill="none"><path d="M8 26 60 8l52 18-52 18z" stroke="var(--gr)" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="M8 26v34l52 18 52-18V26" stroke="var(--cy)" stroke-width="2" opacity=".45"/><circle cx="60" cy="26" r="4" fill="var(--am)"/></svg><h3>Комплектов пока нет</h3><p>Собери первый набор: платформа, патрон, лампа и работа — три цены посчитаются сами.</p>'+(ed?'<button class="btn pri" data-knew="1">'+ic('plus')+'Собрать комплект</button>':'')+'</div>';
+    return;
+  }
+  var list='<div class="klist"><div class="klist-h"><input id="kq" type="search" placeholder="Поиск комплекта…" value="'+esc(KITS.q)+'"><b>'+l.length+'</b></div><div class="klist-b">'+
+    l.map(function(x){var ss=kitSums(x);
+      return '<button class="kcard'+(k&&x.id===k.id?' on':'')+'" data-ksel="'+x.id+'"><b>'+esc(x.name)+'</b>'+
+        '<small class="mono">'+esc(x.article)+' · '+ss.count+' '+pl(ss.count,['позиция','позиции','позиций'])+'</small>'+
+        '<span class="kp">'+(can('client')?kitMoney(x.client):'•••')+'</span>'+
+        ((kitNum(x.kitOwn)!=null||kitNum(x.kitOwnInstall)!=null)?'<em class="kown">своя цена</em>':'')+'</button>'}).join('')+'</div></div>';
+  if(!k){box.innerHTML=head+'<div class="kwrap">'+list+'<div class="kedit"><div class="empty"><h3>Выбери комплект слева</h3></div></div></div>';return}
+  var s=kitSums(k),oc=kitNum(k.kitOwn),oi=kitNum(k.kitOwnInstall);
+  var res=KITS.pq?kitSearch(KITS.pq,30):[];
+  var rows=(k.kit||[]).map(function(c,ci){
+    var p=kitFind(c.article),q=Number(c.qty)||0;
+    return '<tr'+(p?'':' class="kmiss"')+'><td class="knm"><b>'+esc(p?p.name:c.article)+'</b><small>'+esc(c.article)+(p?' · '+esc(sec(p.section).name):' · не найдена')+'</small></td>'+
+      '<td class="ku">'+(p?esc(p.unit):'—')+'</td>'+
+      '<td class="kqc"><div class="step"><button data-kq2="m" data-ci="'+ci+'"'+(ed?'':' disabled')+'>−</button><input data-kqi="'+ci+'" type="number" min="0" step="'+KIT_OPT.step+'" value="'+q+'"'+(ed?'':' disabled')+'><button data-kq2="p" data-ci="'+ci+'"'+(ed?'':' disabled')+'>+</button></div></td>'+
+      (KIT_OPT.showBuy&&can('buy')?'<td class="n pb">'+(p?kitMoney((p.buy||0)*q):'—')+'</td>':'')+
+      (can('client')?'<td class="n pc">'+(p?kitMoney((p.client||0)*q):'—')+(p&&!(p.client>0)?'<em class="kzero">нет цены</em>':'')+'</td>':'')+
+      (KIT_OPT.showInstall&&can('install')?'<td class="n pi">'+(p?kitMoney((p.install||0)*q):'—')+'</td>':'')+
+      '<td class="ka">'+(ed?'<button class="ob" data-krm="'+ci+'">'+ic('close')+'</button>':'')+'</td></tr>';
+  }).join('');
+  var edit='<div class="kedit">'+
+    '<div class="kedit-h"><div class="f" style="flex:2;min-width:180px"><label>Название комплекта</label><input data-kf="name" value="'+esc(k.name)+'"'+(ed?'':' disabled')+'></div>'+
+    '<div class="f" style="width:130px"><label>Артикул</label><input data-kf="article" value="'+esc(k.article)+'"'+(ed?'':' disabled')+'></div>'+
+    '<div class="f" style="width:96px"><label>Единица</label><input value="компл" disabled></div>'+
+    '<div class="f" style="width:150px"><label>Подтип</label><input data-kf="subtype" list="kSubL" value="'+esc(k.subtype||'')+'"'+(ed?'':' disabled')+'><datalist id="kSubL">'+((CFG.subSuggest&&CFG.subSuggest[KITS_ID])||[]).map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</datalist></div></div>'+
+    (ed?'<div class="kpick"><div class="f"><label>Добавить позицию — поиск по названию или артикулу</label><input id="kpq" type="search" placeholder="платформа, патрон, лампа, монтаж…" value="'+esc(KITS.pq)+'" autocomplete="off"></div>'+
+      (KITS.pq?'<div class="kres">'+(res.length?res.map(function(p){
+        return '<button class="kres-i" data-kadd="'+esc(p.article)+'"><span class="d" style="background:'+sec(p.section).color+'"></span><span class="l"><b>'+esc(p.name)+'</b><small>'+esc(p.article)+' · '+esc(sec(p.section).name)+' · '+esc(p.unit)+'</small></span><span class="p">'+(can('client')?kitMoney(p.client):'•••')+'</span>'+ic('plus')+'</button>';
+      }).join(''):'<div class="hint" style="padding:12px">Ничего не найдено. Комплекты в состав не добавляются.</div>')+'</div>':'')+'</div>':'')+
+    (s.count?'<div class="ktw"><table class="kt"><thead><tr><th>Позиция</th><th>Ед.</th><th>Кол-во</th>'+
+      (KIT_OPT.showBuy&&can('buy')?'<th class="n">Закуп</th>':'')+(can('client')?'<th class="n">Клиенту</th>':'')+
+      (KIT_OPT.showInstall&&can('install')?'<th class="n">Монтаж</th>':'')+'<th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="note" style="margin-top:12px">'+ic('info')+'<div>Состав пуст. Найди позицию выше и добавь — количество можно дробное, например 0,5 п.м.</div></div>')+
+    '<div class="ktot">'+
+      (KIT_OPT.showBuy&&can('buy')?'<div class="ktc" style="--c:var(--al)"><small>Закуп</small><b>'+kitMoney(s.buy)+'</b><i>всегда сумма состава</i></div>':'')+
+      (can('client')?'<div class="ktc" style="--c:var(--cy)"><small>Клиенту</small><b>'+kitMoney(k.client)+'</b><i>'+(oc!=null?'своя цена':'сумма состава')+'</i></div>':'')+
+      (KIT_OPT.showInstall&&can('install')?'<div class="ktc" style="--c:var(--am)"><small>Монтаж</small><b>'+kitMoney(k.install)+'</b><i>'+(oi!=null?'своя цена':'сумма состава')+'</i></div>':'')+
+      (KIT_OPT.showProfit&&can('margin')?'<div class="ktc" style="--c:var(--gr)"><small>Прибыль</small><b>'+kitMoney(profit(k))+'</b><i>клиент − закуп − монтаж</i></div>':'')+'</div>'+
+    (ed?'<div class="kown-row">'+
+      (can('client')?'<div class="f" style="max-width:210px"><label style="color:var(--mg)">Своя цена клиенту</label><input data-kown="client" type="number" min="0" step="1" value="'+(oc!=null?oc:'')+'" placeholder="'+fmtN(s.client)+'"></div>':'')+
+      (can('install')?'<div class="f" style="max-width:210px"><label style="color:var(--mg)">Своя цена монтажа</label><input data-kown="install" type="number" min="0" step="1" value="'+(oi!=null?oi:'')+'" placeholder="'+fmtN(s.install)+'"></div>':'')+
+      (oc!=null&&can('client')?kitDeltaBox('Клиенту: своя минус сумма',oc,s.client):'')+
+      (oi!=null&&can('install')?kitDeltaBox('Монтаж: своя минус сумма',oi,s.install):'')+
+      ((oc!=null||oi!=null)?'<button class="btn sm gh" data-kownclr="1">'+ic('undo')+'Вернуть суммы</button>':'')+'</div>':'')+
+    (s.noClient.length?'<div class="note w">'+ic('warn')+'<div><b>'+s.noClient.length+' '+pl(s.noClient.length,['позиция','позиции','позиций'])+' без цены клиенту:</b> '+esc(s.noClient.slice(0,5).join(', '))+(s.noClient.length>5?'…':'')+'. В закуп и монтаж входят, в цену клиенту дают ноль.</div></div>':'')+
+    (s.missing.length?'<div class="note e">'+ic('warn')+'<div><b>Не найдены в прайсе:</b> '+esc(s.missing.join(', '))+'. Убери эти строки.</div></div>':'')+
+    '<div class="kfoot">'+(ed?'<button class="btn sm" data-kdup="1">'+ic('copy')+'Дублировать</button>':'')+
+      (can('del')?'<button class="btn sm dg" data-kdel2="1">'+ic('trash')+'Удалить</button>':'')+
+      '<button class="btn sm gh" data-kcard="1">'+ic('list')+'Карточка и фото</button>'+
+      '<span class="hint" style="margin-left:auto">Сохраняется сразу · '+new Date(k.updated||Date.now()).toLocaleString('ru-RU')+'</span></div></div>';
+  box.innerHTML=head+'<div class="kwrap">'+list+edit+'</div>';
+}
+function kitBind(){
+  var box=$('#kitw');if(!box||box._b)return;box._b=1;
+  box.addEventListener('click',function(e){
+    var t=e.target,k=kitCur();
+    if(t.closest('[data-knew]')){var nk=kitCreate();if(nk&&KIT_OPT.openOnCreate)setScreen('kits');return}
+    var sel=t.closest('[data-ksel]');if(sel){KITS.sel=sel.dataset.ksel;KITS.pq='';kitRender();return}
+    if(!k)return;
+    var add=t.closest('[data-kadd]');
+    if(add&&can('edit')){snap('состав комплекта');kitAdd(k,add.dataset.kadd,KIT_OPT.step);renderAll();toast('o','Добавлено в состав','');return}
+    var rm=t.closest('[data-krm]');
+    if(rm&&can('edit')){snap('состав комплекта');kitDel(k,parseInt(rm.dataset.krm,10));renderAll();toast('o','Строка убрана','',{label:'Вернуть',fn:undo});return}
+    var st=t.closest('[data-kq2]');
+    if(st&&can('edit')){var ci=parseInt(st.dataset.ci,10);snap('количество');
+      kitSetQty(k,ci,(Number(k.kit[ci].qty)||0)+(st.dataset.kq2==='p'?KIT_OPT.step:-KIT_OPT.step));renderAll();return}
+    if(t.closest('[data-kownclr]')&&can('edit')){snap('свои цены');kitOwn(k,'client','');kitOwn(k,'install','');renderAll();toast('o','Цены снова суммы состава','',{label:'Вернуть',fn:undo});return}
+    if(t.closest('[data-kdup]')&&can('edit')){snap('копия комплекта');
+      var c=JSON.parse(JSON.stringify(k));c.id=uid('it');c.article=kitNextArt();c.name=k.name+' (копия)';c.photos=[];c.updated=Date.now();
+      S.items.unshift(c);KITS.sel=c.id;save();renderAll();toast('o','Копия создана',c.article,{label:'Вернуть',fn:undo});return}
+    if(t.closest('[data-kcard]')){openDw(k.id);return}
+    if(t.closest('[data-kdel2]')&&can('del')){
+      modal('<div class="mh">'+ic('trash','width:21px;height:21px;color:var(--rd)')+'<div style="flex:1"><h3>Удалить комплект?</h3><p>'+esc(k.name)+' · '+esc(k.article)+'</p></div><button class="ico" data-close style="width:31px;height:31px">'+ic('close')+'</button></div>'+
+        '<div class="mb"><div class="note w">'+ic('warn')+'<div>Позиции внутри не удалятся — только сам набор. Отменяется «Вернуть».</div></div></div>'+
+        '<div class="mf"><button class="btn" data-close style="margin-left:auto">Отмена</button><button class="btn dg" id="kdOk">'+ic('trash')+'Удалить</button></div>','sm');
+      $('#kdOk').onclick=function(){snap('удаление комплекта');S.items=S.items.filter(function(x){return x.id!==k.id});
+        KITS.sel=null;closeModal();save();renderAll();toast('o','Комплект удалён','',{label:'Вернуть',fn:undo})};
+      return}
+  });
+  box.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.id==='kq'){KITS.q=t.value;var b=box.querySelector('.klist-b');if(b){b.innerHTML=kitList().map(function(x){var ss=kitSums(x);
+      return '<button class="kcard'+(KITS.sel===x.id?' on':'')+'" data-ksel="'+x.id+'"><b>'+esc(x.name)+'</b><small class="mono">'+esc(x.article)+' · '+ss.count+' '+pl(ss.count,['позиция','позиции','позиций'])+'</small><span class="kp">'+(can('client')?kitMoney(x.client):'•••')+'</span>'+((kitNum(x.kitOwn)!=null||kitNum(x.kitOwnInstall)!=null)?'<em class="kown">своя цена</em>':'')+'</button>'}).join('')}return}
+    if(t.id==='kpq'){KITS.pq=t.value;var pos=t.selectionStart;kitRender();var n=$('#kpq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
+  });
+  box.addEventListener('change',function(e){
+    var t=e.target,k=kitCur();if(!k||!can('edit'))return;
+    var f=t.dataset.kf;
+    if(f){var v=t.value;
+      if(f==='name'&&!String(v).trim()){toast('w','Название не может быть пустым','');kitRender();return}
+      if(f==='article'){var d=S.items.filter(function(x){return x.id!==k.id&&nm(x.article)===nm(v)})[0];
+        if(d){toast('w','Артикул занят','Уже есть у «'+d.name+'»');kitRender();return}}
+      snap('правка комплекта');k[f]=v;k.updated=Date.now();save();renderAll();return}
+    if(t.dataset.kqi!==undefined){snap('количество');kitSetQty(k,parseInt(t.dataset.kqi,10),t.value);renderAll();return}
+    if(t.dataset.kown!==undefined){snap('своя цена');kitOwn(k,t.dataset.kown,t.value);renderAll();return}
+  });
+}
+function kitBar(){
+  var b=$('#kitBar');if(!b)return;
+  var on=(S.tab==='list'&&S.f.section===KITS_ID);
+  b.classList.toggle('hidden',!on);
+  if(!on){b.innerHTML='';return}
+  var n=S.items.filter(function(i){return i.kind==='kit'}).length;
+  b.innerHTML='<div class="note o" style="margin:0">'+ic('box')+'<div style="flex:1"><b>Комплекты — '+n+'</b> · наборы позиций, три цены по составу.</div>'+
+    (can('edit')?'<button class="btn sm pri" id="kitBarNew">'+ic('plus')+'Собрать комплект</button>':'')+
+    '<button class="btn sm" id="kitBarOpen">'+ic('grid')+'Конструктор</button></div>';
+  var a=$('#kitBarNew');if(a)a.onclick=function(){var k=kitCreate();if(k&&KIT_OPT.openOnCreate)setScreen('kits')};
+  var o=$('#kitBarOpen');if(o)o.onclick=function(){setScreen('kits')};
+}
+function kitSelfTest(fails){
+  try{
+    kitEnsureCfg();
+    if(!CFG.sections.some(function(s){return s.id===KITS_ID}))fails.push('нет раздела Комплекты');
+    if(!$('#kitw'))fails.push('нет экрана конструктора');
+    if(!$('#scrList')||!$('#scrList').querySelector('[data-scr="kits"]'))fails.push('нет экрана в меню');
+    var t={kind:'kit',kit:[{article:'__T1__',qty:2}],kitOwn:null,kitOwnInstall:null};
+    var s=kitSums(t);
+    if(typeof s.buy!=='number'||typeof s.install!=='number')fails.push('суммы комплекта не считаются');
+    if(kitNextArt().indexOf('KIT-')!==0)fails.push('артикул комплекта неверный');
+    var k=S.items.filter(function(x){return x.kind==='kit'})[0];
+    if(k){kitRecalc(k);
+      if(k.unit!=='компл')fails.push('единица комплекта не компл');
+      if(kitNum(k.kitOwn)==null&&Math.abs(k.client-kitSums(k).client)>0.001)fails.push('клиенту без своей ≠ сумме');
+      if(kitNum(k.kitOwnInstall)==null&&Math.abs(k.install-kitSums(k).install)>0.001)fails.push('монтаж без своей ≠ сумме');
+      if(kitNum(k.kitOwn)!=null&&Math.abs(k.client-kitNum(k.kitOwn))>0.001)fails.push('своя цена клиенту не держится');
+      if(kitNum(k.kitOwnInstall)!=null&&Math.abs(k.install-kitNum(k.kitOwnInstall))>0.001)fails.push('своя цена монтажа не держится');
+      if(Math.abs(k.buy-kitSums(k).buy)>0.001)fails.push('закуп комплекта не равен сумме')}
+    if(S.items.some(function(x){return x.kind==='kit'&&(x.kit||[]).some(function(r){var p=kitFind(r.article);return p&&p.kind==='kit'})}))fails.push('вложенность комплектов');
+  }catch(e){fails.push('комплекты: '+(e&&e.message||e))}
+}
+
+var KIT_CSS=[
+'.kitw{display:none;padding:14px 20px 150px}',
+'.kitw.on{display:block}',
+'.khead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}',
+'.khead-t{flex:1;min-width:200px}',
+'.khead h2{font-family:var(--fd);font-size:19px;font-weight:800}',
+'.khead p{font-size:12px;color:var(--t3);margin-top:4px;max-width:76ch}',
+'.kwrap{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start}',
+'.klist{border:1px solid var(--ln);border-radius:16px;background:var(--i7);overflow:hidden;position:sticky;top:calc(var(--topH) + 12px)}',
+'.klist-h{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--ln)}',
+'.klist-h b{font-family:var(--fm);font-size:12px;color:var(--gr);background:var(--fl);padding:5px 9px;border-radius:8px}',
+'.klist-b{max-height:min(62vh,620px);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}',
+'.kcard{text-align:left;border:1px solid var(--ln);border-radius:12px;padding:10px 11px;background:var(--fl);position:relative;transition:.15s var(--ez);width:100%}',
+'.kcard:hover{background:var(--fh);border-color:var(--l2)}',
+'.kcard.on{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 12%,transparent)}',
+'.kcard b{display:block;font-size:13px;font-weight:700;line-height:1.3}',
+'.kcard small{display:block;font-size:10px;color:var(--t3);margin-top:3px}',
+'.kcard .kp{display:block;font-family:var(--fm);font-size:14px;font-weight:700;color:var(--cy);margin-top:6px}',
+'.kcard .kown{position:absolute;right:9px;top:9px;font-style:normal;font-size:8.5px;font-weight:800;color:var(--mg);background:color-mix(in srgb,var(--mg) 15%,transparent);padding:2px 6px;border-radius:6px}',
+'.kedit{border:1px solid var(--ln);border-radius:16px;background:var(--i7);padding:15px;min-width:0}',
+'.kedit-h{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}',
+'.kpick{margin-bottom:12px}',
+'.kres{margin-top:8px;border:1px solid var(--ln);border-radius:12px;max-height:260px;overflow-y:auto;background:var(--i8)}',
+'.kres-i{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 11px;border-bottom:1px solid var(--ln);transition:.13s}',
+'.kres-i:last-child{border-bottom:none}',
+'.kres-i:hover{background:color-mix(in srgb,var(--cy) 9%,transparent)}',
+'.kres-i .d{width:7px;height:7px;border-radius:50%;flex:none}',
+'.kres-i .l{flex:1;min-width:0}',
+'.kres-i .l b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.kres-i .l small{display:block;font-size:10px;color:var(--t3);font-family:var(--fm)}',
+'.kres-i .p{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--cy);flex:none}',
+'.kres-i svg{width:15px;height:15px;color:var(--gr);flex:none}',
+'.ktw{border:1px solid var(--ln);border-radius:12px;overflow:auto;max-height:min(48vh,460px)}',
+'.kt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}',
+'.kt th{position:sticky;top:0;background:var(--i6);text-align:left;padding:8px 9px;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);font-weight:800;border-bottom:1px solid var(--l2);white-space:nowrap;z-index:2}',
+'.kt th.n{text-align:right}',
+'.kt td{padding:8px 9px;border-bottom:1px solid var(--ln);vertical-align:middle}',
+'.kt td.n{text-align:right;font-family:var(--fm);font-weight:600;white-space:nowrap}',
+'.kt tr.kmiss{background:color-mix(in srgb,var(--rd) 9%,transparent)}',
+'.kt .knm b{display:block;font-weight:700;font-size:12.5px}',
+'.kt .knm small{display:block;font-size:10px;color:var(--t3);font-family:var(--fm)}',
+'.kt .ku{color:var(--t3);font-size:11.5px;white-space:nowrap}',
+'.kt .kqc{width:112px}',
+'.kt .ka{width:1%;white-space:nowrap}',
+'.kzero{display:block;font-style:normal;font-size:9px;font-weight:800;color:var(--am)}',
+'.ktot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:13px}',
+'.ktc{border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:12px;padding:11px 12px;background:var(--i6)}',
+'.ktc small{display:block;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-weight:800;margin-bottom:5px}',
+'.ktc b{font-family:var(--fm);font-size:20px;font-weight:800;color:var(--c);line-height:1;display:block}',
+'.ktc i{font-style:normal;font-size:10px;color:var(--t3);display:block;margin-top:4px}',
+'.kown-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px dashed var(--ln)}',
+'.kdelta{border:1px solid var(--ln);border-radius:12px;padding:9px 13px;background:var(--i6);min-width:180px}',
+'.kdelta small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);font-weight:800}',
+'.kdelta b{font-family:var(--fm);font-size:17px;font-weight:800;color:var(--t2);display:block;margin-top:2px}',
+'.kdelta i{font-style:normal;font-size:10px;color:var(--t3);display:block;margin-top:3px}',
+'.kdelta.good{border-color:color-mix(in srgb,var(--gr) 40%,transparent)}.kdelta.good b{color:var(--gr)}',
+'.kdelta.bad{border-color:color-mix(in srgb,var(--rd) 40%,transparent)}.kdelta.bad b{color:var(--rd)}',
+'.kfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}',
+'.kitbar{padding:10px 20px 0}',
+'@media(max-width:1120px){.kwrap{grid-template-columns:1fr}.klist{position:static}.klist-b{max-height:240px}}',
+'@media(max-width:820px){.kitw{padding:12px 12px 150px}.kitbar{padding:10px 12px 0}.kt .ku{display:none}.kedit-h .f{width:100%!important;flex:1 1 100%}}'
+].join('\n');
+
+function kitSource(opt){
+  return [
+    '/* ═════ КОНСТРУКТОР КОМПЛЕКТОВ ═════ */',
+    'var KITS_ID='+JSON.stringify(KITS_ID)+';',
+    'var KIT_OPT='+JSON.stringify(opt)+';',
+    'var KITS={sel:null,q:"",pq:""};',
+    'function fmtN(n){return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(Math.round(n*100)/100)}',
+    kitEnsureCfg.toString(),kitMoney.toString(),kitFind.toString(),kitSums.toString(),kitNum.toString(),
+    kitRecalc.toString(),kitRecalcAll.toString(),kitNextArt.toString(),kitCreate.toString(),
+    kitAdd.toString(),kitSetQty.toString(),kitDel.toString(),kitOwn.toString(),
+    kitSearch.toString(),kitList.toString(),kitCur.toString(),kitDeltaBox.toString(),
+    kitPricesBlock.toString(),kitProfitBlock.toString(),kitDrawerBlock.toString(),
+    kitRender.toString(),kitBind.toString(),kitBar.toString(),kitSelfTest.toString()
+  ].join('\n');
+}
+function buildPatch(src,opt){
+  var P=[];
+  function add(n,f,r){P.push({name:n,find:f,rep:r})}
+  add('Стили конструктора','</style>','\n'+KIT_CSS+'\n</style>');
+  add('Экран конструктора','<div class="analytics" id="analytics"></div>','<div class="analytics" id="analytics"></div>\n<div class="kitw" id="kitw"></div>');
+  add('Полоска «Собрать комплект»','<div class="tw" id="tw">','<div class="kitbar hidden" id="kitBar"></div>\n<div class="tw" id="tw">');
+  add('Экран в меню слева',
+    "var SCREENS=[{id:'list',n:'Позиции',d:'список прайса',i:'list'},{id:'analytics',n:'Аналитика и проверка',d:'наценки, структура, проблемы',i:'chart'}];",
+    "var SCREENS=[{id:'list',n:'Позиции',d:'список прайса',i:'list'},{id:'kits',n:'Конструктор комплектов',d:'наборы и три цены',i:'box'},{id:'analytics',n:'Аналитика и проверка',d:'наценки, структура, проблемы',i:'chart'}];");
+  add('Переключение на конструктор',
+    "function setScreen(t){S.tab=t;S.sel.clear();rail();head();stats();table();bulk();\nif(t==='analytics')guard('аналитика',analytics);meas();$('#work').scrollTop=0}",
+    "function setScreen(t){S.tab=t;S.sel.clear();rail();head();stats();table();bulk();kitBar();\nif(t==='analytics')guard('аналитика',analytics);\nif(t==='kits'){var kw=$('#kitw');if(kw)kw.classList.add('on');guard('комплекты',kitRender);kitBind()}\nmeas();$('#work').scrollTop=0}");
+  add('Показ экрана конструктора',
+    "function table(){\n$('#tw').style.display=S.tab==='analytics'?'none':'';\n$('#analytics').classList.toggle('on',S.tab==='analytics');\nif(S.tab==='analytics')return;",
+    "function table(){\nvar isK=S.tab==='kits';\n$('#tw').style.display=(S.tab==='analytics'||isK)?'none':'';\n$('#analytics').classList.toggle('on',S.tab==='analytics');\nvar kw=$('#kitw');if(kw)kw.classList.toggle('on',isK);\nkitBar();\nif(isK){guard('комплекты',kitRender);kitBind();return}\nif(S.tab==='analytics')return;");
+  add('Пересчёт в общей отрисовке',
+    "function renderAll(){ensure();guard('меню',rail);guard('шапка',head);guard('сводка',stats);guard('фильтры',filters);guard('список',table);guard('выделение',bulk);if(S.tab==='analytics')guard('аналитика',analytics);guard('хранилище',stor);meas()}",
+    "function renderAll(){ensure();kitRecalcAll();guard('меню',rail);guard('шапка',head);guard('сводка',stats);guard('фильтры',filters);guard('список',table);guard('выделение',bulk);if(S.tab==='analytics')guard('аналитика',analytics);if(S.tab==='kits'){guard('комплекты',kitRender);kitBind()}guard('хранилище',stor);meas()}");
+  add('Раздел «Комплекты» в настройках',
+    "KINDS={};CFG.kinds.forEach(function(k){KINDS[k.id]=k.name});UNITS=CFG.units.slice();ROLES=CFG.roles;",
+    "kitEnsureCfg();\nKINDS={};CFG.kinds.forEach(function(k){KINDS[k.id]=k.name});UNITS=CFG.units.slice();ROLES=CFG.roles;");
+  add('Три цены и две свои цены в карточке',
+    "h+='<div class=\"grp\"><h4>Три цены</h4><div class=\"g3\">'+\n'<div class=\"f\"><label style=\"color:var(--al)\">Закуп</label>'+(can('buy')?'<input data-fld=\"buy\" type=\"number\" min=\"0\" step=\"10\" value=\"'+i.buy+'\"'+dis+'>':'<input value=\"скрыто\" disabled>')+'</div>'+\n'<div class=\"f\"><label style=\"color:var(--cy)\">Клиенту</label>'+(can('client')?'<input data-fld=\"client\" type=\"number\" min=\"0\" step=\"10\" value=\"'+i.client+'\"'+dis+'>':'<input value=\"скрыто\" disabled>')+'</div>'+\n'<div class=\"f\"><label style=\"color:var(--am)\">Монтаж</label>'+(can('install')?'<input data-fld=\"install\" type=\"number\" min=\"0\" step=\"10\" value=\"'+i.install+'\"'+dis+'>':'<input value=\"скрыто\" disabled>')+'</div></div>';",
+    "h+=kitPricesBlock(i,ed,dis);");
+  add('Кнопка наценки скрыта у комплекта',
+    "if(ed&&can('buy')&&can('client')&&i.buy>0)h+='<button class=\"btn xs\" id=\"dMk\"",
+    "if(ed&&can('buy')&&can('client')&&i.buy>0&&i.kind!=='kit')h+='<button class=\"btn xs\" id=\"dMk\"");
+  add('Слайдер цены скрыт у комплекта',
+    "if(can('client')&&ed)h+='<div style=\"margin-top:13px\">",
+    "if(can('client')&&ed&&i.kind!=='kit')h+='<div style=\"margin-top:13px\">");
+  add('Прибыль комплекта без округления',
+    "if(can('buy')&&can('client')){var m=margin(i),p=profit(i),rn=i.client?p/i.client*100:0;\nh+='<div class=\"grp\"><h4>Что получается с единицы</h4><div class=\"pcard\">'+\n'<div class=\"r\"><span><i style=\"background:var(--cy)\"></i>Цена клиенту</span><b class=\"pc\" id=\"pcC\">'+money(i.client)+'</b></div>'+\n'<div class=\"r\"><span><i style=\"background:var(--al)\"></i>Материал</span><b class=\"pb\" id=\"pcB\">−'+money(i.buy)+'</b></div>'+\n'<div class=\"r\"><span><i style=\"background:var(--am)\"></i>Работа монтажника</span><b class=\"pi\" id=\"pcI\">−'+money(i.install)+'</b></div>'+\n'<div class=\"r tt\"><span><i style=\"background:var(--gr)\"></i>Прибыль</span><b id=\"pcP\">'+money(p)+'</b></div>'+\n'<div class=\"r\"><span>Наценка к закупу</span><b id=\"pcM\" style=\"color:var(--sk)\">'+(m===null?'—':Math.round(m)+' %')+'</b></div>'+\n'<div class=\"r\"><span>Рентабельность</span><b id=\"pcR\" style=\"color:var(--vi)\">'+Math.round(rn)+' %</b></div></div></div>'}",
+    "if(can('buy')&&can('client')){h+=kitProfitBlock(i)}");
+  add('Состав в карточке позиции',
+    "if(i.kind==='kit'){var cs=i.kit||[],tot=cs.reduce(function(t,c){var it=S.items.filter(function(x){return x.article===c.article})[0];return t+(it?it.buy*c.qty:0)},0);\nh+='<div class=\"grp\"><h4>Состав комплекта</h4>';\nif(!cs.length)h+='<p class=\"hint\">Состав пуст — добавь позиции.</p>';\ncs.forEach(function(c,ci){var it=S.items.filter(function(x){return x.article===c.article})[0];\nh+='<div class=\"kit\"><div class=\"kn\"><b>'+esc(it?it.name:c.article)+'</b><small>'+esc(c.article)+' · '+(it?money(it.buy):'—')+'</small></div><div class=\"step\"><button data-kit=\"m\" data-ci=\"'+ci+'\"'+dis+'>−</button><input data-kq=\"'+ci+'\" type=\"number\" min=\"0\" step=\"1\" value=\"'+c.qty+'\"'+dis+'><button data-kit=\"p\" data-ci=\"'+ci+'\"'+dis+'>+</button></div>'+(ed?'<button class=\"ob\" data-kdel=\"'+ci+'\">'+ic('close')+'</button>':'')+'</div>'});\nif(ed)h+='<div style=\"display:flex;gap:8px;margin-top:9px\"><select id=\"kPick\" style=\"flex:1\"><option value=\"\">Добавить позицию…</option>'+S.items.filter(function(x){return x.kind!=='kit'}).slice(0,700).map(function(x){return '<option value=\"'+esc(x.article)+'\">'+esc(x.name)+'</option>'}).join('')+'</select><button class=\"btn sm\" id=\"kAdd\">'+ic('plus')+'</button></div>';\nif(can('buy'))h+='<div class=\"pcard\" style=\"margin-top:10px\"><div class=\"r\"><span>Себестоимость состава</span><b class=\"pb\">'+money(tot)+'</b></div></div>';\nh+='</div>'}",
+    "if(i.kind==='kit'){h+=kitDrawerBlock(i,ed,dis)}");
+  add('Цены комплекта не правятся руками',
+    "var f=e.target.dataset.fld;\nif(f){var v=e.target.value;",
+    "var f=e.target.dataset.fld;\nif(f&&i.kind==='kit'&&(f==='buy'||f==='client'||f==='install')){toast('w','Цены комплекта считаются по составу','Свою цену клиенту или монтажа задай ниже.');drawer();return}\nif(f){var v=e.target.value;");
+  add('Количество и свои цены в карточке',
+    "var kq=e.target.dataset.kq;\nif(kq!==undefined&&i.kit){var ci=parseInt(kq,10),q=Math.max(0,pn(e.target.value)||0);\nsnap('состав комплекта');if(q===0)i.kit.splice(ci,1);else i.kit[ci].qty=q;\ni.buy=i.kit.reduce(function(s,c){var it=S.items.filter(function(x){return x.article===c.article})[0];return s+(it?it.buy*c.qty:0)},0);\ni.updated=Date.now();save();drawer();table();flash()}});",
+    "var kq=e.target.dataset.kq;\nif(kq!==undefined&&i.kit){snap('состав комплекта');kitSetQty(i,parseInt(kq,10),e.target.value);save();drawer();renderAll();flash();return}\nif(e.target.dataset.kown!==undefined){snap('своя цена');kitOwn(i,e.target.dataset.kown,e.target.value);save();drawer();renderAll();flash();return}});");
+  add('Кнопки состава в карточке',
+    "var kb=e.target.closest('[data-kit]');\nif(kb&&i.kit&&role().edit){var ci=parseInt(kb.dataset.ci,10);snap('состав комплекта');\ni.kit[ci].qty=Math.max(0,i.kit[ci].qty+(kb.dataset.kit==='p'?1:-1));\nif(i.kit[ci].qty===0)i.kit.splice(ci,1);\ni.buy=i.kit.reduce(function(s,c){var it=S.items.filter(function(x){return x.article===c.article})[0];return s+(it?it.buy*c.qty:0)},0);\ni.updated=Date.now();save();drawer();table();return}\nvar kd=e.target.closest('[data-kdel]');\nif(kd&&i.kit&&role().edit){snap('состав комплекта');i.kit.splice(parseInt(kd.dataset.kdel,10),1);\ni.buy=i.kit.reduce(function(s,c){var it=S.items.filter(function(x){return x.article===c.article})[0];return s+(it?it.buy*c.qty:0)},0);\ni.updated=Date.now();save();drawer();table();return}\nif(e.target.closest('#kAdd')&&role().edit){var a=$('#kPick').value;\nif(!a){toast('w','Выбери позицию','');return}\nsnap('состав комплекта');i.kit=i.kit||[];\nvar ex=i.kit.filter(function(c){return c.article===a})[0];\nif(ex)ex.qty++;else i.kit.push({article:a,qty:1});\ni.buy=i.kit.reduce(function(s,c){var it=S.items.filter(function(x){return x.article===c.article})[0];return s+(it?it.buy*c.qty:0)},0);\ni.updated=Date.now();save();drawer();table();toast('o','Добавлено в состав','')}",
+    "if(e.target.closest('#kOpen')){closeDw();KITS.sel=i.id;setScreen('kits');return}\nvar kb=e.target.closest('[data-kit]');\nif(kb&&i.kit&&role().edit){var ci=parseInt(kb.dataset.ci,10);snap('состав комплекта');\nkitSetQty(i,ci,(Number(i.kit[ci].qty)||0)+(kb.dataset.kit==='p'?KIT_OPT.step:-KIT_OPT.step));save();drawer();renderAll();return}\nvar kd=e.target.closest('[data-kdel]');\nif(kd&&i.kit&&role().edit){snap('состав комплекта');kitDel(i,parseInt(kd.dataset.kdel,10));save();drawer();renderAll();return}\nif(e.target.closest('#kAdd')&&role().edit){var a=$('#kPick').value;\nif(!a){toast('w','Выбери позицию','');return}\nsnap('состав комплекта');kitAdd(i,a,KIT_OPT.step);save();drawer();renderAll();toast('o','Добавлено в состав','')}");
+  add('Цена позиции пересчитывает комплекты',
+    "if(p.brand&&CFG.brands.indexOf(p.brand)<0)CFG.brands.push(p.brand);\nsave();table();rail();stats();filters();stor();flash()}",
+    "if(p.brand&&CFG.brands.indexOf(p.brand)<0)CFG.brands.push(p.brand);\nkitRecalcAll();\nsave();table();rail();stats();filters();stor();if(S.tab==='kits')guard('комплекты',kitRender);flash()}");
+  add('Массовая наценка не трогает комплекты',
+    "var pool=S.items.filter(function(i){return i.buy>0&&(sc==='all'||(sc==='view'?match(i):i.section===sc))});",
+    "var pool=S.items.filter(function(i){return i.kind!=='kit'&&i.buy>0&&(sc==='all'||(sc==='view'?match(i):i.section===sc))});");
+  add('Пакетные цены не трогают комплекты',
+    "function pool(){return st.sc==='sel'?S.items.filter(function(i){return S.sel.has(i.id)}):list()}",
+    "function pool(){return (st.sc==='sel'?S.items.filter(function(i){return S.sel.has(i.id)}):list()).filter(function(i){return i.kind!=='kit'})}");
+  add('Сам код конструктора','function selfTest(){',kitSource(opt)+'\nfunction selfTest(){');
+  add('Проверки комплектов при запуске',
+    "if(fails.length)showErr('самопроверка',fails.join('; '))}",
+    "kitSelfTest(fails);\nif(fails.length)showErr('самопроверка',fails.join('; '))}");
+
+  var crlf=(src.match(/\r\n/g)||[]).length,lf=(src.match(/\n/g)||[]).length;
+  var style=crlf>0&&crlf>=lf*0.5?'CRLF':'LF';
+  var out=src.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  var report=[],ok=true,soft=0;
+  P.forEach(function(p){
+    var f=p.find.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+    var n=out.split(f).length-1;
+    if(n===1){out=out.replace(f,function(){return p.rep});report.push({name:p.name,ok:true,note:'вшито точно'});return}
+    if(n>1){report.push({name:p.name,ok:false,note:'найдено '+n+' мест, нужно одно'});ok=false;return}
+    var re=null;
+    try{re=new RegExp(rx(f).replace(/(?:\\ |\s)+/g,'\\s+'),'g')}catch(e){}
+    var m=re?out.match(re):null;
+    if(m&&m.length===1){out=out.replace(re,function(){return p.rep});soft++;report.push({name:p.name,ok:true,note:'найдено с допуском на пробелы'});return}
+    report.push({name:p.name,ok:false,note:m?('допуск дал '+m.length+' совпадений'):'место не найдено'});ok=false;
+  });
+  if(style==='CRLF')out=out.replace(/\n/g,'\r\n');
+  return {ok:ok,html:out,report:report,added:out.length-src.length,style:style,soft:soft};
+}
+
+/* ═════════ УСТАНОВЩИК ═════════ */
+var ST={src:'',name:'',patch:null,tests:null,boot:null,
+  opt:{step:0.5,showBuy:true,showInstall:true,showProfit:true,openOnCreate:true},
+  ui:{theme:'dark',dens:'cozy',fs:1,motion:true}};
+function toast(k,t,s){
+  var C={o:'var(--gr)',w:'var(--am)',e:'var(--rd)',i:'var(--cy)'},I={o:'check',w:'warn',e:'warn',i:'info'};
+  var el=document.createElement('div');el.className='toast';el.style.setProperty('--c',C[k]||C.i);
+  el.innerHTML=ic(I[k]||'info')+'<div><b>'+esc(t)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</div>';
+  $('#toasts').appendChild(el);
+  setTimeout(function(){el.style.transition='.3s';el.style.opacity='0';el.style.transform='translateX(20px)';setTimeout(function(){el.remove()},320)},4200);
+}
+function setStatus(c,t){var e=$('#stat');e.className='pill '+c;e.innerHTML='<i></i><span>'+esc(t)+'</span>'}
+function dl(text,name,mime){
+  var b=new Blob([text],{type:mime||'text/html;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500);
+}
+function mockCtx(){
+  var CFG={sections:[{id:'parts',name:'Комплектующие',color:'#9AA7C0',icon:'box',prefix:'PRT',hint:'',sub:'Группа',accent:'',desc:'',aliases:['комплектующие']}],
+    kinds:[{id:'goods',name:'Товар'},{id:'work',name:'Работа'},{id:'service',name:'Услуга'},{id:'kit',name:'Комплект'}],
+    units:['шт','п.м','м²','кат','компл'],subSuggest:{},ui:{role:'owner'},params:{currency:'₽',round:10}};
+  function mk(a,n,u,b,c,i,k){return {id:uid('it'),article:a,name:n,section:'parts',subtype:'',brand:'Без бренда',kind:k||'goods',unit:u,buy:b,client:c,install:i,active:true,photos:[],kit:null,kitOwn:null,kitOwnInstall:null,updated:Date.now()}}
+  var S={items:[mk('T-PLAT','Платформа под датчик','шт',120,0,0),mk('T-PATR','Патрон GX53','шт',42,120,0),
+    mk('T-LAMP','Лампа GX53 9 Вт','шт',70,180,0),mk('T-WORK','Установка точки освещения','шт',50,600,250,'work'),
+    mk('T-PRF','Профиль стеновой','п.м',110,420,180)],tab:'list',sel:new Set()};
+  var tt=[];
+  return {S:S,CFG:CFG,KITS_ID:KITS_ID,KIT_OPT:Object.assign({},ST.opt),KITS:{sel:null,q:'',pq:''},
+    nm:function(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim()},
+    pn:function(v){if(v===''||v==null)return NaN;var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:NaN},
+    esc:esc,ic:ic,uid:uid,cur:function(){return '₽'},fmtN:fmtN,
+    pl:function(n,f){n=Math.abs(n||0)%100;var x=n%10;if(n>10&&n<20)return f[2];if(x>1&&x<5)return f[1];if(x===1)return f[0];return f[2]},
+    sec:function(id){return CFG.sections.filter(function(s){return s.id===id})[0]||{id:id,name:id,color:'#9AA7C0'}},
+    can:function(){return true},role:function(){return {name:'Владелец',edit:true,del:true}},
+    snap:function(){},save:function(){},undo:function(){},renderAll:function(){},table:function(){},drawer:function(){},
+    openDw:function(){},closeDw:function(){},setScreen:function(){},kitBar:function(){},guard:function(n,f){return f()},
+    kitRender:function(){},kitBind:function(){},money:function(n){return String(n)},margin:function(){return 0},
+    profit:function(i){return (i.client||0)-(i.buy||0)-(i.install||0)},
+    toast:function(k,t,s){tt.push({k:k,t:t,s:s})},modal:function(){},closeModal:function(){},
+    $:function(){return null},Date:Date,Math:Math,JSON:JSON,Number:Number,String:String,Array:Array,Intl:Intl,Set:Set,__tt:tt};
+}
+function loadApi(ctx){
+  var body='with(this){'+kitSource(ST.opt)+';return {kitEnsureCfg:kitEnsureCfg,kitSums:kitSums,kitRecalc:kitRecalc,kitRecalcAll:kitRecalcAll,kitNextArt:kitNextArt,kitCreate:kitCreate,kitAdd:kitAdd,kitSetQty:kitSetQty,kitDel:kitDel,kitOwn:kitOwn,kitFind:kitFind,kitNum:kitNum}}';
+  return new Function(body).call(ctx);
+}
+function runTests(){
+  var R=[],ctx=mockCtx(),api;
+  function t(n,f){try{var r=f();R.push({name:n,ok:r===true,note:r===true?'пройдено':String(r)})}catch(e){R.push({name:n,ok:false,note:(e&&e.message)||String(e)})}}
+  try{api=loadApi(ctx)}catch(e){return [{name:'Код конструктора запускается',ok:false,note:(e&&e.message)||String(e)}]}
+  var S=ctx.S;api.kitEnsureCfg();
+  var K=null,SUMC=0,SUMI=0;
+  t('1. Комплект: платформа + патрон + лампа + работа — три цены равны сумме состава',function(){
+    K=api.kitCreate();
+    api.kitAdd(K,'T-PLAT',1);api.kitAdd(K,'T-PATR',1);api.kitAdd(K,'T-LAMP',1);api.kitAdd(K,'T-WORK',1);
+    if(Math.abs(K.buy-282)>1e-9)return 'закуп '+K.buy+' ≠ 282';
+    if(Math.abs(K.client-900)>1e-9)return 'клиенту '+K.client+' ≠ 900';
+    if(Math.abs(K.install-250)>1e-9)return 'монтаж '+K.install+' ≠ 250';
+    if(K.unit!=='компл')return 'единица не компл';
+    if(K.article!=='KIT-001')return 'артикул '+K.article;
+    return true;
+  });
+  t('2. Изменил количество — цены пересчитались, дробное считается',function(){
+    var b=K.buy,c=K.client,i=K.install;
+    api.kitSetQty(K,3,2);
+    if(Math.abs(K.buy-(b+50))>1e-9)return 'закуп не вырос на 50';
+    if(Math.abs(K.client-(c+600))>1e-9)return 'клиенту не вырос на 600';
+    if(Math.abs(K.install-(i+250))>1e-9)return 'монтаж не вырос на 250';
+    api.kitSetQty(K,3,1);api.kitSetQty(K,1,0.5);
+    if(Math.abs(K.client-840)>1e-9)return 'дробное 0,5 не посчиталось: '+K.client;
+    api.kitSetQty(K,1,1);return true;
+  });
+  t('3. Своя цена клиенту держится, разница с суммой видна',function(){
+    SUMC=api.kitSums(K).client;
+    api.kitOwn(K,'client',1000);
+    if(K.client!==1000)return 'своя не применилась';
+    if(Math.abs((K.kitOwn-api.kitSums(K).client)-(1000-SUMC))>1e-9)return 'разница неверная';
+    if(Math.abs(K.buy-api.kitSums(K).buy)>1e-9)return 'закуп поехал';
+    return true;
+  });
+  t('4. Своя цена монтажа держится, разница видна, закуп не поехал',function(){
+    SUMI=api.kitSums(K).install;
+    api.kitOwn(K,'install',700);
+    if(K.install!==700)return 'своя цена монтажа не применилась: '+K.install;
+    if(Math.abs((K.kitOwnInstall-api.kitSums(K).install)-(700-SUMI))>1e-9)return 'разница монтажа неверная';
+    if(K.client!==1000)return 'своя цена клиенту слетела';
+    if(Math.abs(K.buy-api.kitSums(K).buy)>1e-9)return 'закуп перестал быть суммой';
+    return true;
+  });
+  t('5. Цена позиции изменилась: без своих пересчёт, со своими держат',function(){
+    api.kitFind('T-LAMP').client=200;api.kitFind('T-WORK').install=300;
+    api.kitRecalcAll();
+    if(K.client!==1000)return 'со своей клиенту пересчитался';
+    if(K.install!==700)return 'со своей монтаж пересчитался';
+    if(Math.abs(api.kitSums(K).client-(SUMC+20))>1e-9)return 'сумма клиенту не выросла';
+    if(Math.abs(api.kitSums(K).install-(SUMI+50))>1e-9)return 'сумма монтажа не выросла';
+    api.kitOwn(K,'client','');api.kitOwn(K,'install','');
+    if(Math.abs(K.client-(SUMC+20))>1e-9)return 'без своей клиенту не пересчитался';
+    if(Math.abs(K.install-(SUMI+50))>1e-9)return 'без своей монтаж не пересчитался';
+    return true;
+  });
+  t('6. Копия и возврат сохраняют состав, количества и обе свои цены',function(){
+    api.kitOwn(K,'client',1500);api.kitOwn(K,'install',800);
+    var back=JSON.parse(JSON.stringify({items:S.items}));
+    var k2=back.items.filter(function(x){return x.id===K.id})[0];
+    if(!k2||k2.kit.length!==K.kit.length)return 'состав потерялся';
+    if(k2.kit[0].qty!==K.kit[0].qty)return 'количество потерялось';
+    if(k2.kitOwn!==1500||k2.kitOwnInstall!==800)return 'свои цены потерялись';
+    var old=S.items;S.items=back.items;api.kitRecalcAll();
+    var k3=S.items.filter(function(x){return x.id===K.id})[0];
+    if(k3.client!==1500||k3.install!==800)return 'после возврата цены другие';
+    S.items=old;api.kitOwn(K,'client','');api.kitOwn(K,'install','');return true;
+  });
+  t('7. Расходник без цены клиенту даёт ноль и подсказку',function(){
+    var k=api.kitCreate();ctx.__tt.length=0;
+    api.kitAdd(k,'T-PLAT',1);
+    var s=api.kitSums(k);
+    if(s.client!==0)return 'клиенту не ноль';
+    if(s.buy!==120)return 'закуп не вошёл';
+    if(!s.noClient.length)return 'нет пометки о позиции без цены';
+    if(!ctx.__tt.filter(function(x){return x.k==='w'&&/нет цены клиенту/i.test(x.t)})[0])return 'подсказка не показана';
+    S.items=S.items.filter(function(x){return x.id!==k.id});return true;
+  });
+  t('8. Старые позиции целы, комплект в комплект не кладётся',function(){
+    var plain=S.items.filter(function(x){return x.kind!=='kit'});
+    if(api.kitFind('T-LAMP').client!==200)return 'цена позиции потеряна';
+    if(plain.length!==5)return 'число обычных позиций изменилось: '+plain.length;
+    var before=K.kit.length;
+    api.kitAdd(K,K.article,1);
+    if(K.kit.length!==before)return 'вложенность прошла';
+    var o=api.kitCreate();api.kitAdd(K,o.article,1);
+    if(K.kit.length!==before)return 'чужой комплект добавился';
+    S.items=S.items.filter(function(x){return x.id!==o.id});return true;
+  });
+  return R;
+}
+function bootCheck(html){
+  return new Promise(function(res){
+    var fr=document.createElement('iframe');
+    fr.setAttribute('sandbox','allow-scripts allow-same-origin');
+    fr.style.cssText='position:fixed;left:-9999px;top:0;width:1280px;height:820px;border:0';
+    fr.srcdoc=html;var done=false;
+    function fin(r){if(done)return;done=true;try{fr.remove()}catch(e){}res(r)}
+    fr.onload=function(){setTimeout(function(){
+      try{
+        var d=fr.contentDocument,W=fr.contentWindow;
+        if(!d){fin({ok:false,note:'Песочница не открылась'});return}
+        var boot=d.getElementById('boot'),err=d.getElementById('err');
+        var bs=!!(boot&&boot.classList.contains('show')),es=!!(err&&err.classList.contains('show'));
+        var nav=d.querySelector('[data-scr="kits"]'),box=!!d.getElementById('kitw');
+        var opened=false,created=false,added=0,own=false;
+        if(nav){
+          nav.click();
+          var kw=d.getElementById('kitw');opened=!!(kw&&kw.classList.contains('on'));
+          var nb=d.querySelector('[data-knew]');if(nb){nb.click();created=!!d.querySelector('.kcard')}
+          var letters=['а','о','е','и','п','с','т'];
+          for(var i=0;i<letters.length&&!added;i++){
+            var pq=d.getElementById('kpq');if(!pq)break;
+            pq.value=letters[i];pq.dispatchEvent(new W.Event('input',{bubbles:true}));
+            var a=d.querySelector('[data-kadd]');if(a){a.click();added=d.querySelectorAll('.kt tbody tr').length}
+          }
+          var oi=d.querySelector('[data-kown="install"]');
+          if(oi){oi.value='777';oi.dispatchEvent(new W.Event('change',{bubbles:true}));
+            var oi2=d.querySelector('[data-kown="install"]');own=!!(oi2&&oi2.value==='777')}
+        }
+        fin({ok:!bs&&!es&&!!nav&&box&&opened&&created&&added>0&&own,
+          boot:bs?(d.getElementById('bootmsg')||{}).textContent:'',err:es?(err.textContent||'').trim():'',
+          screen:!!nav,box:box,opened:opened,created:created,rows:added,own:own});
+      }catch(e){fin({ok:false,note:(e&&e.message)||String(e)})}
+    },2600)};
+    fr.onerror=function(){fin({ok:false,note:'Не удалось загрузить песочницу'})};
+    setTimeout(function(){fin({ok:false,note:'Прайс не запустился за 15 секунд'})},15000);
+    document.body.appendChild(fr);
+  });
+}
+var FEATS=[
+['Экран «Конструктор комплектов»','В меню слева, рядом с «Позиции» и «Аналитикой»'],
+['Раздел «Комплекты»','Создаётся сам, зелёный, со своими синонимами'],
+['Кнопка «Собрать комплект»','В разделе «Комплекты» и в карточке набора'],
+['Артикул KIT-001, KIT-002…','По порядку, правится руками, занятый не даст'],
+['Состав поиском','По названию и артикулу, количество дробное'],
+['Закуп — всегда сумма','Строго сумма состава, руками не меняется'],
+['Своя цена клиенту','Перекрывает сумму, разница показана'],
+['Своя цена монтажа','Перекрывает сумму, разница показана'],
+['Без округлений и вложенности','Комплект в комплект нельзя, наценка их не трогает']
+];
+function renderRail(){
+  $('#feats').innerHTML=FEATS.map(function(f){return '<div class="feat">'+ic('check')+'<div><b>'+esc(f[0])+'</b><small>'+esc(f[1])+'</small></div></div>'}).join('');
+  var o=ST.opt;
+  function sw(k,l,d){return '<div class="rule"><span>'+l+(d?'<small>'+d+'</small>':'')+'</span><button class="sw'+(o[k]?' on':'')+'" data-opt="'+k+'" aria-label="'+l+'"></button></div>'}
+  $('#opts').innerHTML=
+    '<div class="rule"><span>Шаг количества<small>кнопки − и + в составе</small></span></div>'+
+    '<select class="mini" data-optsel="step"><option value="0.1"'+(o.step===0.1?' selected':'')+'>0,1</option><option value="0.5"'+(o.step===0.5?' selected':'')+'>0,5</option><option value="1"'+(o.step===1?' selected':'')+'>1</option></select>'+
+    sw('showBuy','Показывать закуп','колонка и итог в конструкторе')+
+    sw('showInstall','Показывать монтаж','колонка, итог и своя цена')+
+    sw('showProfit','Показывать прибыль','клиент − закуп − монтаж')+
+    sw('openOnCreate','Открывать конструктор сразу','после «Собрать комплект»')+
+    '<div class="row" style="margin-top:10px"><button class="btn xs gh" data-act="defopt">Сбросить</button></div>';
+  var u=ST.ui;
+  $('#ui').innerHTML=
+    '<div class="rule"><span>Светлая тема</span><button class="sw'+(u.theme==='light'?' on':'')+'" data-ui="theme"></button></div>'+
+    '<div class="rule"><span>Плотность</span><button class="sw'+(u.dens==='compact'?' on':'')+'" data-ui="dens"></button></div>'+
+    '<div class="rule"><span>Анимации</span><button class="sw'+(u.motion?' on':'')+'" data-ui="motion"></button></div>'+
+    '<div class="rule" style="margin-top:8px"><span>Размер текста</span><b class="mono" style="color:var(--cy);font-size:11px">'+Math.round(u.fs*100)+'%</b></div>'+
+    '<input type="range" min="0.85" max="1.2" step="0.01" value="'+u.fs+'" data-uifs="1" style="padding:0;height:5px;background:var(--fl)">';
+}
+function applyUI(){
+  var r=document.documentElement,u=ST.ui;
+  r.setAttribute('data-theme',u.theme);r.setAttribute('data-dens',u.dens);
+  r.setAttribute('data-motion',u.motion?'on':'off');r.style.setProperty('--fs',u.fs);
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=u.theme==='dark'?'#070A12':'#E9E7DF';
+}
+function chkRow(ok,name,note,state){
+  var c=ok===true?'var(--gr)':ok===false?'var(--rd)':'var(--t4)';
+  return '<div class="chk" style="--c:'+c+'">'+ic(ok===true?'check':ok===false?'warn':'info')+
+    '<div class="t"><b>'+esc(name)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>'+
+    '<span class="st">'+esc(state||(ok===true?'ОК':ok===false?'СБОЙ':'—'))+'</span></div>';
+}
+function ready(){return !!(ST.patch&&ST.patch.ok&&ST.tests&&ST.tests.every(function(x){return x.ok})&&ST.boot&&ST.boot.ok)}
+function render(){
+  var m=$('#main'),h='';
+  h+='<div class="card" style="--k:var(--cy)"><h3>'+ic('up')+'Шаг 1 · Твой файл прайса<span class="n">'+(ST.src?fmtN(ST.src.length/1024)+' КБ':'не загружен')+'</span></h3>'+
+    '<div class="d">Установщик меняет только 22 точных места. Переносы строк приводятся к одному виду и возвращаются как было — именно они ломали прошлую установку. Остальное остаётся нетронутым.</div>';
+  if(!ST.src){
+    h+='<div class="drop" id="dz">'+ic('up')+'<h4>Перетащи v20.1price.html или нажми</h4><p>.html или .txt · файл никуда не отправляется, всё считается в браузере</p></div>'+
+      '<div class="orl">ИЛИ ВСТАВЬ ТЕКСТ ФАЙЛА</div>'+
+      '<textarea id="paste" placeholder="Открой файл Блокнотом, Ctrl+A, Ctrl+C — и вставь сюда."></textarea>'+
+      '<div class="row" style="margin-top:10px"><button class="btn pri" data-act="paste">'+ic('check')+'Взять вставленный текст</button></div>';
+  }else{
+    var crlf=(ST.src.match(/\r\n/g)||[]).length;
+    h+='<div class="note g">'+ic('check')+'<div><b>'+esc(ST.name)+'</b> загружен. Переносы строк: '+(crlf?'виндовые (CRLF)':'обычные (LF)')+'. Разделы прайса: '+(ST.src.indexOf('var SEEDS=')>=0?'найдены':'не найдены')+'.</div></div>'+
+      '<div class="row"><button class="btn sm" data-act="orig">'+ic('dl')+'Скачать копию исходника</button><button class="btn sm gh" data-act="reset">'+ic('refresh')+'Взять другой файл</button></div>';
+  }
+  h+='</div>';
+  if(ST.src){
+    var p=ST.patch;
+    h+='<div class="card" style="--k:var(--vi)"><h3>'+ic('code')+'Шаг 2 · Вшивка<span class="n">'+(p?p.report.filter(function(r){return r.ok}).length+' / '+p.report.length:'—')+'</span></h3>'+
+      '<div class="d">Каждое место ищется дословно. Если не найдено — повтор с допуском на пробелы и отступы. Если и это не даёт одного совпадения, файл не собирается.</div>';
+    if(!p)h+='<div class="row"><button class="btn pri" data-act="patch">'+ic('play')+'Проверить и вшить</button></div>';
+    else{
+      h+=p.report.map(function(r){return chkRow(r.ok,r.name,r.note)}).join('');
+      if(p.ok)h+='<div class="note g" style="margin-top:10px">'+ic('check')+'<div>Переносы возвращены в <b>'+p.style+'</b>. С допуском: <b>'+p.soft+'</b>. Прибавка '+fmtN(p.added/1024)+' КБ.</div></div>';
+      h+='<div class="row" style="margin-top:11px"><button class="btn sm" data-act="patch">'+ic('refresh')+'Пересобрать</button></div>';
+    }
+    h+='</div>';
+  }
+  if(ST.patch&&ST.patch.ok){
+    var t=ST.tests;
+    h+='<div class="card" style="--k:var(--am)"><h3>'+ic('shield')+'Шаг 3 · Восемь проверок<span class="n">'+(t?t.filter(function(x){return x.ok}).length+' / '+t.length:'—')+'</span></h3>'+
+      '<div class="d">Прогоняются на том же коде, который вшивается: установщик берёт его прямо из функций, а не переписывает заново.</div>';
+    if(!t)h+='<div class="row"><button class="btn pri" data-act="tests">'+ic('play')+'Прогнать проверки</button></div>';
+    else h+=t.map(function(x){return chkRow(x.ok,x.name,x.note)}).join('');
+    if(t)h+='<div class="row" style="margin-top:11px"><button class="btn sm" data-act="tests">'+ic('refresh')+'Прогнать ещё раз</button></div>';
+    h+='</div>';
+    var b=ST.boot;
+    h+='<div class="card" style="--k:var(--gr)"><h3>'+ic('play')+'Шаг 4 · Запуск готового прайса<span class="n">'+(b?(b.ok?'ЗАПУСТИЛСЯ':'СБОЙ'):'—')+'</span></h3>'+
+      '<div class="d">Готовый файл открывается в скрытой песочнице: старт, экран в меню, создание комплекта, добавление позиции и своя цена монтажа.</div>';
+    if(!b)h+='<div class="row"><button class="btn pri" data-act="boot">'+ic('play')+'Запустить в песочнице</button></div>';
+    else{
+      h+=chkRow(!b.boot,'Прайс стартовал без ошибки запуска',b.boot||'оболочка и модуль поднялись');
+      h+=chkRow(!b.err,'Самопроверка прайса чистая',b.err||'красной полосы нет');
+      h+=chkRow(b.screen,'Экран «Конструктор комплектов» в меню','');
+      h+=chkRow(b.box,'Контейнер экрана на месте','');
+      h+=chkRow(b.opened,'Экран открывается по клику','');
+      h+=chkRow(b.created,'Комплект создаётся кнопкой','');
+      h+=chkRow(b.rows>0,'Позиция добавляется в состав','строк: '+(b.rows||0));
+      h+=chkRow(b.own,'Своя цена монтажа принимается','поле монтаж = 777');
+      if(b.note)h+='<div class="note e">'+ic('warn')+'<div>'+esc(b.note)+'</div></div>';
+      h+='<div class="row" style="margin-top:11px"><button class="btn sm" data-act="boot">'+ic('refresh')+'Запустить ещё раз</button></div>';
+    }
+    h+='</div>';
+    h+='<div class="card" style="--k:'+(ready()?'var(--gr)':'var(--t4)')+'"><h3>'+ic('dl')+'Готовый файл</h3>'+
+      '<div class="d">Скачай и замени свой v20.1price.html. Данные, фото и настройки живут в браузере — замена файла их не трогает.</div>'+
+      (ready()?'<div class="note g">'+ic('check')+'<div><b>Всё сошлось.</b> Вшито '+ST.patch.report.length+' мест, проверок '+ST.tests.length+', прайс запустился, собрал комплект и принял свою цену монтажа.</div></div>'
+        :'<div class="note w">'+ic('warn')+'<div>Кнопка откроется, когда все три шага зелёные. Битый файл ты не получишь.</div></div>')+
+      '<div class="row"><button class="btn gr" data-act="save"'+(ready()?'':' disabled')+'>'+ic('dl')+'Скачать готовый прайс</button>'+
+      '<button class="btn" data-act="orig">'+ic('dl')+'Копия исходника</button>'+
+      '<button class="btn gh" data-act="report">'+ic('list')+'Отчёт текстом</button></div></div>';
+  }
+  m.innerHTML=h;
+  var dz=$('#dz');
+  if(dz){dz.onclick=function(){$('#file').click()};
+    dz.ondragover=function(e){e.preventDefault();dz.classList.add('hot')};
+    dz.ondragleave=function(){dz.classList.remove('hot')};
+    dz.ondrop=function(e){e.preventDefault();dz.classList.remove('hot');if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])}}
+  $('#bSave').disabled=!ready();$('#bOrig').disabled=!ST.src;
+}
+function readFile(f){var fr=new FileReader();fr.onload=function(){take(String(fr.result),f.name)};fr.onerror=function(){toast('e','Файл не прочитан','')};fr.readAsText(f,'UTF-8')}
+function take(text,name){
+  if(text.indexOf('ТИТАН')<0||text.indexOf('var SEEDS=')<0){toast('e','Это не прайс Титан','Нужен v20.1price.html целиком.');setStatus('bad','Не тот файл');return}
+  ST.src=text;ST.name=name||'v20.1price.html';ST.patch=null;ST.tests=null;ST.boot=null;
+  setStatus('ok','Файл принят · '+fmtN(text.length/1024)+' КБ');toast('o','Файл принят',ST.name);render();
+}
+function doPatch(){
+  setStatus('run','Вшиваю…');
+  var p=buildPatch(ST.src,ST.opt);ST.patch=p;ST.tests=null;ST.boot=null;
+  if(p.ok){
+    var pc=p.html.match(/<script>([\s\S]*)<\/script>/);
+    try{new Function(pc[1]);p.report.push({name:'Синтаксис готового файла',ok:true,note:'разобран без ошибок'})}
+    catch(e){p.ok=false;p.report.push({name:'Синтаксис готового файла',ok:false,note:(e&&e.message)||String(e)})}
+  }
+  setStatus(p.ok?'ok':'bad',p.ok?'Вшито '+p.report.length+' мест':'Вшивка не сошлась');
+  toast(p.ok?'o':'e',p.ok?'Вшивка готова':'Место не найдено',p.ok?'Дальше — восемь проверок':'Файл не изменён');
+  render();
+}
+function doTests(){
+  setStatus('run','Прогоняю проверки…');
+  setTimeout(function(){
+    ST.tests=runTests();ST.boot=null;
+    var ok=ST.tests.every(function(x){return x.ok});
+    setStatus(ok?'ok':'bad',ok?'Проверки пройдены':'Есть непройденные');
+    toast(ok?'o':'e',ok?'Все восемь проверок пройдены':'Проверка не прошла',ok?'Осталось запустить прайс':'Смотри красную строку');
+    render();
+  },60);
+}
+function doBoot(){
+  setStatus('run','Запускаю прайс…');
+  bootCheck(ST.patch.html).then(function(r){
+    ST.boot=r;setStatus(r.ok?'ok':'bad',r.ok?'Прайс запустился':'Прайс не запустился');
+    toast(r.ok?'o':'e',r.ok?'Готовый прайс работает':'Запуск не удался',r.ok?'Можно скачивать':'Файл не отдаю');
+    render();
+  });
+}
+function report(){
+  var L=['УСТАНОВКА КОНСТРУКТОРА КОМПЛЕКТОВ','Дата: '+new Date().toLocaleString('ru-RU'),
+    'Файл: '+ST.name+' · '+fmtN(ST.src.length/1024)+' КБ','Переносы: '+(ST.patch?ST.patch.style:'—'),'','ВШИВКА:'];
+  (ST.patch?ST.patch.report:[]).forEach(function(r){L.push('  '+(r.ok?'+':'−')+' '+r.name+' — '+(r.note||''))});
+  L.push('');L.push('ПРОВЕРКИ:');
+  (ST.tests||[]).forEach(function(x){L.push('  '+(x.ok?'ПРОЙДЕНО':'СБОЙ')+' — '+x.name+(x.ok?'':' · '+x.note))});
+  L.push('');L.push('ЗАПУСК В ПЕСОЧНИЦЕ:');
+  if(ST.boot){
+    L.push('  старт: '+(ST.boot.boot?'СБОЙ '+ST.boot.boot:'ок'));
+    L.push('  самопроверка: '+(ST.boot.err?ST.boot.err:'чисто'));
+    L.push('  экран в меню: '+(ST.boot.screen?'да':'нет'));
+    L.push('  комплект создаётся: '+(ST.boot.created?'да':'нет'));
+    L.push('  строк в составе: '+(ST.boot.rows||0));
+    L.push('  своя цена монтажа: '+(ST.boot.own?'принимается':'нет'));
+  }else L.push('  не запускался');
+  L.push('');L.push('ПРАВИЛА: закуп всегда сумма состава; клиенту и монтаж — сумма или своя цена с разницей; округлений нет; вложенность запрещена.');
+  return L.join('\n');
+}
+document.addEventListener('click',function(e){
+  var o=e.target.closest('[data-opt]');
+  if(o){var k=o.dataset.opt;ST.opt[k]=!ST.opt[k];renderRail();if(ST.src&&ST.patch)doPatch();else render();return}
+  var u=e.target.closest('[data-ui]');
+  if(u){var kk=u.dataset.ui;
+    if(kk==='theme')ST.ui.theme=ST.ui.theme==='dark'?'light':'dark';
+    if(kk==='dens')ST.ui.dens=ST.ui.dens==='cozy'?'compact':'cozy';
+    if(kk==='motion')ST.ui.motion=!ST.ui.motion;
+    applyUI();renderRail();return}
+  var a=e.target.closest('[data-act]');if(!a)return;
+  var v=a.dataset.act;
+  if(v==='rail'){$('#rail').classList.toggle('col');return}
+  if(v==='reset'){ST.src='';ST.name='';ST.patch=null;ST.tests=null;ST.boot=null;setStatus('wait','Жду файл прайса');render();return}
+  if(v==='defopt'){ST.opt={step:0.5,showBuy:true,showInstall:true,showProfit:true,openOnCreate:true};renderRail();if(ST.src&&ST.patch)doPatch();else render();return}
+  if(v==='paste'){var t=$('#paste').value;if(!t.trim()){toast('w','Поле пустое','Вставь текст файла');return}take(t,'вставленный текст');return}
+  if(v==='patch'){doPatch();return}
+  if(v==='tests'){doTests();return}
+  if(v==='boot'){doBoot();return}
+  if(v==='orig'){if(!ST.src){toast('w','Файла нет','');return}dl(ST.src,ST.name.replace(/\.html?$/i,'')+' — копия.html');toast('o','Копия исходника скачана','');return}
+  if(v==='report'){dl(report(),'ТИТАН — отчёт установки.txt','text/plain;charset=utf-8');toast('o','Отчёт скачан','');return}
+  if(v==='save'){if(!ready()){toast('w','Ещё не готово','Пройди три шага');return}
+    dl(ST.patch.html,'v20.1price.html');toast('o','Готовый прайс скачан','Замени им свой файл — данные и фото останутся');return}
+});
+document.addEventListener('change',function(e){
+  var s=e.target.closest('[data-optsel]');
+  if(s){ST.opt[s.dataset.optsel]=parseFloat(s.value);renderRail();if(ST.src&&ST.patch)doPatch();else render();return}
+  if(e.target.id==='file'){if(e.target.files[0])readFile(e.target.files[0]);e.target.value=''}
+});
+document.addEventListener('input',function(e){
+  if(e.target.dataset.uifs){ST.ui.fs=parseFloat(e.target.value);applyUI();var b=$('#ui .mono');if(b)b.textContent=Math.round(ST.ui.fs*100)+'%'}
+});
+applyUI();renderRail();render();
+})();
+</script>
+</body>
+</html>
