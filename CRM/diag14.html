@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обновлятор v19 · Шаг 15</title>
+<style>
+body{font:14px/1.5 sans-serif;background:#05080F;color:#EAEEFA;padding:20px;max-width:800px;margin:0 auto}
+h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
+.info{background:#0E1424;border:1px solid rgba(150,170,225,.34);border-radius:8px;padding:15px;margin:15px 0}
+.info p{margin:5px 0;color:#93A0C4}
+.ok{background:rgba(61,220,151,.15);border:1px solid #3DDC97;color:#3DDC97;padding:10px 15px;border-radius:8px;margin:8px 0;font-weight:600}
+.err{background:rgba(255,92,110,.15);border:1px solid #FF5C6E;color:#FF5C6E;padding:10px 15px;border-radius:8px;margin:8px 0;font-weight:600}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;border:none;font-size:16px;font-weight:600;cursor:pointer;margin:10px 5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.prim{background:linear-gradient(135deg,#35E0FF,#4C7DFF);color:#04121E}
+label.fl{display:inline-block;padding:12px 24px;background:#141C31;border:2px dashed rgba(150,170,225,.34);border-radius:8px;cursor:pointer}
+ul{padding-left:22px;color:#93A0C4}li{margin:4px 0}
+</style>
+</head>
+<body>
+<h1>Обновлятор v19 · Шаг 15</h1>
+<div class="info">
+<p>Чинит показ блоков Полотно и Профиль стен: теперь каждый открывается только в своей вкладке, панель снова прокручивается, состав и проверка показывают своё.</p>
+<p>Порядок: выбери файл → проверка → Обновить и скачать → подмени файл → залей на GitHub.</p>
+<p>Не совпало — откажется. Битый файл не создаёт. Уже обновлённый не трогает.</p>
+</div>
+<label class="fl"><span id="fl">Выбрать v19reload.html</span><input type="file" id="fi" accept=".html" style="display:none"></label>
+<div id="st"></div>
+<button id="go" class="btn prim" disabled>Обновить и скачать</button>
+<div class="info"><p>После установки: прощёлкай шесть вкладок на ноуте и телефоне. Пришли скрины вкладок Состав и Проверка с обоих экранов.</p></div>
+<script>
+var FC='',FN='';
+document.getElementById('fi').addEventListener('change',function(e){
+ var f=e.target.files[0];if(!f)return;FN=f.name;
+ document.getElementById('fl').textContent='Выбран: '+f.name;
+ var rd=new FileReader();rd.onload=function(ev){FC=ev.target.result;check()};rd.readAsText(f,'UTF-8');
+});
+function check(){
+ var h='';var bad=0;
+ if(FC.indexOf('/*O13*/')>=0){h+='<div class="ok">✓ след обновлятора-13 на месте</div>'}else{h+='<div class="err">✗ нет следа обновлятора-13. Пришли этот файл, не обновляй</div>';bad=1}
+ if(FC.indexOf('function panels')>=0){h+='<div class="ok">✓ функция panels найдена</div>'}else{h+='<div class="err">✗ функция panels не найдена</div>';bad=1}
+ if(FC.indexOf('function buildFilm')>=0){h+='<div class="ok">✓ функция buildFilm найдена</div>'}else{h+='<div class="err">✗ функция buildFilm не найдена</div>';bad=1}
+ if(FC.indexOf('function buildProf')>=0){h+='<div class="ok">✓ функция buildProf найдена</div>'}else{h+='<div class="err">✗ функция buildProf не найдена</div>';bad=1}
+ if(FC.indexOf('/*O15*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 15. Повторно не обновляй</div>';bad=1}
+ var bc=(FC.match(/<\/body>/g)||[]).length;
+ h+='<div class="ok">✓ тегов </body>: '+bc+' (вставка перед последним — норма)</div>';
+ if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам. Пришли скрин этой проверки</div>';document.getElementById('go').disabled=true}
+ else{h+='<div class="ok">Файл подходит. Жми кнопку</div>';document.getElementById('go').disabled=false}
+ document.getElementById('st').innerHTML=h;
+}
+document.getElementById('go').addEventListener('click',function(){
+ if(!FC)return;
+ var c=FC;
+ var pay=document.getElementById('pay').textContent;
+ var li=c.lastIndexOf('</body>');
+ c=c.slice(0,li)+'<script>/*O15*/\n'+pay+'\n<\/script>\n'+c.slice(li);
+ var b=new Blob([c],{type:'text/html;charset=utf-8'});
+ var u=URL.createObjectURL(b);var a=document.createElement('a');
+ a.href=u;a.download=FN;a.click();URL.revokeObjectURL(u);
+ document.getElementById('st').innerHTML='<div class="ok">Файл скачан. Отчёт:</div><ul><li>Блок Полотно открывается только во вкладке Полотно</li><li>Блок Профиль стен открывается только во вкладке Стены</li><li>Панели возвращена прокрутка, вкладки Состав Проверка Подпись Свет показывают своё</li><li>В файле поставлена метка O15</li></ul><div class="ok">Подмени файл и залей на GitHub. Потом шесть вкладок на ноуте и телефоне</div>';
+});
+</script>
+<script type="text/plain" id="pay">
+(function(){
+var T15={};
+function hide(tag){
+ var ids={film:'t7Film',prof:'t7Prof'};
+ var el=document.getElementById(ids[tag]);
+ if(el){el.style.display='none';el.style.visibility='hidden'}
+}
+function show(tag){
+ var ids={film:'t7Film',prof:'t7Prof'};
+ var el=document.getElementById(ids[tag]);
+ if(el){el.style.display='';el.style.visibility=''}
+}
+function applyVis(tab){
+ hide('film');hide('prof');
+ if(tab==='props')show('film');
+ else if(tab==='walls')show('prof');
+}
+function wrap(name,fn){
+ if(typeof window[name]!=='function')return;
+ if(window[name].__t15)return;
+ var orig=window[name];
+ var wrapped=function(){
+  var r;
+  try{r=orig.apply(this,arguments)}catch(e){throw e}
+  try{fn.apply(this,arguments)}catch(e){}
+  return r;
+ };
+ wrapped.__t15=1;
+ window[name]=wrapped;
+}
+wrap('panels',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ setTimeout(function(){applyVis(tab)},10);
+ setTimeout(function(){applyVis(tab)},120);
+ setTimeout(function(){applyVis(tab)},400);
+});
+wrap('buildFilm',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ if(tab!=='props')hide('film');
+});
+wrap('buildProf',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ if(tab!=='walls')hide('prof');
+});
+function boot(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ applyVis(tab);
+ setTimeout(function(){applyVis(tab)},200);
+ setTimeout(function(){applyVis(tab)},700);
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});
+}else{
+ setTimeout(boot,0);
+}
+})();
+</script>
+</body>
+</html>
