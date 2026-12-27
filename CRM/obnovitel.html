@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Обновлятор v19 · Шаг 15</title>
+<title>Обновлятор v19 · Шаг 19</title>
 <style>
 body{font:14px/1.5 sans-serif;background:#05080F;color:#EAEEFA;padding:20px;max-width:800px;margin:0 auto}
 h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
@@ -11,6 +11,7 @@ h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
 .info p{margin:5px 0;color:#93A0C4}
 .ok{background:rgba(61,220,151,.15);border:1px solid #3DDC97;color:#3DDC97;padding:10px 15px;border-radius:8px;margin:8px 0;font-weight:600}
 .err{background:rgba(255,92,110,.15);border:1px solid #FF5C6E;color:#FF5C6E;padding:10px 15px;border-radius:8px;margin:8px 0;font-weight:600}
+.warn{background:rgba(255,176,58,.15);border:1px solid #FFB03A;color:#FFB03A;padding:10px 15px;border-radius:8px;margin:8px 0;font-weight:600}
 .btn{display:inline-block;padding:12px 24px;border-radius:8px;border:none;font-size:16px;font-weight:600;cursor:pointer;margin:10px 5px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .prim{background:linear-gradient(135deg,#35E0FF,#4C7DFF);color:#04121E}
@@ -19,18 +20,19 @@ ul{padding-left:22px;color:#93A0C4}li{margin:4px 0}
 </style>
 </head>
 <body>
-<h1>Обновлятор v19 · Шаг 15</h1>
+<h1>Обновлятор v19 · Шаг 19</h1>
 <div class="info">
-<p>Чинит показ блоков Полотно и Профиль стен: теперь каждый открывается только в своей вкладке, панель снова прокручивается, состав и проверка показывают своё.</p>
-<p>Порядок: выбери файл → проверка → Обновить и скачать → подмени файл → залей на GitHub.</p>
-<p>Не совпало — откажется. Битый файл не создаёт. Уже обновлённый не трогает.</p>
+<p>Работает только через открытую связку __T и живые элементы страницы. Чинит красную ошибку прошлого шага. Делает: пять вкладок без Света; Полотно и профили стен внутри своих вкладок; Состав комнаты с правкой количеств каталога и кнопкой Полный состав; кнопка Состав сверху; диагонали снова вручную.</p>
+<p>Порядок: выбери файл → проверка → Обновить и скачать → подмени → залей → открой с Ctrl+F5.</p>
 </div>
 <label class="fl"><span id="fl">Выбрать v19reload.html</span><input type="file" id="fi" accept=".html" style="display:none"></label>
 <div id="st"></div>
 <button id="go" class="btn prim" disabled>Обновить и скачать</button>
-<div class="info"><p>После установки: прощёлкай шесть вкладок на ноуте и телефоне. Пришли скрины вкладок Состав и Проверка с обоих экранов.</p></div>
+<div class="info"><p>После: пять вкладок на ноуте и телефоне, в консоли F12 нет красных строк. Пришли скрины вкладок Полотно, Стены, Состав и строку консоли.</p></div>
 <script>
 var FC='',FN='';
+var A_D13="h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+' см</span></div>'});";
+var A_IC="btn.innerHTML=ic('bx')+'Состав';";
 document.getElementById('fi').addEventListener('change',function(e){
  var f=e.target.files[0];if(!f)return;FN=f.name;
  document.getElementById('fl').textContent='Выбран: '+f.name;
@@ -38,89 +40,100 @@ document.getElementById('fi').addEventListener('change',function(e){
 });
 function check(){
  var h='';var bad=0;
- if(FC.indexOf('/*O13*/')>=0){h+='<div class="ok">✓ след обновлятора-13 на месте</div>'}else{h+='<div class="err">✗ нет следа обновлятора-13. Пришли этот файл, не обновляй</div>';bad=1}
- if(FC.indexOf('function panels')>=0){h+='<div class="ok">✓ функция panels найдена</div>'}else{h+='<div class="err">✗ функция panels не найдена</div>';bad=1}
- if(FC.indexOf('function buildFilm')>=0){h+='<div class="ok">✓ функция buildFilm найдена</div>'}else{h+='<div class="err">✗ функция buildFilm не найдена</div>';bad=1}
- if(FC.indexOf('function buildProf')>=0){h+='<div class="ok">✓ функция buildProf найдена</div>'}else{h+='<div class="err">✗ функция buildProf не найдена</div>';bad=1}
- if(FC.indexOf('/*O15*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 15. Повторно не обновляй</div>';bad=1}
+ if(FC.indexOf('addSpecBtn')>=0||FC.indexOf('/*O18*/')>=0){h+='<div class="ok">✓ след шага 18 на месте</div>'}else{h+='<div class="warn">! след шага 18 не найден — красную ошибку чинить не буду, её может не быть</div>'}
+ if(FC.indexOf('window.__T=')>=0||FC.indexOf('window.__T =')>=0){h+='<div class="ok">✓ связка __T в файле есть</div>'}else{h+='<div class="err">✗ связка __T не найдена — обновлятор не сможет управлять панелью</div>';bad=1}
+ if(FC.indexOf('function panels')>=0){h+='<div class="ok">✓ текст функции panels есть</div>'}else{h+='<div class="err">✗ текст функции panels не найден</div>';bad=1}
+ if(FC.indexOf('/*O19*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 19. Повторно не обновляй</div>';bad=1}
+ if(FC.indexOf(A_D13)>=0){h+='<div class="ok">✓ диагонали сейчас только показ — верну ручной ввод</div>'}else{h+='<div class="warn">! строка диагоналей другая — ручной ввод диагоналей пропущу</div>'}
  var bc=(FC.match(/<\/body>/g)||[]).length;
  h+='<div class="ok">✓ тегов </body>: '+bc+' (вставка перед последним — норма)</div>';
- if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам. Пришли скрин этой проверки</div>';document.getElementById('go').disabled=true}
+ if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам</div>';document.getElementById('go').disabled=true}
  else{h+='<div class="ok">Файл подходит. Жми кнопку</div>';document.getElementById('go').disabled=false}
  document.getElementById('st').innerHTML=h;
 }
 document.getElementById('go').addEventListener('click',function(){
- if(!FC)return;
- var c=FC;
+ if(!FC)return;var c=FC;var REP=[];
+ if(c.indexOf(A_D13)>=0){c=c.replace(A_D13,"h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+'</span><input type=\"number\" data-di=\"'+p[0]+'-'+p[1]+'\" value=\"'+tg+'\"><span class=\"d\" style=\"color:'+(dv<2?'var(--gr)':'var(--am)')+'\">'+(dv?'Δ'+dv:'✓')+'</span><button class=\"b x\" data-dgo=\"'+p[0]+'-'+p[1]+'\">'+ic('ck')+'</button></div>'});");REP.push('Диагонали снова правятся вручную с кнопкой применения')}
+ else REP.push('Диагонали: строка не та, ручной ввод пропущен');
+ if(c.indexOf(A_IC)>=0){c=c.replace(A_IC,"btn.innerHTML=(window.__T&&window.__T.ic?window.__T.ic('bx'):'')+'Состав';");REP.push('Красная ошибка ic is not defined вылечена')}
+ else REP.push('Строка с ic не найдена — возможно ошибки уже нет');
  var pay=document.getElementById('pay').textContent;
  var li=c.lastIndexOf('</body>');
- c=c.slice(0,li)+'<script>/*O15*/\n'+pay+'\n<\/script>\n'+c.slice(li);
+ c=c.slice(0,li)+'<script>/*O19*/\n'+pay+'\n<\/script>\n'+c.slice(li);
+ REP.push('Управление панелью идёт через связку __T и живые элементы: вкладки без Света, Полотно и профили внутри своих вкладок, Состав комнаты с правкой каталога, кнопка Состав сверху');
  var b=new Blob([c],{type:'text/html;charset=utf-8'});
  var u=URL.createObjectURL(b);var a=document.createElement('a');
  a.href=u;a.download=FN;a.click();URL.revokeObjectURL(u);
- document.getElementById('st').innerHTML='<div class="ok">Файл скачан. Отчёт:</div><ul><li>Блок Полотно открывается только во вкладке Полотно</li><li>Блок Профиль стен открывается только во вкладке Стены</li><li>Панели возвращена прокрутка, вкладки Состав Проверка Подпись Свет показывают своё</li><li>В файле поставлена метка O15</li></ul><div class="ok">Подмени файл и залей на GitHub. Потом шесть вкладок на ноуте и телефоне</div>';
+ var h='<div class="ok">Файл скачан. Отчёт:</div><ul>';
+ for(var i=0;i<REP.length;i++)h+='<li>'+REP[i]+'</li>';
+ h+='</ul><div class="ok">Подмени файл, залей на GitHub, открой с Ctrl+F5. Пришли скрины трёх вкладок и консоль</div>';
+ document.getElementById('st').innerHTML=h;
 });
 </script>
 <script type="text/plain" id="pay">
 (function(){
-var T15={};
-function hide(tag){
- var ids={film:'t7Film',prof:'t7Prof'};
- var el=document.getElementById(ids[tag]);
- if(el){el.style.display='none';el.style.visibility='hidden'}
-}
-function show(tag){
- var ids={film:'t7Film',prof:'t7Prof'};
- var el=document.getElementById(ids[tag]);
- if(el){el.style.display='';el.style.visibility=''}
-}
-function applyVis(tab){
- hide('film');hide('prof');
- if(tab==='props')show('film');
- else if(tab==='walls')show('prof');
-}
-function wrap(name,fn){
- if(typeof window[name]!=='function')return;
- if(window[name].__t15)return;
- var orig=window[name];
- var wrapped=function(){
-  var r;
-  try{r=orig.apply(this,arguments)}catch(e){throw e}
-  try{fn.apply(this,arguments)}catch(e){}
-  return r;
- };
- wrapped.__t15=1;
- window[name]=wrapped;
-}
-wrap('panels',function(){
- var tab='';
- try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
- setTimeout(function(){applyVis(tab)},10);
- setTimeout(function(){applyVis(tab)},120);
- setTimeout(function(){applyVis(tab)},400);
-});
-wrap('buildFilm',function(){
- var tab='';
- try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
- if(tab!=='props')hide('film');
-});
-wrap('buildProf',function(){
- var tab='';
- try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
- if(tab!=='walls')hide('prof');
-});
-function boot(){
- var tab='';
- try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
- applyVis(tab);
- setTimeout(function(){applyVis(tab)},200);
- setTimeout(function(){applyVis(tab)},700);
-}
-if(document.readyState==='loading'){
- document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});
-}else{
- setTimeout(boot,0);
-}
+var T=window.__T||{};
+var H=document.createElement('div');H.id='o19h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+function activeTab(){var b=document.querySelector('#pTabs .on')||document.querySelector('#mTabs .on');return b?(b.getAttribute('data-tab')||''):''}
+function bodyEl(){var wide=window.innerWidth>1080;var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');return wide?(pb||mb):(mb||pb)}
+function esc(x){try{return T.E?T.E(String(x)):String(x)}catch(e){return String(x)}}
+function sl(n,q){return '<div class="sl"><span class="n"><b>'+esc(n)+'</b></span><span class="q">'+esc(q)+'</span></div>'}
+function addTopBtn(){try{var host=document.querySelector('#ctr .r2');if(!host)return;if(host.querySelector('[data-a="roomspec"]'))return;
+ var b=document.createElement('button');b.className='b x';b.setAttribute('data-a','roomspec');
+ var icn='';try{icn=T.ic?T.ic('bx'):''}catch(e){}
+ b.innerHTML=icn+'Состав';
+ var ref=host.querySelector('[data-a="doc"]');
+ if(ref&&ref.nextSibling)host.insertBefore(b,ref.nextSibling);else host.appendChild(b)}catch(e){}}
+function specHTML(){try{
+ var r=T.R?T.R():null,o=T.O?T.O():null;if(!r)return null;
+ var h='<div data-o19spec="1"></div><div class="bk" style="--k:var(--cy)"><h5>'+(T.ic?T.ic('ru'):'')+'Состав · '+esc(r.name)+'</h5>';
+ if(r.pts&&r.pts.length>=3&&r.closed!==false){var cc=null;try{cc=T.cut(o,r)}catch(e){}var P=0;try{P=T.per(r)}catch(e){}
+  h+=sl('Площадь',(cc?T.r2(cc.A):T.r2(T.area(r)))+' м²')+sl('Периметр',T.r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}
+ else h+='<div class="nt a">Контур не замкнут</div>';
+ h+='</div>';
+ var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;if(T.td(e.type).line)len[e.type]=(len[e.type]||0)+T.elen(e)});
+ var ks=Object.keys(cnt);
+ h+='<div class="bk" style="--k:var(--am)"><h5>'+(T.ic?T.ic('ly'):'')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
+ if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+ ks.forEach(function(k){var d=T.td(k);h+=sl(esc(d.n)+(d.line?' · линия':' · точка'),cnt[k]+' шт'+(d.line?' · '+T.r2(len[k])+' м':''))});
+ h+='</div>';
+ var lines=[];try{lines=T.calc(o,o.q.v).lines.filter(function(l){return l.room===r.name})}catch(e){}
+ h+='<div class="bk" style="--k:var(--vi)"><h5>'+(T.ic?T.ic('bx'):'')+'Позиции сметы по потолку<span class="n">'+lines.length+'</span></h5>';
+ if(!lines.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций</div>';
+ lines.forEach(function(l){h+=sl(esc(l.n),l.q+' '+esc(l.u))});
+ h+='</div>';
+ var cat=r.cat||[];
+ h+='<div class="bk" style="--k:var(--gr)"><h5>'+(T.ic?T.ic('pl'):'')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
+ if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
+ cat.forEach(function(x){var live=null;(T.S&&T.S.price?T.S.price:[]).forEach(function(pp){if(pp.id===x.pid)live=pp});
+  h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-catq="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'});
+ h+='</div>';
+ h+='<button class="b x g" style="width:100%" data-a="roomspec">'+(T.ic?T.ic('bx'):'')+'Полный состав · окно с правкой</button>';
+ h+='<div class="nt g" style="margin:7px 0 0">'+(T.ic?T.ic('no'):'')+'<div>Количества каталога правятся прямо здесь. Остальное — через кнопку Полный состав.</div></div>';
+ return h;}catch(e){return null}}
+function rel(){try{
+ var t=activeTab(),B=bodyEl();if(!B)return;
+ var f=document.getElementById('t7Film'),p=document.getElementById('t7Prof');
+ if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
+ if(p){if(t==='walls'){if(p.parentNode!==B)B.appendChild(p);p.style.display='';p.style.visibility=''}else if(p.parentNode!==H){H.appendChild(p);p.style.display='none'}}
+ var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');
+ for(var i=0;i<lb.length;i++)lb[i].style.display='none';
+ addTopBtn();
+ if(t==='spec'&&B.innerHTML.indexOf('data-o19spec')<0){var sh=specHTML();if(sh!==null)B.innerHTML=sh}
+}catch(e){}}
+try{
+ var ob=new MutationObserver(function(){rel()});
+ var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');
+ if(pb)ob.observe(pb,{childList:true,subtree:true});
+ if(mb)ob.observe(mb,{childList:true,subtree:true});
+ var pt=document.getElementById('pTabs'),mt=document.getElementById('mTabs');
+ if(pt)ob.observe(pt,{childList:true,subtree:true});
+ if(mt)ob.observe(mt,{childList:true,subtree:true});
+}catch(e){}
+var tries=0;var iv=setInterval(function(){tries++;rel();if(tries>60)clearInterval(iv)},500);
+window.addEventListener('resize',rel);
+function bt(){rel();setTimeout(rel,300);setTimeout(rel,1200);setTimeout(rel,3000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bt,0)});else setTimeout(bt,0);
 })();
 </script>
 </body>

@@ -52,7 +52,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .nav button{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:0;border-radius:7px;background:none;color:var(--mu);font:800 10.5px 'Manrope';min-height:28px;white-space:nowrap}
 .nav button svg{width:13px;height:13px}
 .nav button.on{background:linear-gradient(135deg,var(--cy),var(--bl));color:#04121E}
-#main{flex:1;display:grid;grid-template-columns:186px minmax(0,1fr) 302px;min-height:0}
+#main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 302px;min-height:0}
 #side{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,var(--s1),color-mix(in srgb,var(--s1) 84%,var(--bg)))}
 .sh{padding:9px 11px;font:800 10.5px 'Unbounded';border-bottom:1px solid var(--ln)}
 .sh small{display:block;font:600 9px 'Manrope';color:var(--m2);margin-top:2px}
@@ -287,6 +287,7 @@ button.mc{cursor:pointer}
 .bar{right:40px;padding:5px 7px}.nv{width:26px}.rb span{display:none}.rb{padding:5px 7px}
 .hm b{font-size:12px}.ct{width:94px}.ct.w7{width:64px}.ct.w8{width:78px}.vc .pr{font-size:19px}}
 @media print{#top,#side,#pan,.dock,.r1,.r2,.r3,.tls,.bar,.hud{display:none!important}}
+#side{display:none!important}#ordSel{flex:0 1 170px;min-width:96px;max-width:230px}
 </style>
 </head>
 <body>
@@ -1191,7 +1192,7 @@ function ordList(){var el=$('#oList');if(!el)return;var q=(S.oq||'').toLowerCase
 function center(){if(S.sec==='measure')measureView();else if(S.sec==='quote')quoteView();else priceView()}
 function measureView(){var o=O();
  $('#ctr').innerHTML='<div class="r1" id="r1"></div><div class="r2"><div class="sg" id="views"></div>'+
-  '<button class="b x v monly" data-a="panel">'+ic('ly')+'Панель</button><button class="b x a" data-a="doc">'+ic('pr')+'Наряд</button><button class="b x" data-a="roomspec">'+ic('bx')+'Состав</button>'+
+  '<button class="b x v monly" data-a="panel">'+ic('ly')+'Панель</button><button class="b x a" data-a="doc">'+ic('pr')+'Наряд</button>'+
   '<button class="b x g" data-a="goquote">'+ic('mn')+'В смету</button><button class="b x" data-a="fit" id="bfit">'+ic('eye')+'Вписать</button><button class="b x" data-a="undo" id="bundo" title="Вернуться на шаг назад">'+ic('un')+'Отмена</button></div>'+
   '<div class="r3"><button class="nv" data-rn="-1">‹</button><div id="rooms"></div><button class="nv" data-rn="1">›</button>'+
   '<div class="ra"><button class="rb ad" data-a="new" id="bnew"></button><button class="rb cp" data-a="dup" id="bdup"></button><button class="rb dl" data-a="delroom" id="bdel"></button></div></div>'+
@@ -1362,7 +1363,7 @@ function priceView(){var q=(S.pq||'').toLowerCase(),f=S.ptab,
   '<button class="mc" style="--k:var(--vi)" data-a="additem"><small>Добавить</small><b style="font-size:11px">позицию</b></button>'+
   '<button class="mc" style="--k:var(--st)" data-a="prreset"><small>Прайс</small><b style="font-size:11px">сброс</b></button>'}
 /* панели */
-function mTabs(){if(S.sec==='measure')return[['props','Свойства'],['check','Проверка'],['walls','Стены'],['light','Свет'],['spec','Спека'],['sign','Подпись']];
+function mTabs(){if(S.sec==='measure')return[['props','Полотно'],['walls','Стены'],['spec','Состав'],['check','Проверка'],['sign','Подпись']];
  if(S.sec==='quote')return[['calc','Расчёт'],['vars','Варианты'],['extra','Доп. позиции'],['kp','КП'],['hist','История']];
  return[['pinfo','О прайсе'],['psec','Разделы']]}
 function panels(){var t=mTabs(),cur=S.sec==='measure'?S.tab:S.mtab;
@@ -1421,7 +1422,7 @@ function panelBody(t){var o=O();
    '<button class="b x" data-a="qreset" style="width:100%">'+ic('un')+'Сбросить к базовым</button></div>';
   return h}
  var r=R(),vd=o.q.var[o.q.v];
- if(t==='props'){var h=wcard();
+ if(t==='props'){var h='';
   if(S.sel){var e=EL(S.sel);if(e&&e.type==='hatch')h+=hcard(e);
    else if(e){var d=td(e.type);h+='<div class="bk" style="--k:'+d.c+'"><h5>'+ic(d.i)+d.n+'</h5>';
     if(e.type==='led')h+='<div class="fl"><label>Ширина</label><select data-ew="'+e.id+'">'+[1.5,3,5].map(function(w){return '<option value="'+w+'"'+((e.w||3)===w?' selected':'')+'>'+w+' см</option>'}).join('')+'</select></div>';
@@ -3136,6 +3137,247 @@ function boot(){
  window.addEventListener('orientationchange',function(){setTimeout(function(){surgery();try{if(T&&T.sync)T.sync();if(T&&T.fit)T.fit()}catch(e){}if(M.on)sizeModal()},350)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+</script>
+<script>/*O13*/
+(function(){var WM=1;
+function profList(){try{if(typeof R!=="function"||typeof wl!=="function"||typeof PROF==="undefined"||typeof vn!=="function"||typeof CM!=="function")return"";var r=R();if(!r||!r.pts||!r.pts.length)return"";var L=wl(r),n=r.pts.length;var h='<div class="bk" style="--k:var(--am)"><h5>Профили стен</h5>';for(var i=0;i<n;i++){var raw=(r.wp&&r.wp[i]!=null)?r.wp[i]:"";h+='<div class="dg"><span class="n">'+vn(i)+"–"+vn((i+1)%n)+'</span><select data-wp="'+i+'" style="flex:1">'+PROF.map(function(p){return '<option value="'+p[0]+'"'+(raw===p[0]?" selected":"")+">"+p[1]+"</option>"}).join("")+'<option value=""'+(raw===""?" selected":"")+">Нет профиля</option></select><span class=\"d\">"+CM(L[i])+"</span></div>"}h+="</div>";return h}catch(e){return""}}
+function fill(){var s=document.getElementById("ordSel");if(!s||typeof S==="undefined"||!S.orders)return;var cur=S.ao||"",h="";for(var i=0;i<S.orders.length;i++){var o=S.orders[i];h+='<option value="'+o.id+'"'+(o.id===cur?" selected":"")+">"+E(o.num)+" · "+E(o.client)+"</option>"}if(!h)h='<option value="">Заказы пусты</option>';if(s.dataset.f!==h){s.dataset.f=h;s.innerHTML=h}}
+function ordBar(){var host=document.querySelector("#ctr .r2")||document.querySelector(".r2");if(!host)return;if(!document.getElementById("ordSel")){var s=document.createElement("select");s.id="ordSel";s.setAttribute("onchange","if(typeof openOrder==='function')openOrder(this.value)");var b=document.createElement("button");b.className="b x";b.setAttribute("onclick","if(typeof act==='function')act('orders')");b.textContent="Заказы";host.insertBefore(b,host.firstChild);host.insertBefore(s,b)}fill()}
+function bt(){if(typeof panelBody==="function"&&!panelBody.__o13){var opb=panelBody;panelBody=function(t){var h=opb.apply(this,arguments);if(t==="walls"){if(WM&&typeof wcard==="function")h=wcard()+h;}return h};panelBody.__o13=1}
+if(typeof all==="function"&&!all.__o13){var oa=all;all=function(){var r=oa.apply(this,arguments);ordBar();return r};all.__o13=1}
+ordBar()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(bt,0)});else setTimeout(bt,0)})();
+</script>
+<script>/*O15*/
+
+(function(){
+var T15={};
+function hide(tag){
+ var ids={film:'t7Film',prof:'t7Prof'};
+ var el=document.getElementById(ids[tag]);
+ if(el){el.style.display='none';el.style.visibility='hidden'}
+}
+function show(tag){
+ var ids={film:'t7Film',prof:'t7Prof'};
+ var el=document.getElementById(ids[tag]);
+ if(el){el.style.display='';el.style.visibility=''}
+}
+function applyVis(tab){
+ hide('film');hide('prof');
+ if(tab==='props')show('film');
+ else if(tab==='walls')show('prof');
+}
+function wrap(name,fn){
+ if(typeof window[name]!=='function')return;
+ if(window[name].__t15)return;
+ var orig=window[name];
+ var wrapped=function(){
+  var r;
+  try{r=orig.apply(this,arguments)}catch(e){throw e}
+  try{fn.apply(this,arguments)}catch(e){}
+  return r;
+ };
+ wrapped.__t15=1;
+ window[name]=wrapped;
+}
+wrap('panels',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ setTimeout(function(){applyVis(tab)},10);
+ setTimeout(function(){applyVis(tab)},120);
+ setTimeout(function(){applyVis(tab)},400);
+});
+wrap('buildFilm',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ if(tab!=='props')hide('film');
+});
+wrap('buildProf',function(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ if(tab!=='walls')hide('prof');
+});
+function boot(){
+ var tab='';
+ try{tab=(S.sec==='measure')?S.tab:S.mtab}catch(e){}
+ applyVis(tab);
+ setTimeout(function(){applyVis(tab)},200);
+ setTimeout(function(){applyVis(tab)},700);
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});
+}else{
+ setTimeout(boot,0);
+}
+})();
+
+</script>
+<script>/*O17*/
+
+(function(){
+var H=document.createElement('div');H.id='o17h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+function tgt(){var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');var wide=window.innerWidth>1080;return wide?(pb||mb):(mb||pb)}
+function tab(){try{return (S.sec==='measure')?S.tab:S.mtab}catch(e){return ''}}
+function rel(){var t=tab(),T=tgt();if(!T)return;
+ var f=document.getElementById('t7Film'),p=document.getElementById('t7Prof');
+ if(f){if(t==='props'){T.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
+ if(p){if(t==='walls'){T.appendChild(p);p.style.display='';p.style.visibility=''}else if(p.parentNode!==H){H.appendChild(p);p.style.display='none'}}}
+function sl(n,q){return '<div class="sl"><span class="n"><b>'+n+'</b></span><span class="q">'+q+'</span></div>'}
+function roomSpec(){try{
+ var r=R(),o=O();if(!r)return '<div class="nt">Выбери потолок</div>';
+ var h='<div class="bk" style="--k:var(--cy)"><h5>'+ic('ru')+'Состав · '+E(r.name)+'</h5>';
+ if(r.pts&&r.pts.length>=3&&r.closed!==false){var c=null;try{c=cut(o,r)}catch(e){}var P=0;try{P=per(r)}catch(e){}
+  h+=sl('Площадь',(c?r2(c.A):r2(area(r)))+' м²')+sl('Периметр',r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}
+ else h+='<div class="nt a">Контур не замкнут — геометрия не считается.</div>';
+ h+='</div>';
+ var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;if(td(e.type).line)len[e.type]=(len[e.type]||0)+elen(e)});
+ var ks=Object.keys(cnt);
+ h+='<div class="bk" style="--k:var(--am)"><h5>'+ic('ly')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
+ if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+ ks.forEach(function(k){var d=td(k);h+=sl(E(d.n)+(d.line?' · линия':' · точка'),cnt[k]+' шт'+(d.line?' · '+r2(len[k])+' м':''))});
+ h+='</div>';
+ var lines=[];try{lines=calc(o,o.q.v).lines.filter(function(l){return l.room===r.name})}catch(e){}
+ h+='<div class="bk" style="--k:var(--vi)"><h5>'+ic('bx')+'Позиции сметы по потолку<span class="n">'+lines.length+'</span></h5>';
+ if(!lines.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций</div>';
+ lines.forEach(function(l){h+=sl(E(l.n),l.q+' '+E(l.u))});
+ h+='</div>';
+ var cat=r.cat||[];
+ h+='<div class="bk" style="--k:var(--gr)"><h5>'+ic('pl')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
+ if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
+ cat.forEach(function(x){var live=null;S.price.forEach(function(pp){if(pp.id===x.pid)live=pp});h+=sl(E(live?live.n:x.n),x.qty+' '+E(live?live.u:(x.u||'')))});
+ h+='</div>';
+ h+='<button class="b x g" style="width:100%" onclick="roomSpecOpen()">'+ic('bx')+'Полный состав · правка количеств</button>';
+ h+='<div class="nt g" style="margin:7px 0 0">'+ic('no')+'<div>Количества здесь только просмотр. Правка — через кнопку Полный состав.</div></div>';
+ return h;}catch(e){return null}}
+if(typeof mTabs==='function'&&!mTabs.__o17){var om=mTabs;mTabs=function(){var t=om.apply(this,arguments);try{if(S.sec==='measure'){t=t.filter(function(x){return x[0]!=='light'})}}catch(e){}return t};mTabs.__o17=1}
+if(typeof panelBody==='function'&&!panelBody.__o17){var opb=panelBody;panelBody=function(t){var h;try{h=opb.apply(this,arguments)}catch(e){h=''}
+ if(t==='spec'){var rs=roomSpec();if(rs!==null)return rs}
+ return h};panelBody.__o17=1}
+if(typeof panels==='function'&&!panels.__o17){var opn=panels;panels=function(){var r=opn.apply(this,arguments);rel();setTimeout(rel,60);setTimeout(rel,300);return r};panels.__o17=1}
+var tries=0;var iv=setInterval(function(){tries++;rel();if(tries>30)clearInterval(iv)},400);
+window.addEventListener('resize',rel);
+function bt(){rel();setTimeout(rel,300);setTimeout(rel,1200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bt,0)});else setTimeout(bt,0);
+})();
+
+</script>
+<script>/*O18*/
+
+(function(){
+var H=document.createElement('div');H.id='o18h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+function tgt(){var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');var wide=window.innerWidth>1080;return wide?(pb||mb):(mb||pb)}
+function tab(){try{return (S.sec==='measure')?S.tab:S.mtab}catch(e){return ''}}
+function rel(){var t=tab(),T=tgt();if(!T)return;
+ var f=document.getElementById('t7Film'),p=document.getElementById('t7Prof');
+ if(f){if(t==='props'){T.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
+ if(p){if(t==='walls'){T.appendChild(p);p.style.display='';p.style.visibility=''}else if(p.parentNode!==H){H.appendChild(p);p.style.display='none'}}}
+function sl(n,q){return '<div class="sl"><span class="n"><b>'+n+'</b></span><span class="q">'+q+'</span></div>'}
+function roomSpec(){try{
+ var r=R(),o=O();if(!r)return '<div class="nt">Выбери потолок</div>';
+ var h='<div class="bk" style="--k:var(--cy)"><h5>'+ic('ru')+'Состав · '+E(r.name)+'</h5>';
+ if(r.pts&&r.pts.length>=3&&r.closed!==false){var c=null;try{c=cut(o,r)}catch(e){}var P=0;try{P=per(r)}catch(e){}
+  h+=sl('Площадь',(c?r2(c.A):r2(area(r)))+' м²')+sl('Периметр',r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}
+ else h+='<div class="nt a">Контур не замкнут</div>';
+ h+='</div>';
+ var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;if(td(e.type).line)len[e.type]=(len[e.type]||0)+elen(e)});
+ var ks=Object.keys(cnt);
+ h+='<div class="bk" style="--k:var(--am)"><h5>'+ic('ly')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
+ if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+ ks.forEach(function(k){var d=td(k);h+=sl(E(d.n)+(d.line?' · линия':' · точка'),cnt[k]+' шт'+(d.line?' · '+r2(len[k])+' м':''))});
+ h+='</div>';
+ var lines=[];try{lines=calc(o,o.q.v).lines.filter(function(l){return l.room===r.name})}catch(e){}
+ h+='<div class="bk" style="--k:var(--vi)"><h5>'+ic('bx')+'Позиции сметы по потолку<span class="n">'+lines.length+'</span></h5>';
+ if(!lines.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций</div>';
+ lines.forEach(function(l){h+=sl(E(l.n),l.q+' '+E(l.u))});
+ h+='</div>';
+ var cat=r.cat||[];
+ h+='<div class="bk" style="--k:var(--gr)"><h5>'+ic('pl')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
+ if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
+ cat.forEach(function(x){var live=null;S.price.forEach(function(pp){if(pp.id===x.pid)live=pp});h+=sl(E(live?live.n:x.n),x.qty+' '+E(live?live.u:(x.u||'')))});
+ h+='</div>';
+ h+='<button class="b x g" style="width:100%" onclick="roomSpecOpen()">'+ic('bx')+'Полный состав · правка количеств</button>';
+ h+='<div class="nt g" style="margin:7px 0 0">'+ic('no')+'<div>Количества здесь только просмотр</div></div>';
+ return h;}catch(e){return null}}
+if(typeof mTabs==='function'&&!mTabs.__o18){var om=mTabs;mTabs=function(){var t=om.apply(this,arguments);try{if(S.sec==='measure'){t=t.filter(function(x){return x[0]!=='light'})}}catch(e){}return t};mTabs.__o18=1}
+if(typeof panelBody==='function'&&!panelBody.__o18){var opb=panelBody;panelBody=function(t){var h;try{h=opb.apply(this,arguments)}catch(e){h=''}
+ if(t==='spec'){var rs=roomSpec();if(rs!==null)return rs}
+ return h};panelBody.__o18=1}
+if(typeof panels==='function'&&!panels.__o18){var opn=panels;panels=function(){var r=opn.apply(this,arguments);rel();setTimeout(rel,60);setTimeout(rel,300);return r};panels.__o18=1}
+function addSpecBtn(){var host=document.querySelector('#ctr .r2')||document.querySelector('.r2');if(!host)return;if(host.querySelector('[data-a="roomspec"]'))return;var btn=document.createElement('button');btn.className='b x';btn.setAttribute('data-a','roomspec');btn.innerHTML=(window.__T&&window.__T.ic?window.__T.ic('bx'):'')+'Состав';var ref=host.querySelector('[data-a="doc"]');if(ref)host.insertBefore(btn,ref.nextSibling);else host.insertBefore(btn,host.firstChild)}
+var tries=0;var iv=setInterval(function(){tries++;rel();addSpecBtn();if(tries>30)clearInterval(iv)},400);
+window.addEventListener('resize',rel);
+function bt(){rel();addSpecBtn();setTimeout(rel,300);setTimeout(rel,1200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bt,0)});else setTimeout(bt,0);
+})();
+
+</script>
+<script>/*O19*/
+
+(function(){
+var T=window.__T||{};
+var H=document.createElement('div');H.id='o19h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+function activeTab(){var b=document.querySelector('#pTabs .on')||document.querySelector('#mTabs .on');return b?(b.getAttribute('data-tab')||''):''}
+function bodyEl(){var wide=window.innerWidth>1080;var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');return wide?(pb||mb):(mb||pb)}
+function esc(x){try{return T.E?T.E(String(x)):String(x)}catch(e){return String(x)}}
+function sl(n,q){return '<div class="sl"><span class="n"><b>'+esc(n)+'</b></span><span class="q">'+esc(q)+'</span></div>'}
+function addTopBtn(){try{var host=document.querySelector('#ctr .r2');if(!host)return;if(host.querySelector('[data-a="roomspec"]'))return;
+ var b=document.createElement('button');b.className='b x';b.setAttribute('data-a','roomspec');
+ var icn='';try{icn=T.ic?T.ic('bx'):''}catch(e){}
+ b.innerHTML=icn+'Состав';
+ var ref=host.querySelector('[data-a="doc"]');
+ if(ref&&ref.nextSibling)host.insertBefore(b,ref.nextSibling);else host.appendChild(b)}catch(e){}}
+function specHTML(){try{
+ var r=T.R?T.R():null,o=T.O?T.O():null;if(!r)return null;
+ var h='<div data-o19spec="1"></div><div class="bk" style="--k:var(--cy)"><h5>'+(T.ic?T.ic('ru'):'')+'Состав · '+esc(r.name)+'</h5>';
+ if(r.pts&&r.pts.length>=3&&r.closed!==false){var cc=null;try{cc=T.cut(o,r)}catch(e){}var P=0;try{P=T.per(r)}catch(e){}
+  h+=sl('Площадь',(cc?T.r2(cc.A):T.r2(T.area(r)))+' м²')+sl('Периметр',T.r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}
+ else h+='<div class="nt a">Контур не замкнут</div>';
+ h+='</div>';
+ var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;if(T.td(e.type).line)len[e.type]=(len[e.type]||0)+T.elen(e)});
+ var ks=Object.keys(cnt);
+ h+='<div class="bk" style="--k:var(--am)"><h5>'+(T.ic?T.ic('ly'):'')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
+ if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+ ks.forEach(function(k){var d=T.td(k);h+=sl(esc(d.n)+(d.line?' · линия':' · точка'),cnt[k]+' шт'+(d.line?' · '+T.r2(len[k])+' м':''))});
+ h+='</div>';
+ var lines=[];try{lines=T.calc(o,o.q.v).lines.filter(function(l){return l.room===r.name})}catch(e){}
+ h+='<div class="bk" style="--k:var(--vi)"><h5>'+(T.ic?T.ic('bx'):'')+'Позиции сметы по потолку<span class="n">'+lines.length+'</span></h5>';
+ if(!lines.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций</div>';
+ lines.forEach(function(l){h+=sl(esc(l.n),l.q+' '+esc(l.u))});
+ h+='</div>';
+ var cat=r.cat||[];
+ h+='<div class="bk" style="--k:var(--gr)"><h5>'+(T.ic?T.ic('pl'):'')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
+ if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
+ cat.forEach(function(x){var live=null;(T.S&&T.S.price?T.S.price:[]).forEach(function(pp){if(pp.id===x.pid)live=pp});
+  h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-catq="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'});
+ h+='</div>';
+ h+='<button class="b x g" style="width:100%" data-a="roomspec">'+(T.ic?T.ic('bx'):'')+'Полный состав · окно с правкой</button>';
+ h+='<div class="nt g" style="margin:7px 0 0">'+(T.ic?T.ic('no'):'')+'<div>Количества каталога правятся прямо здесь. Остальное — через кнопку Полный состав.</div></div>';
+ return h;}catch(e){return null}}
+function rel(){try{
+ var t=activeTab(),B=bodyEl();if(!B)return;
+ var f=document.getElementById('t7Film'),p=document.getElementById('t7Prof');
+ if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
+ if(p){if(t==='walls'){if(p.parentNode!==B)B.appendChild(p);p.style.display='';p.style.visibility=''}else if(p.parentNode!==H){H.appendChild(p);p.style.display='none'}}
+ var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');
+ for(var i=0;i<lb.length;i++)lb[i].style.display='none';
+ addTopBtn();
+ if(t==='spec'&&B.innerHTML.indexOf('data-o19spec')<0){var sh=specHTML();if(sh!==null)B.innerHTML=sh}
+}catch(e){}}
+try{
+ var ob=new MutationObserver(function(){rel()});
+ var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');
+ if(pb)ob.observe(pb,{childList:true,subtree:true});
+ if(mb)ob.observe(mb,{childList:true,subtree:true});
+ var pt=document.getElementById('pTabs'),mt=document.getElementById('mTabs');
+ if(pt)ob.observe(pt,{childList:true,subtree:true});
+ if(mt)ob.observe(mt,{childList:true,subtree:true});
+}catch(e){}
+var tries=0;var iv=setInterval(function(){tries++;rel();if(tries>60)clearInterval(iv)},500);
+window.addEventListener('resize',rel);
+function bt(){rel();setTimeout(rel,300);setTimeout(rel,1200);setTimeout(rel,3000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bt,0)});else setTimeout(bt,0);
 })();
 
 </script>
