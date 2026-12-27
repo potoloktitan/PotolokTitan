@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Обновлятор v19 · Шаг 19</title>
+<title>Обновлятор v19 · Шаг 23</title>
 <style>
 body{font:14px/1.5 sans-serif;background:#05080F;color:#EAEEFA;padding:20px;max-width:800px;margin:0 auto}
 h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
@@ -20,19 +20,21 @@ ul{padding-left:22px;color:#93A0C4}li{margin:4px 0}
 </style>
 </head>
 <body>
-<h1>Обновлятор v19 · Шаг 19</h1>
+<h1>Обновлятор v19 · Шаг 23</h1>
 <div class="info">
-<p>Работает только через открытую связку __T и живые элементы страницы. Чинит красную ошибку прошлого шага. Делает: пять вкладок без Света; Полотно и профили стен внутри своих вкладок; Состав комнаты с правкой количеств каталога и кнопкой Полный состав; кнопка Состав сверху; диагонали снова вручную.</p>
-<p>Порядок: выбери файл → проверка → Обновить и скачать → подмени → залей → открой с Ctrl+F5.</p>
+<p>Чинит исчезновение блока профилей в Стенах: свой блок рисуется первым, старый прячется только когда свой на месте, иначе старый возвращается сам. Профиль каждой стены сохраняется сразу. Состав — только выбранный потолок. Маячок v23 в верхней строке.</p>
+<p>Порядок: выбери файл → проверка → Обновить и скачать → открой скачанный двойным кликом → плашка v23 → подмени в проекте → залей на GitHub.</p>
 </div>
 <label class="fl"><span id="fl">Выбрать v19reload.html</span><input type="file" id="fi" accept=".html" style="display:none"></label>
 <div id="st"></div>
 <button id="go" class="btn prim" disabled>Обновить и скачать</button>
-<div class="info"><p>После: пять вкладок на ноуте и телефоне, в консоли F12 нет красных строк. Пришли скрины вкладок Полотно, Стены, Состав и строку консоли.</p></div>
 <script>
 var FC='',FN='';
-var A_D13="h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+' см</span></div>'});";
-var A_IC="btn.innerHTML=ic('bx')+'Состав';";
+var Y1="if(p){p.style.display='none';p.style.visibility='hidden'}";
+var Y1b="var p=document.getElementById('t7Prof');if(p){p.style.display='none';p.style.visibility='hidden'}";
+var Y2="if(t==='walls')wallsProf(B);";
+var Y3="if(t==='spec')specRender(B);";
+var Y4="b.textContent='v22';";
 document.getElementById('fi').addEventListener('change',function(e){
  var f=e.target.files[0];if(!f)return;FN=f.name;
  document.getElementById('fl').textContent='Выбран: '+f.name;
@@ -40,11 +42,10 @@ document.getElementById('fi').addEventListener('change',function(e){
 });
 function check(){
  var h='';var bad=0;
- if(FC.indexOf('addSpecBtn')>=0||FC.indexOf('/*O18*/')>=0){h+='<div class="ok">✓ след шага 18 на месте</div>'}else{h+='<div class="warn">! след шага 18 не найден — красную ошибку чинить не буду, её может не быть</div>'}
- if(FC.indexOf('window.__T=')>=0||FC.indexOf('window.__T =')>=0){h+='<div class="ok">✓ связка __T в файле есть</div>'}else{h+='<div class="err">✗ связка __T не найдена — обновлятор не сможет управлять панелью</div>';bad=1}
+ if(FC.indexOf('window.__T')>=0){h+='<div class="ok">✓ связка __T в файле есть</div>'}else{h+='<div class="err">✗ связка __T не найдена — это не тот файл</div>';bad=1}
  if(FC.indexOf('function panels')>=0){h+='<div class="ok">✓ текст функции panels есть</div>'}else{h+='<div class="err">✗ текст функции panels не найден</div>';bad=1}
- if(FC.indexOf('/*O19*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 19. Повторно не обновляй</div>';bad=1}
- if(FC.indexOf(A_D13)>=0){h+='<div class="ok">✓ диагонали сейчас только показ — верну ручной ввод</div>'}else{h+='<div class="warn">! строка диагоналей другая — ручной ввод диагоналей пропущу</div>'}
+ if(FC.indexOf('/*O23*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 23. Повторно не обновляй</div>';bad=1}
+ if(FC.indexOf(Y2)>=0){h+='<div class="ok">✓ прежний рисовальщик профилей найден — заменю надёжным</div>'}else{h+='<div class="warn">! прежний рисовальщик не найден — надёжный всё равно добавлю</div>'}
  var bc=(FC.match(/<\/body>/g)||[]).length;
  h+='<div class="ok">✓ тегов </body>: '+bc+' (вставка перед последним — норма)</div>';
  if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам</div>';document.getElementById('go').disabled=true}
@@ -53,86 +54,133 @@ function check(){
 }
 document.getElementById('go').addEventListener('click',function(){
  if(!FC)return;var c=FC;var REP=[];
- if(c.indexOf(A_D13)>=0){c=c.replace(A_D13,"h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+'</span><input type=\"number\" data-di=\"'+p[0]+'-'+p[1]+'\" value=\"'+tg+'\"><span class=\"d\" style=\"color:'+(dv<2?'var(--gr)':'var(--am)')+'\">'+(dv?'Δ'+dv:'✓')+'</span><button class=\"b x\" data-dgo=\"'+p[0]+'-'+p[1]+'\">'+ic('ck')+'</button></div>'});");REP.push('Диагонали снова правятся вручную с кнопкой применения')}
- else REP.push('Диагонали: строка не та, ручной ввод пропущен');
- if(c.indexOf(A_IC)>=0){c=c.replace(A_IC,"btn.innerHTML=(window.__T&&window.__T.ic?window.__T.ic('bx'):'')+'Состав';");REP.push('Красная ошибка ic is not defined вылечена')}
- else REP.push('Строка с ic не найдена — возможно ошибки уже нет');
+ var hideSafe="if(p){if(document.getElementById('o23prof')){p.style.display='none';p.style.visibility='hidden'}else{p.style.display='';p.style.visibility=''}}";
+ if(c.indexOf(Y1b)>=0){c=c.split(Y1b).join("var p=document.getElementById('t7Prof');"+hideSafe);REP.push('Прятание старого блока профилей стало безопасным: прячется только когда свой на месте')}
+ if(c.indexOf(Y1)>=0){c=c.split(Y1).join(hideSafe);REP.push('Все прежние прятания блока профилей переведены на безопасное правило')}
+ if(c.indexOf(Y2)>=0){c=c.split(Y2).join("");REP.push('Прежний рисовальщик профилей отключён, работает новый с проверкой')}
+ if(c.indexOf(Y3)>=0){c=c.split(Y3).join("");REP.push('Прежний рисовальщик Состава отключён, работает новый')}
+ if(c.indexOf(Y4)>=0){c=c.split(Y4).join("b.textContent='v23';");REP.push('Маячок версии обновлён до v23')}
  var pay=document.getElementById('pay').textContent;
  var li=c.lastIndexOf('</body>');
- c=c.slice(0,li)+'<script>/*O19*/\n'+pay+'\n<\/script>\n'+c.slice(li);
- REP.push('Управление панелью идёт через связку __T и живые элементы: вкладки без Света, Полотно и профили внутри своих вкладок, Состав комнаты с правкой каталога, кнопка Состав сверху');
+ c=c.slice(0,li)+'<script>/*O23*/\n'+pay+'\n<\/script>\n'+c.slice(li);
+ REP.push('Блок профилей в Стенах не может исчезнуть; выбор сохраняется сразу; Состав только по выбранному потолку');
  var b=new Blob([c],{type:'text/html;charset=utf-8'});
  var u=URL.createObjectURL(b);var a=document.createElement('a');
  a.href=u;a.download=FN;a.click();URL.revokeObjectURL(u);
  var h='<div class="ok">Файл скачан. Отчёт:</div><ul>';
  for(var i=0;i<REP.length;i++)h+='<li>'+REP[i]+'</li>';
- h+='</ul><div class="ok">Подмени файл, залей на GitHub, открой с Ctrl+F5. Пришли скрины трёх вкладок и консоль</div>';
+ h+='</ul><div class="ok">Открой скачанный файл двойным кликом: плашка v23 в верхней строке. В Стенах блок профилей на месте. Потом подмени и залей</div>';
  document.getElementById('st').innerHTML=h;
 });
 </script>
 <script type="text/plain" id="pay">
 (function(){
 var T=window.__T||{};
-var H=document.createElement('div');H.id='o19h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+try{document.title=document.title.replace(/\s*·\s*v\d+$/,'')+' · v23';console.log('TITAN v23 active')}catch(e){}
+var H=document.createElement('div');H.id='o23h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+function badge(){try{var b=document.getElementById('o22badge')||document.getElementById('o23badge');
+ if(b){b.textContent='v23';b.id='o23badge';return}
+ var t=document.getElementById('top');if(!t)return;
+ b=document.createElement('span');b.id='o23badge';b.textContent='v23';
+ b.style.cssText='margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#3DDC97,#2BB3A3);color:#04140E;font:800 10px Manrope,sans-serif';
+ t.appendChild(b)}catch(e){}}
 function activeTab(){var b=document.querySelector('#pTabs .on')||document.querySelector('#mTabs .on');return b?(b.getAttribute('data-tab')||''):''}
 function bodyEl(){var wide=window.innerWidth>1080;var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');return wide?(pb||mb):(mb||pb)}
 function esc(x){try{return T.E?T.E(String(x)):String(x)}catch(e){return String(x)}}
+function icn(k){try{return T.ic?T.ic(k):''}catch(e){return ''}}
 function sl(n,q){return '<div class="sl"><span class="n"><b>'+esc(n)+'</b></span><span class="q">'+esc(q)+'</span></div>'}
-function addTopBtn(){try{var host=document.querySelector('#ctr .r2');if(!host)return;if(host.querySelector('[data-a="roomspec"]'))return;
- var b=document.createElement('button');b.className='b x';b.setAttribute('data-a','roomspec');
- var icn='';try{icn=T.ic?T.ic('bx'):''}catch(e){}
- b.innerHTML=icn+'Состав';
- var ref=host.querySelector('[data-a="doc"]');
- if(ref&&ref.nextSibling)host.insertBefore(b,ref.nextSibling);else host.appendChild(b)}catch(e){}}
-function specHTML(){try{
- var r=T.R?T.R():null,o=T.O?T.O():null;if(!r)return null;
- var h='<div data-o19spec="1"></div><div class="bk" style="--k:var(--cy)"><h5>'+(T.ic?T.ic('ru'):'')+'Состав · '+esc(r.name)+'</h5>';
- if(r.pts&&r.pts.length>=3&&r.closed!==false){var cc=null;try{cc=T.cut(o,r)}catch(e){}var P=0;try{P=T.per(r)}catch(e){}
-  h+=sl('Площадь',(cc?T.r2(cc.A):T.r2(T.area(r)))+' м²')+sl('Периметр',T.r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}
- else h+='<div class="nt a">Контур не замкнут</div>';
- h+='</div>';
- var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;if(T.td(e.type).line)len[e.type]=(len[e.type]||0)+T.elen(e)});
- var ks=Object.keys(cnt);
- h+='<div class="bk" style="--k:var(--am)"><h5>'+(T.ic?T.ic('ly'):'')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
- if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
- ks.forEach(function(k){var d=T.td(k);h+=sl(esc(d.n)+(d.line?' · линия':' · точка'),cnt[k]+' шт'+(d.line?' · '+T.r2(len[k])+' м':''))});
- h+='</div>';
- var lines=[];try{lines=T.calc(o,o.q.v).lines.filter(function(l){return l.room===r.name})}catch(e){}
- h+='<div class="bk" style="--k:var(--vi)"><h5>'+(T.ic?T.ic('bx'):'')+'Позиции сметы по потолку<span class="n">'+lines.length+'</span></h5>';
- if(!lines.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций</div>';
- lines.forEach(function(l){h+=sl(esc(l.n),l.q+' '+esc(l.u))});
- h+='</div>';
- var cat=r.cat||[];
- h+='<div class="bk" style="--k:var(--gr)"><h5>'+(T.ic?T.ic('pl'):'')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
- if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
- cat.forEach(function(x){var live=null;(T.S&&T.S.price?T.S.price:[]).forEach(function(pp){if(pp.id===x.pid)live=pp});
-  h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-catq="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'});
- h+='</div>';
- h+='<button class="b x g" style="width:100%" data-a="roomspec">'+(T.ic?T.ic('bx'):'')+'Полный состав · окно с правкой</button>';
- h+='<div class="nt g" style="margin:7px 0 0">'+(T.ic?T.ic('no'):'')+'<div>Количества каталога правятся прямо здесь. Остальное — через кнопку Полный состав.</div></div>';
- return h;}catch(e){return null}}
-function rel(){try{
- var t=activeTab(),B=bodyEl();if(!B)return;
- var f=document.getElementById('t7Film'),p=document.getElementById('t7Prof');
- if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
- if(p){if(t==='walls'){if(p.parentNode!==B)B.appendChild(p);p.style.display='';p.style.visibility=''}else if(p.parentNode!==H){H.appendChild(p);p.style.display='none'}}
- var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');
- for(var i=0;i<lb.length;i++)lb[i].style.display='none';
- addTopBtn();
- if(t==='spec'&&B.innerHTML.indexOf('data-o19spec')<0){var sh=specHTML();if(sh!==null)B.innerHTML=sh}
+function opts(){var d=document.getElementById('t7PDef');if(d&&d.options&&d.options.length)return d.innerHTML;var w=document.getElementById('t7Walls');var s=w&&w.querySelector('select');if(s&&s.options.length)return s.innerHTML;return '<option value="alu">Алюминий</option><option value="pvh">ПВХ</option>'}
+function topBtn(){try{var host=document.querySelector('#ctr .r2');if(!host)return;
+ var b=host.querySelector('[data-a="roomspec"]');
+ if(!b){b=document.createElement('button');b.className='b x';b.setAttribute('data-a','roomspec');b.innerHTML=icn('bx')+'Состав';host.appendChild(b)}
+ var ref=host.querySelector('#views');
+ if(ref&&b.previousSibling!==ref)host.insertBefore(b,ref.nextSibling);
 }catch(e){}}
-try{
- var ob=new MutationObserver(function(){rel()});
- var pb=document.getElementById('pBody'),mb=document.getElementById('mBody');
- if(pb)ob.observe(pb,{childList:true,subtree:true});
- if(mb)ob.observe(mb,{childList:true,subtree:true});
- var pt=document.getElementById('pTabs'),mt=document.getElementById('mTabs');
- if(pt)ob.observe(pt,{childList:true,subtree:true});
- if(mt)ob.observe(mt,{childList:true,subtree:true});
+function bridgeProf(){try{var p=document.getElementById('t7Prof');if(!p)return;
+ if(document.getElementById('o23prof')){p.style.display='none';p.style.visibility='hidden'}
+ else{p.style.display='';p.style.visibility=''}}catch(e){}}
+function wallsProf(B){try{
+ var r=T.R?T.R():null;if(!r||!r.pts||!r.pts.length)return;
+ var sig=JSON.stringify([r.profDef||'',r.wallProf||{},r.pts.map(function(p){return [p.x,p.y]})]);
+ var old=document.getElementById('o23prof');
+ if(old&&old.parentNode===B&&old.getAttribute('data-sig')===sig)return;
+ if(old&&old.parentNode)old.parentNode.removeChild(old);
+ var L='ABCDEFGH';var h='<div class="bk" style="--k:var(--am)" id="o23prof" data-sig="'+esc(sig)+'"><h5>'+icn('ru')+'Профиль по каждой стене</h5>';
+ h+='<div class="fl"><label>По умолчанию</label><select id="o23def">'+opts()+'</select></div>';
+ for(var i=0;i<r.pts.length;i++){var a=r.pts[i],b=r.pts[(i+1)%r.pts.length];var len=Math.hypot(b.x-a.x,b.y-a.y);
+  h+='<div class="dg"><span class="n">'+L[i]+'–'+L[(i+1)%r.pts.length]+'</span><select data-o23w="'+i+'" style="flex:1">'+opts()+'</select><span class="d">'+len.toFixed(2)+' м</span></div>'}
+ h+='<div class="nt" style="margin:6px 0 0">'+icn('no')+'<div>Выбор сохраняется сразу. Длины и диагонали правятся в таблице выше.</div></div></div>';
+ var wrap=document.createElement('div');wrap.innerHTML=h;var blk=wrap.firstChild;
+ B.appendChild(blk);
+ if(!document.getElementById('o23prof'))return;
+ var def=blk.querySelector('#o23def');
+ if(def){def.value=r.profDef||(def.options[0]?def.options[0].value:'');
+  def.addEventListener('change',function(){var rr=T.R();if(!rr)return;rr.profDef=this.value;try{T.save()}catch(e){}try{T.all()}catch(e){}})}
+ var sels=blk.querySelectorAll('select[data-o23w]');
+ for(var k=0;k<sels.length;k++){(function(sel){
+  var idx=parseInt(sel.getAttribute('data-o23w'),10);
+  sel.value=(r.wallProf&&r.wallProf[idx]!=null)?r.wallProf[idx]:(r.profDef||'');
+  sel.addEventListener('change',function(){var rr=T.R();if(!rr)return;rr.wallProf=rr.wallProf||{};rr.wallProf[idx]=this.value;try{T.save()}catch(e){}try{T.all()}catch(e){}});
+ })(sels[k])}
+}catch(e){}}
+function specRender(B){try{
+ if(B.innerHTML.indexOf('data-o23spec')>=0)return;
+ var r=null,o=null;try{r=T.R()}catch(e){}try{o=T.O()}catch(e){}
+ if(!r)return;
+ var h='<div data-o23spec="1"></div>';
+ h+='<div class="bk" style="--k:var(--cy)"><h5>'+icn('ru')+'Состав потолка · '+esc(r.name)+'</h5>';
+ try{if(r.pts&&r.pts.length>=3&&r.closed!==false){var cc=null;try{cc=T.cut(o,r)}catch(e){}var P=0;try{P=T.per(r)}catch(e){}var A=0;try{A=cc?cc.A:T.area(r)}catch(e){}
+  h+=sl('Площадь',T.r2(A)+' м²')+sl('Периметр',T.r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length);}else h+='<div class="nt a">Контур не замкнут</div>'}catch(e){}
+ h+='</div>';
+ try{var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;try{if(T.td(e.type).line)len[e.type]=(len[e.type]||0)+T.elen(e)}catch(err){}});
+  var ks=Object.keys(cnt);
+  h+='<div class="bk" style="--k:var(--am)"><h5>'+icn('ly')+'Элементы на потолке<span class="n">'+ks.length+'</span></h5>';
+  if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+  ks.forEach(function(k){var d=null;try{d=T.td(k)}catch(err){}var nm=d?d.n:k;var ln=(d&&d.line)?(' · '+T.r2(len[k]||0)+' м'):'';h+=sl(esc(nm)+(d&&d.line?' · линия':' · точка'),cnt[k]+' шт'+ln)});
+  h+='</div>'}catch(e){}
+ try{var lines=[];try{lines=T.calc(o,o.q.v).lines||[]}catch(err){}
+  var hasRoom=!!lines.length&&lines.some(function(l){return l.room||l.roomId});
+  var mine=hasRoom?lines.filter(function(l){return (l.room&&l.room===r.name)||(l.roomId&&l.roomId===r.id)}):[];
+  h+='<div class="bk" style="--k:var(--vi)"><h5>'+icn('bx')+'Позиции сметы по этому потолку<span class="n">'+(hasRoom?mine.length:'—')+'</span></h5>';
+  if(!hasRoom)h+='<div class="nt" style="margin:0">Позиции считаются по заказу целиком; по потолку смотри элементы выше.</div>';
+  else if(!mine.length)h+='<div class="nt" style="margin:0">Нет рассчитанных позиций по этому потолку</div>';
+  mine.forEach(function(l){h+=sl(esc(l.n),l.q+' '+esc(l.u))});
+  h+='</div>'}catch(e){}
+ try{var cat=r.cat||[];
+  h+='<div class="bk" style="--k:var(--gr)"><h5>'+icn('pl')+'Из каталога вручную<span class="n">'+cat.length+'</span></h5>';
+  if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
+  cat.forEach(function(x){var live=null;try{(T.S&&T.S.price?T.S.price:[]).forEach(function(pp){if(pp.id===x.pid)live=pp})}catch(err){}
+   h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-o23q="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'});
+  h+='</div>'}catch(e){}
+ h+='<div class="nt g" style="margin:7px 0 0">'+icn('no')+'<div>Это состав только выбранного потолка. Весь заказ — кнопка Состав сверху рядом со Свет и 3D.</div></div>';
+ B.innerHTML=h;
+ var ins=B.querySelectorAll('input[data-o23q]');
+ for(var i=0;i<ins.length;i++){(function(inp){
+  inp.addEventListener('change',function(){
+   var id=this.getAttribute('data-o23q');var rr=T.R();if(!rr||!rr.cat)return;var it=null;
+   rr.cat.forEach(function(x){if(x.id===id)it=x});
+   if(it){it.qty=parseFloat(this.value)||0;try{T.save()}catch(e){}try{T.all()}catch(e){}}
+  });
+ })(ins[i])}
+}catch(e){}}
+function tick(){try{
+ badge();
+ var t=activeTab(),B=bodyEl();if(!B)return;
+ var f=document.getElementById('t7Film');
+ if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
+ var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');for(var i=0;i<lb.length;i++)lb[i].style.display='none';
+ topBtn();
+ var isWalls=(t==='walls')||!!B.querySelector('input[data-wl]');
+ if(isWalls)wallsProf(B);
+ if(t==='spec')specRender(B);
+ bridgeProf();
+}catch(e){}}
+setInterval(tick,600);
+try{var ob=new MutationObserver(function(){tick()});
+ ['pBody','mBody','pTabs','mTabs'].forEach(function(id){var el=document.getElementById(id);if(el)ob.observe(el,{childList:true})});
 }catch(e){}
-var tries=0;var iv=setInterval(function(){tries++;rel();if(tries>60)clearInterval(iv)},500);
-window.addEventListener('resize',rel);
-function bt(){rel();setTimeout(rel,300);setTimeout(rel,1200);setTimeout(rel,3000)}
+window.addEventListener('resize',tick);
+function bt(){tick();setTimeout(tick,400);setTimeout(tick,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bt,0)});else setTimeout(bt,0);
 })();
 </script>
