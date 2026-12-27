@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Обновлятор v19 · Шаг 26</title>
+<title>Обновлятор v19 · Шаг 29</title>
 <style>
 body{font:14px/1.5 sans-serif;background:#05080F;color:#EAEEFA;padding:20px;max-width:820px;margin:0 auto}
 h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
@@ -16,17 +16,18 @@ h1{font-size:22px;color:#35E0FF;margin-bottom:10px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .prim{background:linear-gradient(135deg,#35E0FF,#4C7DFF);color:#04121E}
 .sec{background:#141C31;color:#EAEEFA;border:1px solid rgba(150,170,225,.34)}
+.grn{background:linear-gradient(135deg,#3DDC97,#2BB3A3);color:#04140E}
 ul{padding-left:22px;color:#93A0C4}li{margin:4px 0}
 </style>
 </head>
 <body>
-<h1>Обновлятор v19 · Шаг 26</h1>
+<h1>Обновлятор v19 · Шаг 29</h1>
 <div class="info">
 <p>1. «Выбрать файл» — открой свой текущий v19reload.html.</p>
 <p>2. «Скачать страховочную копию» — файл без изменений на случай отката.</p>
-<p>3. «Обновить и скачать» — вырезаются заплатки 11–25, ставится один чистый модуль: заказы сверху; вкладки Полотно · Стены · Состав · Проверка · Подпись; полотно в своей вкладке; профиль каждой стены своим окном выбора, которое не закрывается само; длины и диагонали вручную; состав только по выбранному потолку; кнопка Состав у Свет и 3D.</p>
-<p>4. Открой скачанный файл двойным кликом: плашка v26 в верхней строке. Проверь выбор профиля у стены.</p>
-<p>5. Подмени файл в проекте и залей на GitHub.</p>
+<p>3. «Обновить и скачать» — вырезаются заплатки 11–28 и их таймеры; ставится один лёгкий модуль: выбор профиля в модальном окне, которое держится открытым пока не выберешь; панель на время выбора заморожена; остальное работает как обычно.</p>
+<p>4. Нажми «Открыть обновлённый файл здесь» — проверка пойдёт именно в обновлённой копии: плашка v29 в верхней строке, в Стенах кнопка «Изменить профили».</p>
+<p>5. Убедился — подмени файл в проекте и залей на GitHub.</p>
 </div>
 <button id="pick" class="btn sec">Выбрать файл</button>
 <input type="file" id="fi" accept=".html" style="display:none">
@@ -34,10 +35,11 @@ ul{padding-left:22px;color:#93A0C4}li{margin:4px 0}
 <div id="st"></div>
 <button id="bk" class="btn sec" disabled>Скачать страховочную копию</button>
 <button id="go" class="btn prim" disabled>Обновить и скачать</button>
+<button id="open" class="btn grn" disabled>Открыть обновлённый файл здесь</button>
 <script>
-window.__up26ready=0;
-var FC='',FN='';
-var MARKS=['O11','O12','O13','O14','O15','O16','O17','O18','O19','O20','O21','O22','O23','O24','O25'];
+window.__up29ready=0;
+var FC='',FN='',OUT='',OUTURL='';
+var MARKS=['O11','O12','O13','O14','O15','O16','O17','O18','O19','O20','O21','O22','O23','O24','O25','O26','O27','O28'];
 var END='</scr'+'ipt>';
 var A_D13="h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+' см</span></div>'});";
 var D_NEW="h+='<div class=\"dg\"><span class=\"n\">'+vn(p[0])+'–'+vn(p[1])+'</span><span class=\"c\">'+cu+'</span><input type=\"number\" data-di=\"'+p[0]+'-'+p[1]+'\" value=\"'+tg+'\"><span class=\"d\" style=\"color:'+(dv<2?'var(--gr)':'var(--am)')+'\">'+(dv?'Δ'+dv:'✓')+'</span><button class=\"b x\" data-dgo=\"'+p[0]+'-'+p[1]+'\">'+ic('ck')+'</button></div>'});";
@@ -50,7 +52,7 @@ var T_NEW="if(S.sec==='measure')return[['props','Полотно'],['walls','Ст
 function dl(text,name){
  var b=new Blob([text],{type:'text/html;charset=utf-8'});
  var u=URL.createObjectURL(b);var a=document.createElement('a');
- a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+ a.href=u;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(u)},4000);
 }
 document.getElementById('pick').addEventListener('click',function(){document.getElementById('fi').click()});
 document.getElementById('fi').addEventListener('change',function(e){
@@ -65,16 +67,22 @@ document.getElementById('bk').addEventListener('click',function(){
  if(!FC)return;dl(FC,'v19reload-backup.html');
  document.getElementById('st').innerHTML+='<div class="ok">Страховочная копия скачана: v19reload-backup.html</div>';
 });
+document.getElementById('open').addEventListener('click',function(){
+ if(!OUT)return;
+ if(OUTURL)URL.revokeObjectURL(OUTURL);
+ OUTURL=URL.createObjectURL(new Blob([OUT],{type:'text/html;charset=utf-8'}));
+ window.open(OUTURL,'_blank');
+});
 function check(){
  var h='';var bad=0;
  if(FC.indexOf('window.__T')>=0){h+='<div class="ok">✓ связка __T есть</div>'}else{h+='<div class="err">✗ связка __T не найдена — не тот файл</div>';bad=1}
  if(FC.indexOf('function panels')>=0){h+='<div class="ok">✓ функция panels есть</div>'}else{h+='<div class="err">✗ функция panels не найдена</div>';bad=1}
- if(FC.indexOf('/*O26*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 26</div>';bad=1}
+ if(FC.indexOf('/*O29*/')>=0){h+='<div class="err">✗ файл уже обновлён шагом 29</div>';bad=1}
  var found=[];for(var i=0;i<MARKS.length;i++){if(FC.indexOf('/*'+MARKS[i]+'*/')>=0)found.push(MARKS[i])}
  if(found.length){h+='<div class="ok">✓ заплатки к вырезанию: '+found.join(', ')+'</div>'}else{h+='<div class="warn">! заплаток не найдено — модуль встанет поверх</div>'}
  var bc=(FC.match(/<\/body>/g)||[]).length;
  h+='<div class="ok">✓ тегов </body>: '+bc+'</div>';
- if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам</div>';document.getElementById('go').disabled=true;document.getElementById('bk').disabled=true}
+ if(bad){h+='<div class="err">Файл не подходит. Битый файл не создам</div>';document.getElementById('go').disabled=true;document.getElementById('bk').disabled=true;document.getElementById('open').disabled=true}
  else{h+='<div class="ok">Файл подходит. Страховка, потом обновление</div>';document.getElementById('go').disabled=false;document.getElementById('bk').disabled=false}
  document.getElementById('st').innerHTML=h;
 }
@@ -82,13 +90,13 @@ document.getElementById('go').addEventListener('click',function(){
  if(!FC)return;var c=FC;var REP=[];var removed=[];
  for(var i=0;i<MARKS.length;i++){
   var tag='<script>/*'+MARKS[i]+'*/';var guard=0;
-  while(c.indexOf(tag)>=0&&guard<6){
+  while(c.indexOf(tag)>=0&&guard<8){
    var s=c.indexOf(tag);var e=c.indexOf(END,s);
    if(e<0)break;
    c=c.slice(0,s)+c.slice(e+END.length);removed.push(MARKS[i]);guard++;
   }
  }
- REP.push(removed.length?('Вырезаны заплатки: '+removed.join(', ')):'Старых заплаток не было');
+ REP.push(removed.length?('Вырезаны заплатки и их таймеры: '+removed.join(', ')):'Старых заплаток не было');
  var mt=c.match(/if\(S\.sec==='measure'\)return\[\[[\s\S]*?\]\];/);
  if(mt){c=c.replace(mt[0],T_NEW);REP.push('Вкладки без Света')}else REP.push('Вкладки: Свет спрячется в живом коде');
  if(c.indexOf(A_D13)>=0){c=c.replace(A_D13,D_NEW);REP.push('Диагонали вручную')}else REP.push('Диагонали: строка не та, пропуск');
@@ -96,27 +104,29 @@ document.getElementById('go').addEventListener('click',function(){
  if(c.indexOf('data-a="roomspec"')<0&&c.indexOf(A_GQ)>=0){c=c.replace(A_GQ,B_NEW+A_GQ);REP.push('Кнопка Состав сверху')}
  var pay=document.getElementById('pay').textContent;
  var li=c.lastIndexOf('</body>');
- c=c.slice(0,li)+'<script>/*O26*/\n'+pay+'\n<\/script>\n'+c.slice(li);
- REP.push('Модуль v26: своё окно выбора профиля, не закрывается само; состав по потолку; заказы сверху');
- dl(c,FN);
+ c=c.slice(0,li)+'<script>/*O29*/\n'+pay+'\n<\/script>\n'+c.slice(li);
+ REP.push('Модуль v29: окно выбора профиля держится открытым до выбора; панель заморожена только на время выбора');
+ OUT=c;dl(c,FN);
+ document.getElementById('open').disabled=false;
  var h='<div class="ok">Файл скачан. Отчёт:</div><ul>';
  for(var k=0;k<REP.length;k++)h+='<li>'+REP[k]+'</li>';
- h+='</ul><div class="ok">Открой скачанный двойным кликом: плашка v26. Проверь профиль у стены. Подмени и залей</div>';
+ h+='</ul><div class="ok">Нажми «Открыть обновлённый файл здесь»: плашка v29, в Стенах «Изменить профили». Окно выбора не убегает. Потом подмени файл в проекте и залей</div>';
  document.getElementById('st').innerHTML=h;
 });
-window.__up26ready=1;
+window.__up29ready=1;
 </script>
 <script>
 setTimeout(function(){
- if(!window.__up26ready){var d=document.getElementById('st');if(d)d.innerHTML='<div class="err">Скрипт обновлятора не запустился. Пришли скрин окна и консоли F12</div>'}
+ if(!window.__up29ready){var d=document.getElementById('st');if(d)d.innerHTML='<div class="err">Скрипт обновлятора не запустился. Пришли скрин окна и консоли F12</div>'}
 },400);
 </script>
 <script type="text/plain" id="pay">
 (function(){
 var T=window.__T||{};
-try{document.title=document.title.replace(/\s*·\s*v\d+$/,'')+' · v26';console.log('TITAN v26')}catch(e){}
-var H=document.createElement('div');H.id='o26h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
-var LOCK=false,POP=null,WNODE=null,WSIG='',SNODE=null,SSIG='';
+window.__T29FREEZE=false;
+try{document.title=document.title.replace(/\s*·\s*v\d+$/,'')+' · v29';console.log('TITAN v29 steady-picker')}catch(e){}
+var H=document.createElement('div');H.id='o29h';H.style.display='none';(document.body||document.documentElement).appendChild(H);
+var WNODE=null,WSIG='',SNODE=null,SSIG='',LOCK=false,DLG=null,EXP='-1',PEND=false;
 function $(id){return document.getElementById(id)}
 function esc(x){try{return T.E?T.E(String(x)):String(x)}catch(e){return String(x)}}
 function icn(k){try{return T.ic?T.ic(k):''}catch(e){return ''}}
@@ -124,95 +134,104 @@ function sl(n,q){return '<div class="sl"><span class="n"><b>'+esc(n)+'</b></span
 function activeTab(){var b=document.querySelector('#pTabs .on')||document.querySelector('#mTabs .on');return b?(b.getAttribute('data-tab')||''):''}
 function bodyEl(){var w=window.innerWidth>1080;var pb=$('pBody'),mb=$('mBody');return w?(pb||mb):(mb||pb)}
 function room(){try{return T.R()}catch(e){return null}}
+function order(){try{return T.O()}catch(e){return null}}
+function queue(){if(PEND)return;PEND=true;requestAnimationFrame(function(){PEND=false;sync()})}
+function saveAll(){try{T.save()}catch(e){}try{T.all()}catch(e){}queue()}
 function profOpts(){
  var src=null,d=$('t7PDef');if(d&&d.options&&d.options.length)src=d;
  if(!src){var w=$('t7Walls');var s=w&&w.querySelector('select');if(s&&s.options.length)src=s}
- var out=[];
- if(src){for(var i=0;i<src.options.length;i++){out.push({v:src.options[i].value,t:src.options[i].textContent})}}
+ var out=[];if(src){for(var i=0;i<src.options.length;i++)out.push({v:src.options[i].value,t:src.options[i].textContent})}
  if(!out.length)out=[{v:'alu',t:'Алюминий'},{v:'pvh',t:'ПВХ'}];
  return out;
 }
-function closePop(){if(POP&&POP.parentNode)POP.parentNode.removeChild(POP);POP=null;LOCK=false}
-function openPop(anchor,list,current,onPick){
- closePop();LOCK=true;
- var r=anchor.getBoundingClientRect();
- POP=document.createElement('div');
- POP.style.cssText='position:fixed;z-index:9999;background:#0E1424;border:1px solid rgba(150,170,225,.4);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6);max-height:260px;overflow:auto;padding:6px;min-width:200px';
- var w=Math.max(200,r.width);
- var left=Math.min(Math.max(8,r.left),window.innerWidth-w-8);
- var top=r.bottom+6;
- if(top+260>window.innerHeight)top=Math.max(8,r.top-266);
- POP.style.left=left+'px';POP.style.top=top+'px';POP.style.width=w+'px';
- list.forEach(function(o){
-  var b=document.createElement('button');
-  b.textContent=o.t;
-  b.style.cssText='display:block;width:100%;text-align:left;padding:8px 10px;margin:2px 0;border-radius:7px;border:1px solid '+(o.v===current?'#35E0FF':'transparent')+';background:'+(o.v===current?'rgba(53,224,255,.14)':'transparent')+';color:#EAEEFA;font:600 12px Manrope,sans-serif;cursor:pointer';
-  b.addEventListener('click',function(ev){ev.stopPropagation();onPick(o.v,o.t);closePop()});
-  POP.appendChild(b);
- });
- document.body.appendChild(POP);
-}
-document.addEventListener('pointerdown',function(e){if(POP&&POP.parentNode&&!POP.contains(e.target))closePop()},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()},true);
-window.addEventListener('scroll',closePop,true);
-window.addEventListener('resize',closePop);
-document.addEventListener('focusin',function(e){
- var n=e.target;
- if((WNODE&&WNODE.contains(n))||(SNODE&&SNODE.contains(n))||(POP&&POP.contains(n)))LOCK=true;
-});
-document.addEventListener('focusout',function(){setTimeout(function(){
- var a=document.activeElement;
- if((WNODE&&WNODE.contains(a))||(SNODE&&SNODE.contains(a))||(POP&&POP.contains(a)))LOCK=true;else if(!POP)LOCK=false;
-},120)});
-function badge(){try{if($('o26badge'))return;var t=$('top');if(!t)return;var b=document.createElement('span');b.id='o26badge';b.textContent='v26';b.style.cssText='margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#3DDC97,#2BB3A3);color:#04140E;font:800 10px Manrope,sans-serif';t.appendChild(b)}catch(e){}}
+function profName(v){var l=profOpts();for(var i=0;i<l.length;i++){if(l[i].v===v)return l[i].t}return v||'—'}
+function curProf(r,i){if(i===null)return r.profDef||profOpts()[0].v;return (r.wallProf&&r.wallProf[i]!=null)?r.wallProf[i]:(r.profDef||profOpts()[0].v)}
+function badge(){try{if($('o29badge'))return;var t=$('top');if(!t)return;var b=document.createElement('span');b.id='o29badge';b.textContent='v29';b.style.cssText='margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#3DDC97,#2BB3A3);color:#04140E;font:800 10px Manrope,sans-serif';t.appendChild(b)}catch(e){}}
 function ordersBar(){try{var host=document.querySelector('#ctr .r2');if(!host)return;var s=$('ordSel');
  if(!s){s=document.createElement('select');s.id='ordSel';s.style.cssText='flex:0 1 170px;min-width:96px;max-width:230px';
   var btn=document.createElement('button');btn.className='b x';btn.setAttribute('data-a','orders');btn.textContent='Заказы';
   host.insertBefore(btn,host.firstChild);host.insertBefore(s,btn);
   s.addEventListener('change',function(){try{var id=this.value;var o=null;(T.S.orders||[]).forEach(function(x){if(x.id===id)o=x});if(!o)return;
    T.S.ao=id;T.S.ar=(o.rooms[0]||{}).id||null;T.S.sel=null;T.S.sv=null;T.S.armed=null;T.S.draft=null;T.S.tool='select';T.S.hist=[];T.S.fut=[];T.S.DT={};T.S.sw=null;T.S.creating=false;
-   try{T.closeP('shOrd')}catch(e){}T.save();T.all()}catch(e){}})}
+   try{T.closeP('shOrd')}catch(e){}T.save();T.all();queue()}catch(e){}})}
  var sig=JSON.stringify([(T.S.orders||[]).map(function(o){return o.id}),T.S.ao||'']);
  if(s.getAttribute('data-sig')!==sig){s.setAttribute('data-sig',sig);var h='';(T.S.orders||[]).forEach(function(o){h+='<option value="'+o.id+'"'+(o.id===T.S.ao?' selected':'')+'>'+esc(o.num)+' · '+esc(o.client)+'</option>'});s.innerHTML=h||'<option value="">Заказы пусты</option>'}
 }catch(e){}}
 function topBtn(){try{var host=document.querySelector('#ctr .r2');if(!host)return;var b=host.querySelector('[data-a="roomspec"]');
  if(!b){b=document.createElement('button');b.className='b x';b.setAttribute('data-a','roomspec');b.innerHTML=icn('bx')+'Состав';host.appendChild(b)}
  var ref=host.querySelector('#views');if(ref&&b.previousSibling!==ref)host.insertBefore(b,ref.nextSibling)}catch(e){}}
-function saveAll(){try{T.save()}catch(e){}try{T.all()}catch(e){}}
-function wallsBuild(r){
- var list=profOpts();
- var node=document.createElement('div');
- node.className='bk';node.id='o26prof';node.style.cssText='--k:var(--am)';
- var h='<h5>'+icn('ru')+'Профиль по каждой стене</h5>';
- h+='<div class="fl"><label>По умолчанию</label><button class="b x" id="o26def" style="width:100%;justify-content:space-between"></button></div>';
- var L='ABCDEFGH';
+function section(title,w,cur,list){
+ var key=String(w);var open=(EXP===key);
+ var h='<div style="border:1px solid rgba(150,170,225,.25);border-radius:10px;margin-bottom:8px;overflow:hidden">';
+ h+='<button data-o29head="'+key+'" style="display:flex;width:100%;align-items:center;gap:8px;padding:11px 10px;background:transparent;border:0;color:#EAEEFA;font:700 12px Manrope,sans-serif;cursor:pointer"><span style="flex:1;text-align:left">'+esc(title)+'</span><span style="color:#35E0FF">'+esc(profName(cur))+'</span><span style="color:#93A0C4">'+(open?'▴':'▾')+'</span></button>';
+ if(open){h+='<div style="padding:8px;border-top:1px solid rgba(150,170,225,.2)">';
+  for(var i=0;i<list.length;i++){var on=list[i].v===cur;
+   h+='<button data-o29pick="'+esc(list[i].v)+'" data-o29w="'+key+'" style="display:block;width:100%;text-align:left;padding:10px;margin:4px 0;border-radius:8px;border:1px solid '+(on?'#35E0FF':'rgba(150,170,225,.25)')+';background:'+(on?'rgba(53,224,255,.14)':'transparent')+';color:#EAEEFA;font:600 12px Manrope,sans-serif;cursor:pointer">'+esc(list[i].t)+(on?' ✓':'')+'</button>'}
+  h+='</div>'}
+ h+='</div>';return h;
+}
+function renderDlg(){
+ var r=room();if(!r||!DLG)return;var card=$('o29card');if(!card)return;
+ var list=profOpts();var L='ABCDEFGH';
+ var h='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><b style="font:800 14px Manrope,sans-serif;color:#EAEEFA;flex:1">Профили стен · '+esc(r.name)+'</b><button class="b x" id="o29x">✕ Закрыть</button></div>';
+ h+=section('По умолчанию','def',curProf(r,null),list);
  for(var i=0;i<r.pts.length;i++){
   var a=r.pts[i],b=r.pts[(i+1)%r.pts.length];var len=Math.hypot(b.x-a.x,b.y-a.y);
-  h+='<div class="dg"><span class="n">'+L[i]+'–'+L[(i+1)%r.pts.length]+'</span><button class="b x" data-o26w="'+i+'" style="flex:1;justify-content:space-between"></button><span class="d">'+len.toFixed(2)+' м</span></div>';
+  h+=section(L[i]+'–'+L[(i+1)%r.pts.length]+' · '+len.toFixed(2)+' м',i,curProf(r,i),list);
  }
- h+='<div class="nt" style="margin:6px 0 0">'+icn('no')+'<div>Нажми на профиль — откроется список. Выбор сохраняется сразу.</div></div>';
- node.innerHTML=h;
- function label(btn,val){var t=val;for(var k=0;k<list.length;k++){if(list[k].v===val){t=list[k].t;break}}btn.innerHTML='<span>'+esc(t||'—')+'</span><span style="color:#93A0C4">▾</span>'}
- var def=node.querySelector('#o26def');
- function defVal(){var rr=room();return (rr&&rr.profDef)||list[0].v}
- label(def,defVal());
- def.addEventListener('click',function(){openPop(def,list,defVal(),function(v){var rr=room();if(!rr)return;rr.profDef=v;label(def,v);saveAll()})});
- var bs=node.querySelectorAll('button[data-o26w]');
- for(var k=0;k<bs.length;k++){(function(btn){
-  var idx=parseInt(btn.getAttribute('data-o26w'),10);
-  function cur(){var rr=room();return (rr&&rr.wallProf&&rr.wallProf[idx]!=null)?rr.wallProf[idx]:defVal()}
-  label(btn,cur());
-  btn.addEventListener('click',function(){openPop(btn,list,cur(),function(v){var rr=room();if(!rr)return;rr.wallProf=rr.wallProf||{};rr.wallProf[idx]=v;label(btn,v);saveAll()})});
- })(bs[k])}
- return node;
+ h+='<div class="nt g" style="margin:4px 0 0">'+icn('no')+'<div>Окно держится открытым, пока ты не выберешь профиль или не нажмёшь Закрыть. Выбор сохраняется сразу, окно остаётся — можно пройти все стены.</div></div>';
+ card.innerHTML=h;
+ card.querySelector('#o29x').addEventListener('click',closeDlg);
+ var heads=card.querySelectorAll('[data-o29head]');
+ for(var k=0;k<heads.length;k++){(function(hd){
+  hd.addEventListener('click',function(){var key=this.getAttribute('data-o29head');EXP=(EXP===key)?'-1':key;renderDlg()});
+ })(heads[k])}
+ var picks=card.querySelectorAll('[data-o29pick]');
+ for(var m=0;m<picks.length;m++){(function(pk){
+  pk.addEventListener('click',function(){
+   var w=this.getAttribute('data-o29w');var v=this.getAttribute('data-o29pick');var rr=room();if(!rr)return;
+   if(w==='def'){rr.profDef=v}else{rr.wallProf=rr.wallProf||{};rr.wallProf[parseInt(w,10)]=v}
+   WSIG='';try{T.save()}catch(e){}
+   renderDlg();
+  });
+ })(picks[m])}
 }
-function wallsTick(B,r){
+function openDlg(){
+ closeDlg();EXP='-1';window.__T29FREEZE=true;
+ DLG=document.createElement('dialog');DLG.id='o29dlg';
+ DLG.style.cssText='border:1px solid rgba(150,170,225,.4);border-radius:14px;background:#0E1424;color:#EAEEFA;padding:0;max-width:520px;width:calc(100vw - 28px);max-height:86vh;overflow:hidden';
+ var card=document.createElement('div');card.id='o29card';
+ card.style.cssText='padding:14px;max-height:86vh;overflow:auto';
+ DLG.appendChild(card);
+ document.body.appendChild(DLG);
+ DLG.addEventListener('cancel',function(e){e.preventDefault();closeDlg()});
+ DLG.addEventListener('click',function(e){if(e.target===DLG)closeDlg()});
+ if(typeof DLG.showModal==='function'){DLG.showModal()}else{DLG.setAttribute('open','');DLG.style.position='fixed';DLG.style.inset='0';DLG.style.margin='auto';DLG.style.zIndex='9999'}
+ renderDlg();
+}
+function closeDlg(){
+ if(DLG){try{if(typeof DLG.close==='function'&&DLG.open)DLG.close()}catch(e){}if(DLG.parentNode)DLG.parentNode.removeChild(DLG);DLG=null}
+ window.__T29FREEZE=false;WSIG='';queue();
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&DLG){e.preventDefault();closeDlg()}},true);
+function wallsSummary(B,r){
  var sig=JSON.stringify([r.profDef||'',r.wallProf||{},r.pts.map(function(p){return [p.x,p.y]})]);
- if(!WNODE||WSIG!==sig){if(LOCK&&WNODE){/* не пересобираем при открытом списке */}else{WNODE=wallsBuild(r);WSIG=sig}}
+ if(!WNODE||WSIG!==sig){
+  WNODE=document.createElement('div');WNODE.className='bk';WNODE.id='o29prof';WNODE.style.cssText='--k:var(--am)';WSIG=sig;
+  var L='ABCDEFGH';var h='<h5>'+icn('ru')+'Профиль по каждой стене</h5>';
+  for(var i=0;i<r.pts.length;i++){
+   var a=r.pts[i],b=r.pts[(i+1)%r.pts.length];var len=Math.hypot(b.x-a.x,b.y-a.y);
+   h+='<div class="sl"><span class="n"><b>'+L[i]+'–'+L[(i+1)%r.pts.length]+'</b>'+esc(profName(curProf(r,i)))+'</span><span class="q">'+len.toFixed(2)+' м</span></div>';
+  }
+  h+='<button class="b x c" id="o29open" style="width:100%;margin-top:6px">'+icn('ly')+'Изменить профили</button>';
+  h+='<div class="nt" style="margin:6px 0 0">'+icn('no')+'<div>Окно выбора не закрывается само: держится до выбора или кнопки Закрыть.</div></div>';
+  WNODE.innerHTML=h;
+  WNODE.querySelector('#o29open').addEventListener('click',openDlg);
+ }
  if(WNODE&&WNODE.parentNode!==B)B.appendChild(WNODE);
 }
 function specBuild(r,o){
- var node=document.createElement('div');node.id='o26spec';
+ var node=document.createElement('div');node.id='o29spec';
  var h='<div class="bk" style="--k:var(--cy)"><h5>'+icn('ru')+'Состав потолка · '+esc(r.name)+'</h5>';
  try{if(r.pts&&r.pts.length>=3&&r.closed!==false){var A=0,P=0;
   try{var cc=T.cut(o,r);A=cc?cc.A:T.area(r)}catch(e){try{A=T.area(r)}catch(e2){}}
@@ -233,21 +252,26 @@ function specBuild(r,o){
  h+='</div><div class="bk" style="--k:var(--gr)"><h5>'+icn('pl')+'Из каталога вручную</h5>';
  try{var cat=r.cat||[];if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
   cat.forEach(function(x){var live=null;try{(T.S.price||[]).forEach(function(pp){if(pp.id===x.pid)live=pp})}catch(err){}
-   h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-o26q="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'})}catch(e){}
+   h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-o29q="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'})}catch(e){}
  h+='</div><div class="nt g" style="margin:7px 0 0">'+icn('no')+'<div>Состав только выбранного потолка. Весь заказ — кнопка Состав сверху у Свет и 3D.</div></div>';
  node.innerHTML=h;
- var ins=node.querySelectorAll('input[data-o26q]');
+ var ins=node.querySelectorAll('input[data-o29q]');
  for(var i=0;i<ins.length;i++){(function(inp){
-  inp.addEventListener('change',function(){var id=this.getAttribute('data-o26q');var rr=room();if(!rr||!rr.cat)return;var it=null;rr.cat.forEach(function(x){if(x.id===id)it=x});if(it){it.qty=parseFloat(this.value)||0;saveAll()}});
+  function commit(){var id=inp.getAttribute('data-o29q');var rr=room();if(!rr||!rr.cat)return;var it=null;rr.cat.forEach(function(x){if(x.id===id)it=x});if(it){it.qty=parseFloat(inp.value)||0;saveAll()}}
+  inp.addEventListener('change',commit);
+  inp.addEventListener('blur',commit);
  })(ins[i])}
  return node;
 }
 function specTick(B,r,o){
  var sig=JSON.stringify([r.id,r.name,r.h,(r.els||[]).length,(r.cat||[]).map(function(x){return [x.id,x.qty]}),r.pts?r.pts.length:0,o&&o.q?o.q.v:'']);
- if(!SNODE||SSIG!==sig){if(LOCK&&SNODE){}else{SNODE=specBuild(r,o);SSIG=sig}}
+ if(!SNODE||SSIG!==sig){if(!(LOCK&&SNODE)){SNODE=specBuild(r,o);SSIG=sig}}
  if(SNODE&&SNODE.parentNode!==B)B.appendChild(SNODE);
 }
-function tick(){try{
+document.addEventListener('focusin',function(e){var n=e.target;if(SNODE&&SNODE.contains(n))LOCK=true});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(SNODE&&SNODE.contains(a))LOCK=true;else LOCK=false},120)});
+function sync(){try{
+ if(window.__T29FREEZE)return;
  badge();
  var side=$('side');if(side)side.style.display='none';
  ordersBar();topBtn();
@@ -255,18 +279,21 @@ function tick(){try{
  var f=$('t7Film');
  if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}else if(f.parentNode!==H){H.appendChild(f);f.style.display='none'}}
  var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');
- for(var i=0;i<lb.length;i++)lb[i].style.display='none';
- var r=room(),o=null;try{o=T.O()}catch(e){}
+ for(var i=0;i<lb.length;i++){if(lb[i].style.display!=='none')lb[i].style.display='none'}
+ var r=room(),o=order();
  var p=$('t7Prof');
- if(t==='walls'||B.querySelector('input[data-wl]')){if(r)wallsTick(B,r);if(p&&WNODE&&WNODE.parentNode===B){p.style.display='none';p.style.visibility='hidden'}else if(p){p.style.display='';p.style.visibility=''}}
- else if(p){p.style.display='';p.style.visibility=''}
- if(t==='spec'&&r){if(B.firstChild!==SNODE){B.innerHTML='';}specTick(B,r,o)}
+ if(t==='walls'||B.querySelector('input[data-wl]')){
+  if(r)wallsSummary(B,r);
+  if(p){if(WNODE&&WNODE.parentNode===B){if(p.style.display!=='none'){p.style.display='none';p.style.visibility='hidden'}}else if(p.style.display==='none'){p.style.display='';p.style.visibility=''}}
+ }else if(p&&p.style.display==='none'){p.style.display='';p.style.visibility=''}
+ if(t==='spec'&&r)specTick(B,r,o);
 }catch(e){}}
-setInterval(tick,700);
-try{var ob=new MutationObserver(function(){tick()});
- ['pBody','mBody','pTabs','mTabs'].forEach(function(id){var el=$(id);if(el)ob.observe(el,{childList:true})})}catch(e){}
-window.addEventListener('resize',function(){closePop();tick()});
-tick();setTimeout(tick,400);setTimeout(tick,1500);
+try{
+ var ob=new MutationObserver(function(){queue()});
+ ['pTabs','mTabs'].forEach(function(id){var el=$(id);if(el)ob.observe(el,{childList:true})});
+}catch(e){}
+window.addEventListener('resize',queue);
+sync();setTimeout(sync,300);setTimeout(sync,1200);
 })();
 </script>
 </body>
