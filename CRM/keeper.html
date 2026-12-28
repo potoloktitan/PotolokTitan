@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТИТАН · Пульт файла</title>
+<style>
+:root{
+ --bg:#05080F;--s1:#0B1120;--s2:#0E1424;--s3:#141C31;--line:rgba(150,170,225,.22);
+ --tx:#EAEEFA;--mu:#93A0C4;--cy:#35E0FF;--bl:#4C7DFF;--gr:#3DDC97;--am:#FFB03A;--rd:#FF5C6E;--vi:#A78BFA;--mg:#FF6FD8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+ background:
+  radial-gradient(1100px 620px at 12% -10%,rgba(76,125,255,.20),transparent 60%),
+  radial-gradient(900px 520px at 92% 0%,rgba(53,224,255,.16),transparent 62%),
+  radial-gradient(760px 520px at 70% 110%,rgba(167,139,250,.14),transparent 60%),
+  var(--bg);
+ color:var(--tx);font:14px/1.55 Manrope,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;
+}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>")}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 80px;position:relative;z-index:1}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0A0F1C;border-radius:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--bl),var(--cy));border-radius:9px;border:2px solid #0A0F1C}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cy),var(--gr))}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;animation:rise .5s ease both}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+ background:linear-gradient(140deg,var(--bl),var(--cy) 55%,var(--gr));color:#04121E;font:900 19px Manrope,sans-serif;
+ box-shadow:0 12px 34px rgba(53,224,255,.30)}
+h1{margin:0;font:900 25px/1.15 Manrope,sans-serif;letter-spacing:-.4px}
+h1 span{background:linear-gradient(92deg,var(--cy),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font:600 12.5px Manrope,sans-serif;margin-top:3px}
+.chip{margin-left:auto;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(20,28,49,.7);
+ color:var(--mu);font:800 11px Manrope,sans-serif;letter-spacing:.4px;transition:.2s}
+.chip.ok{color:var(--gr);border-color:rgba(61,220,151,.45)}
+.chip.bad{color:var(--rd);border-color:rgba(255,92,110,.45)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px;margin-bottom:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(160deg,rgba(20,28,49,.9),rgba(11,17,32,.94));position:relative;overflow:hidden;animation:rise .5s ease both}
+.tile:after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,var(--cy))}
+.tile .v{font:900 24px/1.1 Manrope,sans-serif;color:var(--k,var(--cy));margin-bottom:5px;word-break:break-word}
+.tile .l{color:var(--mu);font:800 10.5px Manrope,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.tile .h{color:var(--tx);font:600 11.5px Manrope,sans-serif;margin-top:6px;opacity:.85}
+.card{background:linear-gradient(180deg,rgba(20,28,49,.86),rgba(11,17,32,.92));border:1px solid var(--line);
+ border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 18px 44px rgba(0,0,0,.42);animation:rise .55s ease both}
+.card h2{margin:0 0 4px;font:900 16px Manrope,sans-serif;display:flex;align-items:center;gap:9px}
+.card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--k,var(--cy));box-shadow:0 0 12px var(--k,var(--cy))}
+.card .desc{color:var(--mu);font:600 12px Manrope,sans-serif;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:11px;padding:11px 18px;font:800 13px Manrope,sans-serif;cursor:pointer;transition:.15s;color:#04121E;
+ background:linear-gradient(135deg,var(--cy),var(--bl));box-shadow:0 10px 26px rgba(76,125,255,.28)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:rgba(20,28,49,.9);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.green{background:linear-gradient(135deg,var(--gr),#2BB3A3);color:#04140E}
+.btn.amber{background:linear-gradient(135deg,var(--am),#FF8A5C);color:#231407}
+.btn.violet{background:linear-gradient(135deg,var(--vi),var(--mg));color:#160A22}
+input[type=text],select{background:#0A0F1C;border:1px solid var(--line);border-radius:10px;color:var(--tx);
+ padding:10px 12px;font:700 12.5px Manrope,sans-serif;outline:none;transition:.15s}
+input[type=text]:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(53,224,255,.15)}
+input[type=text]{flex:1 1 220px;min-width:160px}
+label.tg{display:inline-flex;align-items:center;gap:7px;font:700 12px Manrope,sans-serif;color:var(--mu);cursor:pointer}
+label.tg input{accent-color:var(--gr);width:16px;height:16px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kv .it{padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(10,15,28,.7);font:700 11.5px Manrope,sans-serif;color:var(--mu)}
+.kv .it b{color:var(--tx)}
+.tag{display:inline-block;padding:3px 9px;border-radius:8px;font:800 10.5px Manrope,sans-serif;margin:3px 4px 3px 0;border:1px solid}
+.tag.p{color:var(--am);border-color:rgba(255,176,58,.45);background:rgba(255,176,58,.12)}
+.tag.g{color:var(--gr);border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.12)}
+.tag.c{color:var(--cy);border-color:rgba(53,224,255,.45);background:rgba(53,224,255,.12)}
+.tag.r{color:var(--rd);border-color:rgba(255,92,110,.45);background:rgba(255,92,110,.12)}
+.note{color:var(--mu);font:600 12px Manrope,sans-serif;margin-top:10px}
+.li{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:rgba(20,28,49,.55);margin-bottom:7px;border:1px solid rgba(150,170,225,.13)}
+.li .ic{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:900 11px Manrope,sans-serif;color:#04121E}
+.li.ok .ic{background:var(--gr)}.li.warn .ic{background:var(--am)}.li.bad .ic{background:var(--rd)}.li.info .ic{background:var(--cy)}
+.li .tt{font:800 12.5px Manrope,sans-serif}
+.li .dd{color:var(--mu);font:600 11.5px Manrope,sans-serif;margin-top:2px}
+pre.pass{background:#070C16;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:340px;
+ color:#BFD3FF;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:10px 0 0}
+details.help{border:1px solid var(--line);border-radius:12px;background:rgba(10,15,28,.6);margin-top:10px}
+details.help summary{cursor:pointer;padding:11px 13px;font:800 12.5px Manrope,sans-serif;color:var(--am);list-style:none}
+details.help summary::-webkit-details-marker{display:none}
+details.help .in{padding:0 13px 13px;color:var(--mu);font:600 12px Manrope,sans-serif}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+ background:linear-gradient(135deg,var(--gr),#2BB3A3);color:#04140E;padding:12px 20px;border-radius:12px;font:900 13px Manrope,sans-serif;
+ box-shadow:0 16px 40px rgba(0,0,0,.5);transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:linear-gradient(135deg,var(--rd),#C2334A);color:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){h1{font-size:21px}.chip{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="logo">Т</div>
+  <div>
+   <h1>ТИТАН · <span>Пульт файла</span></h1>
+   <div class="sub">Один источник правды: берёт свежий v19reload.html с сайта без кэша и открывает именно его. Копии из Загрузок больше не путаются.</div>
+  </div>
+  <div class="chip" id="state">ожидание</div>
+ </header>
+
+ <div class="tiles">
+  <div class="tile" style="--k:var(--cy)"><div class="v" id="tSiteVer">—</div><div class="l">версия на сайте</div><div class="h" id="tSiteMarks">метки не прочитаны</div></div>
+  <div class="tile" style="--k:var(--vi)"><div class="v" id="tLocVer">—</div><div class="l">локальная копия</div><div class="h" id="tLocMarks">файл не выбран</div></div>
+  <div class="tile" style="--k:var(--gr)"><div class="v" id="tMatch">—</div><div class="l">совпадение</div><div class="h" id="tMatchHint">проверь сайт и выбери копию</div></div>
+  <div class="tile" style="--k:var(--am)"><div class="v" id="tTime">—</div><div class="l">последняя проверка</div><div class="h" id="tAuto">автопроверка выключена</div></div>
+ </div>
+
+ <div class="card" style="--k:var(--cy)">
+  <h2><span class="dot"></span>Файл на сайте</h2>
+  <div class="desc">Пульт лежит рядом с CRM на GitHub Pages. Путь к файлу замера — относительный. «Открыть свежую» всегда берёт файл с сервера заново, минуя кэш браузера.</div>
+  <div class="row">
+   <input type="text" id="path" value="v19reload.html" spellcheck="false">
+   <button class="btn ghost" id="check">Проверить сайт</button>
+   <button class="btn green" id="openSite">Открыть свежую программу</button>
+   <button class="btn ghost" id="dlSite">Скачать копию с сайта</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <label class="tg"><input type="checkbox" id="auto">Автопроверка</label>
+   <select id="period"><option value="30">каждые 30 сек</option><option value="60" selected>каждые 60 сек</option><option value="120">каждые 2 мин</option></select>
+   <button class="btn ghost" id="resetPath">Сбросить путь</button>
+  </div>
+  <div class="kv" id="siteKv"></div>
+  <div id="siteTags"></div>
+  <div class="note" id="siteNote">Если Пульт открыт как локальный файл, чтение сайта браузер запретит. Залей keeper.html на GitHub Pages рядом с v19reload.html и открой по ссылке — тогда всё работает.</div>
+ </div>
+
+ <div class="card" style="--k:var(--vi)">
+  <h2><span class="dot"></span>Локальная копия</h2>
+  <div class="desc">Выбери файл, который скачал обновлятор. Пульт покажет его версию и метки и сравнит с сайтом — сразу видно, дошли ли правки.</div>
+  <div class="row">
+   <button class="btn violet" id="pickLocal">Выбрать локальный файл</button>
+   <input type="file" id="fileLocal" accept=".html,.htm" style="display:none">
+   <button class="btn ghost" id="openLocal" disabled>Открыть локальную копию</button>
+   <button class="btn ghost" id="dlLocal" disabled>Скачать её же</button>
+   <button class="btn ghost" id="clearLocal" disabled>Убрать</button>
+  </div>
+  <div class="kv" id="locKv"></div>
+  <div id="locTags"></div>
+  <div id="cmp"></div>
+ </div>
+
+ <div class="card" style="--k:var(--am)">
+  <h2><span class="dot"></span>Журнал проверок</h2>
+  <div class="desc">Последние события: что читалось, какие метки найдены. Хранится в этом браузере.</div>
+  <div id="log"></div>
+ </div>
+
+ <div class="card" style="--k:var(--gr)">
+  <h2><span class="dot"></span>Правило одного файла и справка</h2>
+  <div class="li ok"><div class="ic">1</div><div><div class="tt">Работай только через Пульт</div><div class="dd">Кнопка «Открыть свежую программу» всегда показывает актуальный файл с сайта. Старые вкладки и копии из Загрузок закрой.</div></div></div>
+  <div class="li ok"><div class="ic">2</div><div><div class="tt">Обновление: скачал → залил → открыл через Пульт</div><div class="dd">Обновлятор отдаёт файл. Залей его на GitHub поверх v19reload.html. В Пульте нажми «Проверить сайт» — увидишь новую метку. Потом «Открыть свежую».</div></div></div>
+  <div class="li ok"><div class="ic">3</div><div><div class="tt">Плашка версии — контрольная точка</div><div class="dd">В верхней строке программы должна быть плашка той версии, которую ждёшь. Нет плашки или старая — открыт не тот файл, Пульт это покажет.</div></div></div>
+  <details class="help">
+   <summary>Что за окно «Точка выбрана. Коснись любого места чертежа…» при построении карниза?</summary>
+   <div class="in">Это штатная подсказка базовой программы, не ошибка и не заплатка. В режиме построения линии/карниза тап по стене выбирает опорную точку и предлагает вести направление. Кнопка «Отмена» выходит из подсказки. Чтобы строить карниз без неё, ставь точки внутри полотна, а не по стене. Менять это поведение базы рискованно — оно связано с построением геометрии.</div>
+  </details>
+  <details class="help">
+   <summary>Почему раньше «ничего не менялось»?</summary>
+   <div class="in">Браузер плодил копии с именами вроде v19reload1 (1) (2).html, и открывалась старая копия без новых правок. Аудит это подтвердил: в открытой копии была только метка O35, когда более новые шаги уже существовали. Пульт убирает эту причину: он всегда читает файл с сервера заново.</div>
+  </details>
+ </div>
+
+ <div class="card" style="--k:var(--mg)">
+  <h2><span class="dot"></span>Паспорт для новой ветки чата</h2>
+  <div class="desc">Готовый текст: скопируй и вставь первым сообщением в новую ветку. Контекст, состояние и задачи сохранены.</div>
+  <div class="row">
+   <button class="btn amber" id="copyPass">Скопировать паспорт</button>
+   <button class="btn ghost" id="dlPass">Скачать паспорт .txt</button>
+  </div>
+  <pre class="pass" id="pass"></pre>
+ </div>
+</div>
+<div class="toast" id="toast">Готово</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var siteText='',siteInfo=null,locText='',locInfo=null,autoTimer=null,lastCheck=null;
+var PATH_KEY='titan.keeper.path',LOG_KEY='titan.keeper.log';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(t,bad){var el=$('toast');el.textContent=t;el.className='toast on'+(bad?' bad':'');setTimeout(function(){el.className='toast'},1800)}
+function kb(n){return (n/1024).toFixed(1)+' КБ'}
+function marks(c){var m,out=[],re=/\/\*(O\d+)\*\//g;while((m=re.exec(c))){if(out.indexOf(m[1])<0)out.push(m[1])}
+ out.sort(function(a,b){return parseInt(a.slice(1))-parseInt(b.slice(1))});return out}
+function verOf(c){
+ var t=c.match(/id="o(\d+)tag"[^>]*>([^<]*)</);if(t)return 'v'+t[1];
+ var b=c.match(/·\s*v(\d+)/);if(b)return 'v'+b[1];
+ var m=marks(c);return m.length?('O'+m[m.length-1].slice(1)):'база';
+}
+function info(c,name,size){return {name:name,size:size,marks:marks(c),ver:verOf(c),
+ diag:c.indexOf('data-di="')>=0,spec:c.indexOf('data-a="roomspec"')>=0,
+ tabs5:c.indexOf("['spec','Состав']")>=0,bridges:['T7','T2','T'].filter(function(k){return c.indexOf('window.__'+k+'ready')>=0})}}
+function tagsHTML(i){
+ if(!i)return '';
+ var h='<span class="tag c">'+esc(i.ver)+'</span>';
+ i.marks.forEach(function(m){h+='<span class="tag p">'+m+'</span>'});
+ h+='<span class="tag '+(i.diag?'g':'r')+'">диагонали '+(i.diag?'вручную':'не вручную')+'</span>';
+ h+='<span class="tag '+(i.spec?'g':'r')+'">Состав сверху '+(i.spec?'есть':'нет')+'</span>';
+ h+='<span class="tag '+(i.tabs5?'g':'r')+'">вкладки '+(i.tabs5?'без Света':'со Светом')+'</span>';
+ h+='<span class="tag c">мосты '+(i.bridges.join('/')||'нет')+'</span>';
+ return h;
+}
+function kvHTML(i){
+ if(!i)return '';
+ return '<div class="it">имя <b>'+esc(i.name)+'</b></div><div class="it">размер <b>'+kb(i.size)+'</b></div><div class="it">заплаток <b>'+i.marks.length+'</b></div>';
+}
+function logAdd(src,i){
+ var log=[];try{log=JSON.parse(localStorage.getItem(LOG_KEY)||'[]')}catch(e){}
+ log.unshift({ts:Date.now(),src:src,name:i.name,ver:i.ver,marks:i.marks.join(',')});
+ log=log.slice(0,8);
+ try{localStorage.setItem(LOG_KEY,JSON.stringify(log))}catch(e){}
+ renderLog();
+}
+function renderLog(){
+ var log=[];try{log=JSON.parse(localStorage.getItem(LOG_KEY)||'[]')}catch(e){}
+ if(!log.length){$('log').innerHTML='<div class="note">Пока пусто.</div>';return}
+ var h='';log.forEach(function(r){
+  h+='<div class="li info"><div class="ic">•</div><div><div class="tt">'+esc(r.src)+' · '+esc(r.name)+' · '+esc(r.ver)+'</div><div class="dd">'+new Date(r.ts).toLocaleString('ru-RU')+(r.marks?' · метки '+esc(r.marks):' · без заплаток')+'</div></div></div>';
+ });
+ $('log').innerHTML=h;
+}
+function paint(){
+ $('tSiteVer').textContent=siteInfo?siteInfo.ver:'—';
+ $('tSiteMarks').textContent=siteInfo?(siteInfo.marks.length?('метки '+siteInfo.marks.join(', ')):'без заплаток'):'метки не прочитаны';
+ $('tLocVer').textContent=locInfo?locInfo.ver:'—';
+ $('tLocMarks').textContent=locInfo?(locInfo.marks.length?('метки '+locInfo.marks.join(', ')):'без заплаток'):'файл не выбран';
+ if(siteInfo&&locInfo){
+  var same=(siteText===locText);
+  $('tMatch').textContent=same?'совпало':'разные';
+  $('tMatch').parentNode.style.setProperty('--k',same?'var(--gr)':'var(--rd)');
+  $('tMatchHint').textContent=same?'открытая копия = сайт':'на сайте '+siteInfo.ver+', локально '+locInfo.ver;
+ }else{$('tMatch').textContent='—';$('tMatchHint').textContent='проверь сайт и выбери копию'}
+ $('tTime').textContent=lastCheck?new Date(lastCheck).toLocaleTimeString('ru-RU'):'—';
+ $('siteKv').innerHTML=kvHTML(siteInfo);
+ $('siteTags').innerHTML=tagsHTML(siteInfo);
+ $('locKv').innerHTML=kvHTML(locInfo);
+ $('locTags').innerHTML=tagsHTML(locInfo);
+ var cmp='';
+ if(siteInfo&&locInfo){
+  var onlyS=siteInfo.marks.filter(function(m){return locInfo.marks.indexOf(m)<0});
+  var onlyL=locInfo.marks.filter(function(m){return siteInfo.marks.indexOf(m)<0});
+  cmp+='<div class="li '+(onlyS.length?'warn':'ok')+'"><div class="ic">'+(onlyS.length?'!':'✓')+'</div><div><div class="tt">Только на сайте: '+(onlyS.join(', ')||'нет')+'</div><div class="dd">'+(onlyS.length?'локальная копия старее — залей скачанный файл на сайт или открой свежую через Пульт':'правки совпадают')+'</div></div></div>';
+  cmp+='<div class="li '+(onlyL.length?'warn':'ok')+'"><div class="ic">'+(onlyL.length?'!':'✓')+'</div><div><div class="tt">Только локально: '+(onlyL.join(', ')||'нет')+'</div><div class="dd">'+(onlyL.length?'эти правки ещё не залиты на сайт':'всё залито')+'</div></div></div>';
+ }
+ $('cmp').innerHTML=cmp;
+ var st=$('state');
+ if(siteInfo&&locInfo&&siteText===locText){st.textContent='сайт и копия совпали';st.className='chip ok'}
+ else if(siteInfo&&locInfo){st.textContent='версии разные';st.className='chip bad'}
+ else if(siteInfo){st.textContent='сайт прочитан';st.className='chip ok'}
+ else{st.textContent='ожидание';st.className='chip'}
+}
+function fetchSite(cb){
+ var p=$('path').value.trim()||'v19reload.html';
+ try{localStorage.setItem(PATH_KEY,p)}catch(e){}
+ $('state').textContent='читаю сайт…';
+ fetch(p+(p.indexOf('?')>=0?'&':'?')+'ts='+Date.now(),{cache:'no-store'})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+ .then(function(t){
+  siteText=t;siteInfo=info(t,p,t.length);lastCheck=Date.now();
+  logAdd('сайт',siteInfo);paint();
+  $('siteNote').textContent='Файл прочитан с сервера без кэша. «Открыть свежую программу» откроет именно его.';
+  if(cb)cb(true);
+ })
+ .catch(function(e){
+  $('siteNote').textContent='Не удалось прочитать сайт: '+e.message+'. Если Пульт открыт как локальный файл — залей его на GitHub Pages рядом с CRM и открой по ссылке.';
+  $('state').textContent='сайт недоступен';$('state').className='chip bad';
+  toast('Сайт не прочитан',true);if(cb)cb(false);
+ });
+}
+function openText(t){
+ if(!t){toast('Сначала прочитай файл',true);return}
+ var w=window.open('about:blank','_blank');
+ if(!w){toast('Разреши всплывающие окна для этого сайта',true);return}
+ var u=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));
+ w.location.href=u;
+ setTimeout(function(){URL.revokeObjectURL(u)},60000);
+}
+function dl(t,name){
+ var u=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));
+ var a=document.createElement('a');a.href=u;a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
+$('check').addEventListener('click',function(){fetchSite()});
+$('openSite').addEventListener('click',function(){
+ var w=window.open('about:blank','_blank');
+ if(!w){toast('Разреши всплывающие окна',true);return}
+ var p=$('path').value.trim()||'v19reload.html';
+ fetch(p+(p.indexOf('?')>=0?'&':'?')+'ts='+Date.now(),{cache:'no-store'})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+ .then(function(t){siteText=t;siteInfo=info(t,p,t.length);lastCheck=Date.now();logAdd('сайт',siteInfo);paint();
+  var u=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));w.location.href=u;setTimeout(function(){URL.revokeObjectURL(u)},60000)})
+ .catch(function(e){w.close();toast('Не прочитан: '+e.message,true)});
+});
+$('dlSite').addEventListener('click',function(){
+ if(!siteText){fetchSite(function(ok){if(ok)dl(siteText,'v19reload.html')});return}
+ dl(siteText,'v19reload.html');
+});
+$('resetPath').addEventListener('click',function(){$('path').value='v19reload.html';try{localStorage.setItem(PATH_KEY,'v19reload.html')}catch(e){};toast('Путь сброшен')});
+$('pickLocal').addEventListener('click',function(){$('fileLocal').click()});
+$('fileLocal').addEventListener('change',function(e){
+ var f=e.target.files[0];if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(ev){locText=ev.target.result;locInfo=info(locText,f.name,f.size);
+  $('openLocal').disabled=false;$('dlLocal').disabled=false;$('clearLocal').disabled=false;
+  logAdd('локально',locInfo);paint()};
+ rd.onerror=function(){toast('Файл не прочитан',true)};
+ rd.readAsText(f,'UTF-8');
+});
+$('openLocal').addEventListener('click',function(){openText(locText)});
+$('dlLocal').addEventListener('click',function(){if(locText)dl(locText,locInfo.name||'v19reload.html')});
+$('clearLocal').addEventListener('click',function(){locText='';locInfo=null;$('openLocal').disabled=true;$('dlLocal').disabled=true;$('clearLocal').disabled=true;paint()});
+function setAuto(){
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null}
+ if($('auto').checked){
+  var s=parseInt($('period').value,10)||60;
+  autoTimer=setInterval(function(){fetchSite()},s*1000);
+  $('tAuto').textContent='автопроверка каждые '+s+' сек';
+ }else{$('tAuto').textContent='автопроверка выключена'}
+}
+$('auto').addEventListener('change',setAuto);
+$('period').addEventListener('change',setAuto);
+var PASS=[
+'ПАСПОРТ ВЕТКИ · ТИТАН · ЗАМЕР v19 · продолжение',
+'',
+'ЗАКАЗЧИК',
+'Пётр, ИП Ларин Пётр Николаевич, бизнес натяжных потолков «Потолок Титан», Москва.',
+'Работает с ноутбука, с телефона редко. Не программист: объяснять просто, без терминов и простыней кода.',
+'',
+'ПРАВИЛА РАБОТЫ',
+'Код и правки только после явной команды «делай». Сначала план текстом, вопросы опросником 1/2/3.',
+'Отчёт, скрин или вопрос «почему» — отвечать текстом, не кодом.',
+'Не переспрашивать уже данные сведения. Цены и состав позиций не перепроверять.',
+'Правки программы — одним файлом-обновлятором obnovitelN.html: проверяет места вставки, при несовпадении отказывается, работает поверх установленного, ставит метку версии и плашку в интерфейсе.',
+'Тексты документов — простым текстом без markdown и таблиц с чертами.',
+'',
+'АРХИТЕКТУРА',
+'Платформа (вход по PIN, меню, общие данные) плюс отдельные блоки-файлы рядом.',
+'Прайс v20.1 — единственный источник цен. Замер v19 берёт цены из прайса.',
+'Сайт на GitHub Pages: potoloktitan.github.io. Файл замера: v19reload.html.',
+'Пульт файла keeper.html лежит рядом: читает свежий v19reload.html с сервера без кэша и открывает именно его. Работать только через Пульт, копии из Загрузок не открывать.',
+'',
+'СОСТОЯНИЕ ПО АУДИТУ 29.12.2026',
+'База цела: 16 из 16 функций, 8 из 8 наработок шагов 1–8 (BAUF, гарпун, утяжка, рулон 3.2, камера-скан, люк, наряд, КП).',
+'В рабочем файле была одна заплатка O35. Мосты T7, T2, T — три слоя, не трогать без сверки функций.',
+'Таймеров 1, наблюдателей 3, ошибок разбора 0, тегов script 4/4, body 5.',
+'Интерфейс: вкладки Полотно · Стены · Состав · Проверка · Подпись; диагонали вручную; кнопка Состав сверху; сетка две колонки; заказы сверху.',
+'Служебные функции закрыты внутри программы; снаружи доступна связка window.__T (S, R, O, panels, all, save, ic, calc, cut, per, area, td, elen, r2, E, openP, closeP и др.). panelBody, mTabs, roomSpecOpen снаружи нет.',
+'Блоки Полотно (t7Film) и Профиль стен (t7Prof) рисует мост и вешает мимо вкладок; при перерисовке панели возвращает их поверх всего.',
+'',
+'ЗАДАЧИ ВЕТКИ',
+'1. Подраздел Стены: размеры стен вручную; профиль по каждой стене вручную (по умолчанию алюминиевый); вставка по каждой стене вручную (по умолчанию белая); диагонали вручную с кнопкой применения. Списки выбора — прямо в строке, не всплывающие.',
+'2. Блок Полотно — только внутри вкладки Полотно, нигде больше не появляется.',
+'3. Вкладка Состав — только состав открытого потолка: геометрия, элементы, позиции сметы по потолку, каталог с правкой количеств. Кнопка состава всего заказа — сверху у Свет и 3D.',
+'4. В 3D: весь чертёж каждого полотна, вращение, зум, размеры стен, название элемента по тапу.',
+'5. Стабильность: без лишних таймеров и взаимных помех; консоль без красных ошибок.',
+'',
+'ПРАВИЛА СМЕТЫ (не менять)',
+'По периметру по умолчанию алюминиевый профиль 299 ₽/п.м и белая вставка 65 ₽/п.м.',
+'Полотно BAUF 205: продажа 849 ₽/м² под ключ, закуп 240 ₽/м²; площадь по факту помещения, без запаса на раскрой.',
+'Профили целыми палками; лента катушкой 5 м; рассеиватель кратно 1 м.',
+'',
+'ИЗВЕСТНОЕ ПОВЕДЕНИЕ БАЗЫ',
+'Окно «Точка выбрана. Коснись любого места чертежа…» при тапе по стене в режиме построения карниза — штатная подсказка базы, не ошибка. «Отмена» выходит. Не править заплатками.',
+'',
+'СТАРТ',
+'Спроси опросником: какая плашка версии в открытой через Пульт программе; пришли скрины вкладок Стены и Состав; есть ли красные ошибки в консоли F12.',
+'Код не писать до команды «делай».'
+].join('\n');
+$('pass').textContent=PASS;
+$('copyPass').addEventListener('click',function(){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PASS).then(function(){toast('Паспорт скопирован')},fb)}else fb();
+ function fb(){var ta=document.createElement('textarea');ta.value=PASS;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Паспорт скопирован')}catch(e){toast('Скопируй вручную',true)}ta.remove()}
+});
+$('dlPass').addEventListener('click',function(){
+ var u=URL.createObjectURL(new Blob([PASS],{type:'text/plain;charset=utf-8'}));
+ var a=document.createElement('a');a.href=u;a.download='passport-titan-vetka.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Паспорт скачан');
+});
+try{var sp=localStorage.getItem(PATH_KEY);if(sp)$('path').value=sp}catch(e){}
+renderLog();paint();
+if(location.protocol==='http:'||location.protocol==='https:'){fetchSite()}
+else{$('siteNote').textContent='Пульт открыт как локальный файл: чтение сайта браузер запретит. Залей keeper.html на GitHub Pages рядом с v19reload.html и открой по ссылке — тогда проверка и открытие свежей программы заработают.'}
+})();
+</script>
+</body>
+</html>
