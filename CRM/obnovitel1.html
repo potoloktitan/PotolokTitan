@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070C16">
+<title>ТИТАН · Обновлятор №1 · живой чертёж</title>
+<style>
+:root{
+  --bg0:#070C16;--surf:#121E33;--surf2:#182741;--surf3:#1F3050;
+  --line:#243654;--line2:#31466B;--ink:#EAF1FB;--mut:#8FA3C0;--dim:#5C7091;
+  --cyan:#2DD4EE;--blue:#4D8DFF;--amber:#FFB224;--green:#3DDC97;--red:#FF5D73;--violet:#A78BFA;--magenta:#F471B5;
+  --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --sh:0 18px 50px -18px rgba(0,0,0,.65);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg0);color:var(--ink);font-size:15px;line-height:1.5;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+*{scrollbar-width:thin;scrollbar-color:#2DD4EE55 #101A2E}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:#101A2E;border-radius:9px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(#2DD4EE88,#4D8DFF88);border-radius:9px;border:2px solid #101A2E}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(#2DD4EE,#4D8DFF)}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 90% at 50% -10%,#13233F,#0B1424 45%,#070C16 100%)}
+#bg svg{position:absolute;inset:0;width:100%;height:100%}
+.au{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;mix-blend-mode:screen}
+.a1{width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle,#123C5E,transparent 65%);animation:dr 26s ease-in-out infinite alternate}
+.a2{width:44vw;height:44vw;right:-12vw;top:8vh;background:radial-gradient(circle,#2A1E52,transparent 65%);animation:dr 34s ease-in-out infinite alternate-reverse}
+.a3{width:38vw;height:38vw;left:24vw;bottom:-20vh;background:radial-gradient(circle,#3A2A08,transparent 65%);animation:dr 40s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(6vw,4vh) scale(1.1)}}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:26px 16px calc(40px + env(safe-area-inset-bottom))}
+.hd{margin-bottom:18px;animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.mark{font-size:30px;font-weight:900;letter-spacing:9px;color:var(--ink)}
+.markline{height:3px;width:190px;margin:6px 0 14px;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--cyan),var(--blue));position:relative}
+.markline::before,.markline::after{content:"";position:absolute;top:-2px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.markline::before{left:0}.markline::after{right:0;background:var(--cyan)}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:22px;background:#2DD4EE12;border:1px solid #2DD4EE3D;color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:26px;font-weight:900;letter-spacing:.2px;margin-bottom:7px}
+.lead{color:var(--mut);font-size:14px;max-width:560px}
+.card{background:linear-gradient(160deg,var(--surf),var(--surf2));border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-bottom:13px;animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.card:nth-of-type(1){animation-delay:.05s}.card:nth-of-type(2){animation-delay:.1s}.card:nth-of-type(3){animation-delay:.15s}.card:nth-of-type(4){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.stepn{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#04121E;background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.step b{font-size:15.5px;font-weight:800}
+.step span{display:block;font-size:11.5px;color:var(--dim);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;border-radius:14px;font-size:14px;font-weight:800;border:1px solid var(--line2);background:var(--surf2);color:var(--ink);transition:.18s;min-height:48px}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-1px);border-color:#2DD4EE66}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:linear-gradient(135deg,#19B8D8,#3D7BFF);border-color:#2DD4EE88;color:#04121E;box-shadow:0 10px 26px -10px rgba(45,212,238,.55)}
+.btn-green{background:linear-gradient(135deg,#2BC98A,#7FD84C);border-color:#3DDC9788;color:#03211A;box-shadow:0 10px 26px -10px rgba(61,220,151,.5)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+.btns .btn{flex:1;min-width:190px}
+.fileline{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 12px;border-radius:12px;background:#0B1424;border:1px solid var(--line);font-size:12.5px;color:var(--mut);font-weight:600}
+.fileline b{color:var(--ink)}
+.fileline svg{width:15px;height:15px;color:var(--cyan);flex:none}
+.checks{display:flex;flex-direction:column;gap:7px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:#0B1424;border:1px solid var(--line);font-size:13px;transition:.2s}
+.chk .ic{width:21px;height:21px;flex:none;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+.chk .ic svg{width:13px;height:13px}
+.chk.ok{border-color:#3DDC9733}.chk.ok .ic{background:#3DDC971F;color:var(--green)}
+.chk.bad{border-color:#FF5D7344;background:#FF5D730D}.chk.bad .ic{background:#FF5D731F;color:var(--red)}
+.chk.wait .ic{background:#8FA3C014;color:var(--dim)}
+.chk b{display:block;font-weight:700}
+.chk small{display:block;color:var(--dim);font-size:11.5px;font-weight:600}
+.verdict{display:flex;align-items:center;gap:11px;margin-top:12px;padding:13px 14px;border-radius:14px;font-size:13.5px;font-weight:800;border:1px solid}
+.verdict svg{width:20px;height:20px;flex:none}
+.v-ok{background:#3DDC9712;border-color:#3DDC9744;color:var(--green)}
+.v-bad{background:#FF5D7312;border-color:#FF5D7344;color:var(--red)}
+.v-wait{background:#8FA3C010;border-color:#8FA3C030;color:var(--mut)}
+.whats{display:flex;flex-direction:column;gap:9px}
+.wt{display:flex;gap:11px;align-items:flex-start;font-size:13.5px}
+.wt .dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.wt b{font-weight:800}
+.wt span{color:var(--mut)}
+.note{margin-top:12px;padding:11px 13px;border-radius:12px;background:#FFB22410;border:1px solid #FFB22433;color:var(--amber);font-size:12.5px;font-weight:700}
+.foot{margin-top:16px;text-align:center;color:var(--dim);font-size:11.5px}
+.how{counter-reset:s;display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.how div{position:relative;padding-left:26px;font-size:13px;color:var(--mut)}
+.how div::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;background:#2DD4EE18;border:1px solid #2DD4EE3D;color:var(--cyan);font-size:10.5px;font-weight:900;display:grid;place-items:center}
+#toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(480px,92vw);pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#1B2B47,#152238);border:1px solid var(--line2);box-shadow:0 16px 40px -12px rgba(0,0,0,.7);font-size:13px;font-weight:700;pointer-events:auto;animation:tin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.toast.out{animation:tout .25s forwards}
+@keyframes tout{to{opacity:0;transform:translateY(10px)}}
+.toast svg{width:17px;height:17px;flex:none}
+.toast.ok svg{color:var(--green)}.toast.err svg{color:var(--red)}.toast.info svg{color:var(--cyan)}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid #2DD4EE33;border-top-color:var(--cyan);animation:sp .7s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.num{font-variant-numeric:tabular-nums}
+@media(max-width:420px){h1{font-size:22px}.btns .btn{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+  <div class="au a1"></div><div class="au a2"></div><div class="au a3"></div>
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" opacity=".45">
+    <defs><linearGradient id="l1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2DD4EE" stop-opacity="0"/><stop offset=".5" stop-color="#2DD4EE"/><stop offset="1" stop-color="#2DD4EE" stop-opacity="0"/></linearGradient>
+    <linearGradient id="l2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB224" stop-opacity="0"/><stop offset=".5" stop-color="#FFB224"/><stop offset="1" stop-color="#FFB224" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="#1B2B47" stroke-width="1"><line x1="600" y1="120" x2="-100" y2="800"/><line x1="600" y1="120" x2="240" y2="800"/><line x1="600" y1="120" x2="600" y2="800"/><line x1="600" y1="120" x2="960" y2="800"/><line x1="600" y1="120" x2="1300" y2="800"/><line x1="180" y1="330" x2="1020" y2="330"/><line x1="60" y1="470" x2="1140" y2="470"/><line x1="-60" y1="640" x2="1260" y2="640"/></g>
+    <line x1="120" y1="400" x2="1080" y2="400" stroke="url(#l1)" stroke-width="3" opacity=".8"/>
+    <line x1="200" y1="560" x2="1000" y2="560" stroke="url(#l2)" stroke-width="2.5" opacity=".6"/>
+  </svg>
+</div>
+<div id="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hd">
+    <div class="mark">ТИТАН</div>
+    <div class="markline"></div>
+    <div class="badge">Обновлятор №1 · блок монтажников</div>
+    <h1>Живой чертёж полотна</h1>
+    <p class="lead">Чертёж в наряде монтажника станет рабочим: приблизить, подвигать пальцем, тапнуть по элементу — название, размер и отступы от стен. Поворота нет, шов не рисуем — как договорились.</p>
+  </header>
+
+  <section class="card">
+    <div class="step"><div class="stepn">1</div><div><b>Беру твой файл</b><span>сам с сайта, либо выбери вручную</span></div></div>
+    <div class="btns">
+      <button class="btn btn-pri" id="btnFetch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Взять с сайта</button>
+      <button class="btn" id="btnPick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6l2 2h8v10a2 2 0 0 1-2 2H4z"/></svg>Выбрать файл</button>
+    </div>
+    <div class="fileline" id="fileLine"><span class="spin"></span><span>Пробую взять montazh-v1.html рядом с этой страницей…</span></div>
+    <input type="file" id="fileInp" accept=".html,text/html" hidden>
+  </section>
+
+  <section class="card">
+    <div class="step"><div class="stepn">2</div><div><b>Проверяю места вставки</b><span>не совпало — файл не создаю</span></div></div>
+    <div class="checks" id="checks"></div>
+    <div class="verdict v-wait" id="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/></svg><span>Жду файл</span></div>
+  </section>
+
+  <section class="card">
+    <div class="step"><div class="stepn">3</div><div><b>Забирай новый файл</b><span>целиком готовый, код руками не правишь</span></div></div>
+    <div class="btns">
+      <button class="btn btn-green" id="btnDl" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Скачать montazh-v1.html</button>
+      <button class="btn" id="btnTry" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Проверить в новой вкладке</button>
+    </div>
+    <div class="how">
+      <div>Скачай файл — имя останется montazh-v1.html</div>
+      <div>Положи на GitHub в ту же папку, поверх старого</div>
+      <div>Открой блок монтажника по ссылке с телефона, зайди под Сергеем, раскрой комнату и тапни по чертежу</div>
+    </div>
+    <div class="note">Проверочная вкладка — это тот же новый файл. Ссылки на график и замер в ней могут не открыться, на сайте будут работать.</div>
+  </section>
+
+  <section class="card">
+    <div class="step"><div class="stepn">+</div><div><b>Что появится в чертеже</b><span>три места в файле, остальное не трогаю</span></div></div>
+    <div class="whats">
+      <div class="wt"><span class="dot" style="background:var(--cyan)"></span><div><b>Тап по чертежу — на весь экран.</b> <span>Тянешь пальцем — двигаешь, щипок — приближаешь, колесо мыши тоже работает. Кнопка «Вписать» возвращает вид.</span></div></div>
+      <div class="wt"><span class="dot" style="background:var(--amber)"></span><div><b>Тап по элементу — название и размер.</b> <span>Линия SLOTT, ниша Sigma Led, карниз ПК14, трек, точки, люстра, труба, профиль по периметру, полотно.</span></div></div>
+      <div class="wt"><span class="dot" style="background:var(--magenta)"></span><div><b>Отступы от стен.</b> <span>До линий, ниш, карниза, люстры и каждой точки — в метрах, чтобы знать, где сверлить. Тумблер «Отступы».</span></div></div>
+      <div class="wt"><span class="dot" style="background:var(--green)"></span><div><b>Сетка 50 см и подписи.</b> <span>Тумблеры «Сетка» и «Подписи», список элементов внизу — тап по названию сразу наводит чертёж на элемент. Цен нет.</span></div></div>
+    </div>
+  </section>
+
+  <div class="foot">Обновлятор №1 · работает поверх установленного блока монтажников · ИП Ларин П. Н.</div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= обновлятор ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICO={
+ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+wait:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4.5"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/></svg>'
+};
+function toast(msg,kind){
+  const t=document.createElement("div");t.className="toast "+(kind||"ok");
+  t.innerHTML=(kind==="err"?ICO.alert:kind==="info"?ICO.info:ICO.ok)+"<span>"+esc(msg)+"</span>";
+  $("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),260)},4200);
+}
+
+/* ---- места вставки ---- */
+const A_STYLE=String.raw`</style>`;
+const A_PLAN=String.raw`+'<div class="room-b"><div class="plan">'+planSVG(v,r)+'</div>'+legendOf(r)`;
+const A_START=String.raw`/* ---------- старт ---------- */`;
+const MARKER="TITAN-PLAN-VIEWER-v1";
+
+const R_PLAN=String.raw`+'<div class="room-b"><div class="plan plan-tap" data-act="planOpen" data-r="'+r.id+'" data-id="'+v.id+'" role="button" tabindex="0" aria-label="Открыть чертёж комнаты">'+planSVG(v,r)+'<span class="plan-hint">'+PV_ICONS.expand+'Чертёж · приблизить и посмотреть размеры</span></div>'+legendOf(r)`;
+
+/* ---- стили чертежа ---- */
+const PV_CSS=String.raw`
+/* TITAN-PLAN-VIEWER-v1 */
+.plan-tap{cursor:pointer;position:relative;transition:.18s}
+.plan-tap:hover{border-color:#2DD4EE66}
+.plan-hint{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:#0B1424AA;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.3px}
+.plan-hint svg{width:13px;height:13px;flex:none}
+body.pv-lock{overflow:hidden}
+.pv{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 50% 0%,#101E36 0%,#0A1220 55%,#060A12 100%);
+  opacity:0;transform:scale(.985);transition:opacity .18s ease,transform .18s ease}
+.pv.in{opacity:1;transform:none}
+.pv-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  border-bottom:1px solid #243654;background:linear-gradient(180deg,rgba(10,17,30,.96),rgba(10,17,30,.7));backdrop-filter:blur(12px)}
+.pv-ttl{flex:1;min-width:0}
+.pv-ttl b{display:block;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-ttl span{display:block;font-size:11px;color:#8FA3C0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-ico{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#121E33;border:1px solid #243654;color:#8FA3C0;transition:.16s}
+.pv-ico:hover{color:#2DD4EE;border-color:#2DD4EE66}
+.pv-ico:active{transform:scale(.93)}
+.pv-ico svg{width:19px;height:19px}
+.pv-stage{position:relative;flex:1;min-height:180px;overflow:hidden;touch-action:none;cursor:grab;
+  background:radial-gradient(90% 70% at 50% 45%,#0E1B30 0%,#080F1C 70%,#05090F 100%)}
+.pv-stage.grabbing{cursor:grabbing}
+#pvSvg{width:100%;height:100%;display:block}
+.pv-t{font-family:var(--font);font-weight:800;paint-order:stroke;stroke:#05090F;stroke-width:3.6px;
+  vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
+.pv-hov{fill:none;stroke:#EAF1FB;stroke-width:2;opacity:.45;vector-effect:non-scaling-stroke;pointer-events:none}
+.pv-sel{fill:none;stroke:#EAF1FB;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:8 5;
+  animation:pvDash 1.1s linear infinite;pointer-events:none}
+@keyframes pvDash{to{stroke-dashoffset:-26}}
+.pv-pulse{animation:pvPulse 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes pvPulse{0%,100%{opacity:.9}55%{opacity:.15}}
+.pv-hint{position:absolute;left:10px;bottom:10px;right:10px;display:flex;align-items:center;gap:7px;
+  padding:8px 11px;border-radius:12px;background:#070C16D9;border:1px solid #243654;color:#8FA3C0;
+  font-size:11px;font-weight:700;pointer-events:none;transition:opacity .4s}
+.pv-hint svg{width:14px;height:14px;color:#2DD4EE;flex:none}
+.pv-hint.gone{opacity:0}
+.pv-zoomtag{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:10px;background:#070C16D9;
+  border:1px solid #243654;color:#2DD4EE;font-size:11.5px;font-weight:800;pointer-events:none}
+.pv-card{margin:10px 12px 0;padding:12px 13px;border-radius:15px;background:linear-gradient(160deg,#152238,#101A2C);
+  border:1px solid #31466B;max-height:29dvh;overflow-y:auto}
+.pv-card-h{display:flex;align-items:center;gap:9px}
+.pv-card-h b{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.3}
+.pv-dotc{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.pv-x{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:#0B1424;border:1px solid #243654;color:#8FA3C0}
+.pv-x svg{width:13px;height:13px}
+.pv-kind{margin-top:5px;font-size:12px;font-weight:800;color:#2DD4EE}
+.pv-note{margin-top:4px;font-size:11.5px;color:#8FA3C0;font-weight:600}
+.pv-card-s{margin-top:5px;font-size:12px;color:#8FA3C0;font-weight:600}
+.pv-rows{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+@media(max-width:400px){.pv-rows{grid-template-columns:1fr}}
+.pv-row{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:9px;background:#0B1424;border:1px solid #243654;font-size:11.5px}
+.pv-row span{color:#8FA3C0;font-weight:600}
+.pv-row b{color:#EAF1FB;font-weight:800;white-space:nowrap}
+.pv-wide{width:100%;margin-top:9px}
+.pv-chips{display:flex;gap:7px;overflow-x:auto;padding:9px 12px 4px}
+.pv-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;
+  background:#121E33;border:1px solid #243654;color:#8FA3C0;font-size:12px;font-weight:800;transition:.16s;white-space:nowrap}
+.pv-chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.pv-chip:hover{color:#EAF1FB;border-color:#2DD4EE55}
+.pv-chip.on{background:linear-gradient(135deg,#19B8D8,#3D7BFF);color:#04121E;border-color:#2DD4EE88}
+.pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:9px 12px calc(11px + env(safe-area-inset-bottom));
+  border-top:1px solid #243654;background:linear-gradient(180deg,rgba(9,15,27,.7),rgba(9,15,27,.98))}
+.pv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;min-height:40px;
+  border-radius:12px;background:#182741;border:1px solid #31466B;color:#8FA3C0;font-size:12.5px;font-weight:800;transition:.16s}
+.pv-btn svg{width:15px;height:15px;flex:none}
+.pv-btn:hover{color:#EAF1FB;border-color:#2DD4EE66}
+.pv-btn:active{transform:scale(.95)}
+.pv-btn.on{background:#2DD4EE18;border-color:#2DD4EE66;color:#2DD4EE}
+.pv-zoom{display:flex;align-items:center;gap:4px;padding:3px;border-radius:13px;background:#0B1424;border:1px solid #243654}
+.pv-zoom span{min-width:52px;text-align:center;font-size:12.5px;font-weight:800;color:#2DD4EE}
+.pv-sq{width:38px;min-height:34px;padding:0;border-radius:10px}
+`;
+
+/* ---- модуль чертежа ---- */
+const PV_MODULE=String.raw`
+/* TITAN-PLAN-VIEWER-v1 · живой чертёж полотна: зум, перенос, тап по элементу */
+const PV_ICONS={
+expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/></svg>',
+plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+fit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7.5 10.5l2 2M11 7l2 2M11.5 15l2 2"/></svg>',
+grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9 3.5v17M15 3.5v17M3.5 9h17M3.5 15h17"/></svg>',
+tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg>',
+target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
+hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11a1.5 1.5 0 0 1 3 0v5a5 5 0 0 1-5 5h-1a6 6 0 0 1-6-6v-3.5a1.5 1.5 0 0 1 3 0"/></svg>'
+};
+const PV={open:false,vid:null,rid:null,model:null,k:1,fitK:1,tx:0,ty:0,cw:0,ch:0,
+  sel:null,selPt:-1,hover:null,ptr:new Map(),drag:null,pinch:null,tween:0,raf:0,
+  lastTap:0,lastTapX:0,lastTapY:0,show:{offsets:true,grid:true,labels:false}};
+const pvM=cm=>(Math.round(cm)/100).toFixed(2).replace('.',',')+' м';
+const pvPtRows=(p,W,D)=>[['От левой стены',pvM(p.x)],['От правой стены',pvM(W-p.x)],['От верхней стены',pvM(p.y)],['От нижней стены',pvM(D-p.y)]];
+function pvBounds(pts,pad){
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);
+  return{x:x-pad,y:y-pad,w:Math.max.apply(null,xs)-x+pad*2,h:Math.max.apply(null,ys)-y+pad*2};
+}
+function pvAlong(segs,t){
+  let acc=0;
+  for(let i=0;i<segs.length;i++){
+    const s=segs[i],L=Math.hypot(s.x2-s.x1,s.y2-s.y1);
+    if(acc+L>=t||i===segs.length-1){
+      const f=L?Math.max(0,Math.min(1,(t-acc)/L)):0;
+      return{x:Math.round(s.x1+(s.x2-s.x1)*f),y:Math.round(s.y1+(s.y2-s.y1)*f)};
+    }
+    acc+=L;
+  }
+  return{x:segs[0].x1,y:segs[0].y1};
+}
+function pvPath(L,W,D,corners,ySingle){
+  const maxRun=W-40;let segs=[],joints=[];
+  if(corners>0){
+    let c=Math.min(Math.round(D*0.36),Math.round(L*0.34)),a=Math.round((L-c)/2);
+    if(a>maxRun){a=maxRun;c=L-2*a}
+    if(a>60&&c>=20&&c<=D-40){
+      const x0=Math.round((W-a)/2),y1=Math.round((D-c)/2),y2=y1+c;
+      segs=[{x1:x0,y1:y1,x2:x0+a,y2:y1},{x1:x0+a,y1:y1,x2:x0+a,y2:y2},{x1:x0,y1:y2,x2:x0+a,y2:y2}];
+      joints=[{x:x0+a,y:y1},{x:x0+a,y:y2}];
+    }
+  }
+  if(!segs.length){
+    const a=Math.max(40,Math.min(L,maxRun)),x0=Math.round((W-a)/2),y=Math.round(ySingle);
+    segs=[{x1:x0,y1:y,x2:x0+a,y2:y}];
+  }
+  return{segs:segs,joints:joints};
+}
+function pvModel(v,r){
+  const W=Math.round(r.w*100),D=Math.round(r.d*100),els=[];
+  const push=e=>{els.push(e);return e};
+  push({id:'canvas',kind:'Полотно',color:'#2DD4EE',pri:4,short:'Полотно',
+    name:'Полотно BAUF '+(r.canvas==='270'?'270':'205'),
+    size:pvM(W)+' × '+pvM(D)+' · '+num(r.w*r.d)+' м²',
+    note:'площадь по факту помещения, без утяжки',
+    rows:[['Ширина помещения',pvM(W)],['Глубина помещения',pvM(D)],['Высота потолка',num(r.h)+' м'],['Стены','A–B–C–D по кругу']],
+    shapes:[{t:'rect',x:0,y:0,w:W,h:D}],focus:{x:0,y:0,w:W,h:D}});
+  push({id:'perimeter',kind:'Профиль',color:'#2DD4EE',pri:3,short:'Профиль',
+    name:'Профиль по периметру + белая вставка',size:num(R1(2*(r.w+r.d)))+' п.м.',
+    note:'по всем четырём стенам',
+    rows:[['Стена A–B (верх)',pvM(W)],['Стена B–C (право)',pvM(D)],['Стена C–D (низ)',pvM(W)],['Стена D–A (лево)',pvM(D)]],
+    shapes:[{t:'frame',x:0,y:0,w:W,h:D}],focus:{x:0,y:0,w:W,h:D}});
+  if(r.lines&&r.lines.len>0){
+    const P=pvPath(Math.round(r.lines.len*100),W,D,r.lines.corners|0,D/2);
+    P.segs.forEach((s,i)=>{
+      const len=Math.round(Math.hypot(s.x2-s.x1,s.y2-s.y1)),vert=s.x1===s.x2;
+      const rows=vert
+        ?[['От левой стены',pvM(s.x1)],['От правой стены',pvM(W-s.x1)],['От верхней стены',pvM(Math.min(s.y1,s.y2))],['От нижней стены',pvM(D-Math.max(s.y1,s.y2))]]
+        :[['От левой стены',pvM(Math.min(s.x1,s.x2))],['От правой стены',pvM(W-Math.max(s.x1,s.x2))],['От верхней стены',pvM(s.y1)],['От нижней стены',pvM(D-s.y1)]];
+      push({id:'line'+i,kind:'Световая линия',color:'#FFB224',pri:2,short:'Линия '+(i+1),
+        name:'Световая линия SLOTT · отрезок '+(i+1),size:pvM(len),
+        note:'всего по комнате '+num(r.lines.len)+' м · блоков питания '+r.lines.psu+' шт',
+        rows:rows,shapes:[{t:'seg',x1:s.x1,y1:s.y1,x2:s.x2,y2:s.y2}],
+        focus:{x:Math.min(s.x1,s.x2)-25,y:Math.min(s.y1,s.y2)-25,w:Math.abs(s.x2-s.x1)+50,h:Math.abs(s.y2-s.y1)+50}});
+    });
+    if(P.joints.length){
+      push({id:'lineCorners',kind:'Углы',color:'#FFB224',pri:1,short:'Углы линии',
+        name:'Угол световой линии 90°',size:P.joints.length+' шт',note:'обработка угла',
+        rows:[],pts:P.joints,shapes:P.joints.map(j=>({t:'circle',cx:j.x,cy:j.y,r:9})),focus:pvBounds(P.joints,35)});
+    }
+  }
+  if(r.niche&&r.niche.len>0){
+    const L=Math.min(Math.round(r.niche.len*100),W),x0=Math.round((W-L)/2),dep=25;
+    push({id:'niche',kind:'Ниша',color:'#F471B5',pri:2,short:'Ниша',
+      name:'Ниша Sigma Led',size:num(r.niche.len)+' п.м.',
+      note:'лента '+Math.ceil(r.niche.len/5)+' кат. · рассеиватель '+Math.ceil(r.niche.len)+' м · карниз не считаем',
+      rows:[['От левой стены',pvM(x0)],['От правой стены',pvM(W-x0-L)],['Глубина ниши',pvM(dep)],['От верхней стены','0 м — по стене']],
+      shapes:[{t:'band',x:x0,y:0,w:L,h:dep}],focus:{x:x0-25,y:-25,w:L+50,h:dep+50}});
+    if(r.niche.corners){
+      const pts=[{x:x0,y:dep},{x:x0+L,y:dep}];
+      push({id:'nicheCorners',kind:'Углы',color:'#F471B5',pri:1,short:'Углы ниши',
+        name:'Обработка угла ниши 90°',size:r.niche.corners+' шт',rows:[],pts:pts,
+        shapes:pts.map(p=>({t:'circle',cx:p.x,cy:p.y,r:8})),focus:pvBounds(pts,35)});
+    }
+  }
+  if(r.curtain&&r.curtain.len>0){
+    const L=Math.min(Math.round(r.curtain.len*100),W),x0=Math.round((W-L)/2),dep=20;
+    push({id:'curtain',kind:'Карниз',color:'#A78BFA',pri:2,short:'Карниз ПК14',
+      name:'Карниз ПК14 · скрытый',size:num(r.curtain.len)+' п.м.',
+      note:'палка 3,2 м · закладная (скрытый брус)',
+      rows:[['От левой стены',pvM(x0)],['От правой стены',pvM(W-x0-L)],['Глубина',pvM(dep)],['От нижней стены','0 м — по стене']],
+      shapes:[{t:'band',x:x0,y:D-dep,w:L,h:dep}],focus:{x:x0-25,y:D-dep-25,w:L+50,h:dep+50}});
+    if(r.curtain.ends){
+      const pts=[{x:x0,y:D-Math.round(dep/2)},{x:x0+L,y:D-Math.round(dep/2)}];
+      push({id:'curtainEnds',kind:'Торцы',color:'#A78BFA',pri:1,short:'Торцы',
+        name:'Торец карниза ПК14',size:r.curtain.ends+' шт',rows:[],pts:pts,
+        shapes:pts.map(p=>({t:'circle',cx:p.x,cy:p.y,r:8})),focus:pvBounds(pts,35)});
+    }
+  }
+  if(r.track&&r.track.len>0){
+    const P=pvPath(Math.round(r.track.len*100),W,D,r.track.corners|0,D*0.42);
+    P.segs.forEach((s,i)=>{
+      const len=Math.round(Math.hypot(s.x2-s.x1,s.y2-s.y1)),vert=s.x1===s.x2;
+      const rows=vert
+        ?[['От левой стены',pvM(s.x1)],['От правой стены',pvM(W-s.x1)],['От верхней стены',pvM(Math.min(s.y1,s.y2))],['От нижней стены',pvM(D-Math.max(s.y1,s.y2))]]
+        :[['От левой стены',pvM(Math.min(s.x1,s.x2))],['От правой стены',pvM(W-Math.max(s.x1,s.x2))],['От верхней стены',pvM(s.y1)],['От нижней стены',pvM(D-s.y1)]];
+      push({id:'track'+i,kind:'Трек',color:'#4D8DFF',pri:2,short:'Шина '+(i+1),
+        name:'Шинопровод магнитный · участок '+(i+1),size:pvM(len),
+        note:'всего '+num(r.track.units)+' шт по 2 м · соединители каждые 2 м и на углах',
+        rows:rows,shapes:[{t:'track',x1:s.x1,y1:s.y1,x2:s.x2,y2:s.y2}],
+        focus:{x:Math.min(s.x1,s.x2)-25,y:Math.min(s.y1,s.y2)-25,w:Math.abs(s.x2-s.x1)+50,h:Math.abs(s.y2-s.y1)+50}});
+    });
+    const n=r.track.spots|0;
+    if(n>0){
+      const total=P.segs.reduce((a,s)=>a+Math.hypot(s.x2-s.x1,s.y2-s.y1),0),pts=[];
+      for(let i=0;i<n;i++)pts.push(pvAlong(P.segs,total*(i+1)/(n+1)));
+      push({id:'trackSpots',kind:'Приборы',color:'#FFB224',pri:1,short:'Споты трека',
+        name:'Спот на магнитный трек',size:n+' шт',note:'установка включена в стоимость',
+        rows:[],pts:pts,shapes:pts.map(p=>({t:'circle',cx:p.x,cy:p.y,r:8})),focus:pvBounds(pts,35)});
+    }
+  }
+  if(r.spots>0){
+    const n=r.spots|0,cols=Math.min(3,n),rowsN=Math.ceil(n/3),pts=[];
+    for(let i=0;i<n;i++){
+      const col=i%3,row=Math.floor(i/3);
+      const fx=cols===1?0.5:(0.26+0.48*(col/Math.max(1,cols-1)));
+      const fy=rowsN===1?0.5:(0.3+0.4*(row/(rowsN-1)));
+      pts.push({x:Math.round(W*fx),y:Math.round(D*fy)});
+    }
+    const stepX=cols>1?Math.round(W*0.48/(cols-1)):0,stepY=rowsN>1?Math.round(D*0.4/(rowsN-1)):0;
+    push({id:'spots',kind:'Свет',color:'#2DD4EE',pri:1,short:'Точки',
+      name:'Точечный светильник',size:n+' шт',note:'закладные платформы — расходник',
+      rows:[['Шаг по ширине',stepX?pvM(stepX):'—'],['Шаг по глубине',stepY?pvM(stepY):'—'],['Рядов',String(rowsN)],['В ряду',String(cols)]],
+      pts:pts,shapes:pts.map(p=>({t:'circle',cx:p.x,cy:p.y,r:8})),focus:pvBounds(pts,35)});
+  }
+  if(r.chand){
+    const cx=Math.round(W/2),cy=Math.round(D*0.62);
+    push({id:'chand',kind:'Свет',color:'#FFB224',pri:1,short:'Люстра',
+      name:'Люстра · сборка и подвес',size:'1 шт',note:'закладная платформа — расходник',
+      rows:pvPtRows({x:cx,y:cy},W,D),shapes:[{t:'circle',cx:cx,cy:cy,r:18}],focus:{x:cx-45,y:cy-45,w:90,h:90}});
+  }
+  if(r.pipe){
+    const n=r.pipe|0,pts=[];
+    for(let i=0;i<n;i++)pts.push({x:W-30-i*35,y:D-30});
+    push({id:'pipe',kind:'Обход',color:'#FF5D73',pri:1,short:'Труба',
+      name:'Обход трубы',size:n+' шт',rows:[],pts:pts,
+      shapes:pts.map(p=>({t:'circle',cx:p.x,cy:p.y,r:9})),focus:pvBounds(pts,35)});
+  }
+  return{W:W,D:D,els:els,room:r};
+}
+function pvAnchor(e){
+  const s=e.shapes[0];
+  if(!s)return{x:PV.model.W/2,y:PV.model.D/2};
+  if(s.t==='seg'||s.t==='track')return{x:(s.x1+s.x2)/2,y:(s.y1+s.y2)/2};
+  if(s.t==='band')return{x:s.x+s.w/2,y:s.y+s.h/2};
+  if(s.t==='circle')return{x:s.cx,y:s.cy};
+  return{x:s.x+s.w/2,y:s.y+s.h/2};
+}
+function pvShape(sh,c){
+  if(sh.t==='seg')
+    return '<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="'+c+'" stroke-width="4.5" stroke-linecap="round" vector-effect="non-scaling-stroke" filter="url(#pvGlow)"/>'
+      +'<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/>';
+  if(sh.t==='track')
+    return '<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="#0B1424" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+      +'<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="'+c+'" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".3"/>'
+      +'<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="'+c+'" stroke-width="1.6" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>';
+  if(sh.t==='band')
+    return '<rect x="'+sh.x+'" y="'+sh.y+'" width="'+sh.w+'" height="'+sh.h+'" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/>';
+  if(sh.t==='circle'){
+    if(sh.r>=15)
+      return '<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+sh.r+'" fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+        +'<circle class="pv-dot" data-r="4" cx="'+sh.cx+'" cy="'+sh.cy+'" r="4" fill="'+c+'" filter="url(#pvGlow)"/>';
+    return '<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+sh.r+'" fill="#0B1424" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+      +'<circle class="pv-dot" data-r="2.4" cx="'+sh.cx+'" cy="'+sh.cy+'" r="2.4" fill="'+c+'"/>';
+  }
+  return '';
+}
+function pvOutline(sh,cls){
+  if(sh.t==='seg'||sh.t==='track')return '<line class="'+cls+'" x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke-linecap="round"/>';
+  if(sh.t==='band')return '<rect class="'+cls+'" x="'+sh.x+'" y="'+sh.y+'" width="'+sh.w+'" height="'+sh.h+'"/>';
+  if(sh.t==='circle')return '<circle class="'+cls+'" cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+(sh.r+6)+'"/>';
+  return '<rect class="'+cls+'" x="'+sh.x+'" y="'+sh.y+'" width="'+sh.w+'" height="'+sh.h+'"/>';
+}
+function pvSelDims(e,m){
+  const W=m.W,D=m.D,c=e.color,out=[],s=e.shapes[0];
+  if(!s)return out;
+  if(s.t==='seg'||s.t==='track'){
+    if(s.x1===s.x2){
+      out.push({t:'v',a:0,b:Math.min(s.y1,s.y2),at:s.x1-28,label:pvM(Math.min(s.y1,s.y2)),c:c});
+      out.push({t:'h',a:0,b:s.x1,at:Math.min(s.y1,s.y2)-28,label:pvM(s.x1),c:c});
+      out.push({t:'v',a:Math.min(s.y1,s.y2),b:Math.max(s.y1,s.y2),at:s.x1+30,label:pvM(Math.abs(s.y2-s.y1)),c:c});
+    }else{
+      out.push({t:'h',a:0,b:Math.min(s.x1,s.x2),at:s.y1-28,label:pvM(Math.min(s.x1,s.x2)),c:c});
+      out.push({t:'v',a:0,b:s.y1,at:Math.min(s.x1,s.x2)-28,label:pvM(s.y1),c:c});
+      out.push({t:'h',a:Math.min(s.x1,s.x2),b:Math.max(s.x1,s.x2),at:s.y1+30,label:pvM(Math.abs(s.x2-s.x1)),c:c});
+    }
+  }else if(s.t==='band'){
+    if(s.x>4)out.push({t:'h',a:0,b:s.x,at:s.y<10?s.h+28:s.y-28,label:pvM(s.x),c:c});
+    if(W-s.x-s.w>4)out.push({t:'h',a:s.x+s.w,b:W,at:s.y<10?s.h+28:s.y-28,label:pvM(W-s.x-s.w),c:c});
+    out.push({t:'h',a:s.x,b:s.x+s.w,at:s.y<10?-30:D+30,label:pvM(s.w),c:c,ext:true});
+  }else if(s.t==='circle'){
+    const p=(e.pts&&PV.selPt>=0&&e.pts[PV.selPt])?e.pts[PV.selPt]:{x:s.cx,y:s.cy};
+    out.push({t:'h',a:0,b:p.x,at:p.y+32,label:pvM(p.x),c:c});
+    out.push({t:'v',a:0,b:p.y,at:p.x-32,label:pvM(p.y),c:c});
+  }
+  return out;
+}
+function pvDims(m){
+  const W=m.W,D=m.D,d=[];
+  d.push({t:'h',a:0,b:W,at:-58,label:num(m.room.w*100)+' см',c:'#8FA3C0',ext:true});
+  d.push({t:'v',a:0,b:D,at:-58,label:num(m.room.d*100)+' см',c:'#8FA3C0',ext:true});
+  if(!PV.show.offsets)return d;
+  const sel=PV.sel?m.els.find(e=>e.id===PV.sel):null;
+  if(sel)return d.concat(pvSelDims(sel,m));
+  const l0=m.els.find(e=>e.id==='line0');
+  if(l0){
+    const s=l0.shapes[0];
+    if(s.x1!==s.x2){
+      d.push({t:'v',a:0,b:s.y1,at:Math.round(W*0.1),label:pvM(s.y1),c:'#FFB224'});
+      d.push({t:'h',a:0,b:Math.min(s.x1,s.x2),at:s.y1-26,label:pvM(Math.min(s.x1,s.x2)),c:'#FFB224'});
+      const l2=m.els.find(e=>e.id==='line2');
+      if(l2)d.push({t:'v',a:s.y1,b:l2.shapes[0].y1,at:Math.round(W*0.9),label:pvM(l2.shapes[0].y1-s.y1),c:'#FFB224'});
+    }
+  }
+  const ni=m.els.find(e=>e.id==='niche');
+  if(ni){const b=ni.shapes[0];if(b.x>4)d.push({t:'h',a:0,b:b.x,at:b.h+26,label:pvM(b.x),c:'#F471B5'})}
+  const cu=m.els.find(e=>e.id==='curtain');
+  if(cu){const b=cu.shapes[0];d.push({t:'h',a:b.x,b:b.x+b.w,at:D+58,label:pvM(b.w),c:'#A78BFA',ext:true})}
+  const ch=m.els.find(e=>e.id==='chand');
+  if(ch){const c=ch.shapes[0];
+    d.push({t:'h',a:0,b:c.cx,at:c.cy+32,label:pvM(c.cx),c:'#FFB224'});
+    d.push({t:'v',a:0,b:c.cy,at:c.cx-32,label:pvM(c.cy),c:'#FFB224'})}
+  const tr=m.els.find(e=>e.id==='track0');
+  if(tr){const s=tr.shapes[0];if(s.x1!==s.x2)d.push({t:'v',a:0,b:s.y1,at:Math.round(W*0.06),label:pvM(s.y1),c:'#4D8DFF'})}
+  return d;
+}
+function pvDimSVG(d){
+  const c=d.c||'#8FA3C0',dash=d.ext?'':' stroke-dasharray="5 4"';
+  let s='';
+  const dot=(x,y)=>'<circle class="pv-dot" data-r="2.6" cx="'+x+'" cy="'+y+'" r="2.6" fill="'+c+'"/>';
+  if(d.t==='h'){
+    if(d.ext)s+='<line x1="'+d.a+'" y1="0" x2="'+d.a+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>'
+      +'<line x1="'+d.b+'" y1="0" x2="'+d.b+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>';
+    s+='<line x1="'+d.a+'" y1="'+d.at+'" x2="'+d.b+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1.3"'+dash+' vector-effect="non-scaling-stroke" opacity=".95"/>'+dot(d.a,d.at)+dot(d.b,d.at);
+    s+='<text class="pv-t" data-fs="11" x="'+((d.a+d.b)/2)+'" y="'+d.at+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle">'+esc(d.label)+'</text>';
+  }else{
+    if(d.ext)s+='<line x1="0" y1="'+d.a+'" x2="'+d.at+'" y2="'+d.a+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>'
+      +'<line x1="0" y1="'+d.b+'" x2="'+d.at+'" y2="'+d.b+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>';
+    s+='<line x1="'+d.at+'" y1="'+d.a+'" x2="'+d.at+'" y2="'+d.b+'" stroke="'+c+'" stroke-width="1.3"'+dash+' vector-effect="non-scaling-stroke" opacity=".95"/>'+dot(d.at,d.a)+dot(d.at,d.b);
+    const mx=d.at,my=(d.a+d.b)/2;
+    s+='<text class="pv-t" data-fs="11" x="'+mx+'" y="'+my+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 '+mx+' '+my+')">'+esc(d.label)+'</text>';
+  }
+  return s;
+}
+function pvBuild(){
+  const vp=document.querySelector('#pvVp'),m=PV.model;if(!vp||!m)return;
+  const W=m.W,D=m.D;
+  let s='<defs><linearGradient id="pvCan" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0" stop-color="#17253C"/><stop offset=".5" stop-color="#101B2E"/><stop offset="1" stop-color="#16294A"/></linearGradient>'
+    +'<filter id="pvGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="b"/>'
+    +'<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+D+'" fill="url(#pvCan)"/>';
+  if(PV.show.grid){
+    for(let x=50;x<W;x+=50)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+D+'" stroke="#22355A" stroke-width="1" vector-effect="non-scaling-stroke" opacity="'+(x%100===0?0.95:0.5)+'"/>';
+    for(let y=50;y<D;y+=50)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="#22355A" stroke-width="1" vector-effect="non-scaling-stroke" opacity="'+(y%100===0?0.95:0.5)+'"/>';
+  }
+  s+='<rect x="0" y="0" width="'+W+'" height="'+D+'" fill="none" stroke="#2A3E63" stroke-width="9" vector-effect="non-scaling-stroke"/>';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+D+'" fill="none" stroke="#2DD4EE" stroke-width="1.6" vector-effect="non-scaling-stroke" opacity=".9"/>';
+  const corner=(x,y,t,ax,bl)=>'<text class="pv-t" data-fs="10" x="'+x+'" y="'+y+'" fill="#5C7091" text-anchor="'+ax+'" dominant-baseline="'+bl+'">'+t+'</text>';
+  s+=corner(-14,-14,'A','end','auto')+corner(W+14,-14,'B','start','auto')+corner(W+14,D+14,'C','start','hanging')+corner(-14,D+14,'D','end','hanging');
+  m.els.forEach(e=>{if(e.id==='canvas'||e.id==='perimeter')return;e.shapes.forEach(sh=>{s+=pvShape(sh,e.color)})});
+  if(PV.show.labels)m.els.forEach(e=>{
+    if(e.id==='canvas'||e.id==='perimeter')return;
+    const a=pvAnchor(e);
+    s+='<text class="pv-t" data-fs="10" x="'+a.x+'" y="'+(a.y-16)+'" fill="'+e.color+'" text-anchor="middle" dominant-baseline="middle">'+esc(e.short)+'</text>';
+  });
+  const hv=(PV.hover&&PV.hover!==PV.sel)?m.els.find(e=>e.id===PV.hover):null;
+  if(hv)hv.shapes.forEach(sh=>{s+=pvOutline(sh,'pv-hov')});
+  const sl=PV.sel?m.els.find(e=>e.id===PV.sel):null;
+  if(sl){
+    sl.shapes.forEach(sh=>{s+=pvOutline(sh,'pv-sel')});
+    if(sl.pts&&PV.selPt>=0&&sl.pts[PV.selPt]){
+      const p=sl.pts[PV.selPt];
+      s+='<circle class="pv-pulse pv-dot" data-r="20" cx="'+p.x+'" cy="'+p.y+'" r="20" fill="none" stroke="#EAF1FB" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    }
+  }
+  pvDims(m).forEach(d=>{s+=pvDimSVG(d)});
+  vp.innerHTML=s;
+}
+function pvApply(){
+  if(PV.raf)return;
+  PV.raf=requestAnimationFrame(()=>{
+    PV.raf=0;
+    const vp=document.querySelector('#pvVp'),svg=document.querySelector('#pvSvg');
+    if(!vp||!svg)return;
+    vp.setAttribute('transform','translate('+PV.tx.toFixed(2)+','+PV.ty.toFixed(2)+') scale('+PV.k.toFixed(4)+')');
+    svg.querySelectorAll('.pv-t').forEach(t=>{t.setAttribute('font-size',(parseFloat(t.dataset.fs)/PV.k).toFixed(3))});
+    svg.querySelectorAll('.pv-dot').forEach(c=>{c.setAttribute('r',(parseFloat(c.dataset.r)/PV.k).toFixed(3))});
+    const bl=svg.querySelector('#pvGlow feGaussianBlur');
+    if(bl)bl.setAttribute('stdDeviation',Math.max(0.5,3.2/PV.k).toFixed(2));
+    const pct=Math.round(PV.k/PV.fitK*100)+'%';
+    const a=document.querySelector('#pvPct'),b=document.querySelector('#pvZoomTag');
+    if(a)a.textContent=pct;if(b)b.textContent=pct;
+  });
+}
+function pvClamp(){
+  const m=PV.model;if(!m)return;
+  PV.k=Math.min(PV.fitK*16,Math.max(PV.fitK*0.55,PV.k));
+  const w=m.W*PV.k,h=m.D*PV.k;
+  PV.tx=Math.min(PV.cw*0.82,Math.max(PV.cw*0.18-w,PV.tx));
+  PV.ty=Math.min(PV.ch*0.82,Math.max(PV.ch*0.18-h,PV.ty));
+}
+function pvMeasure(){
+  const st=document.querySelector('#pvStage'),svg=document.querySelector('#pvSvg'),m=PV.model;
+  if(!st||!svg||!m)return;
+  const b=st.getBoundingClientRect();
+  PV.cw=Math.max(220,b.width);PV.ch=Math.max(180,b.height);
+  svg.setAttribute('viewBox','0 0 '+PV.cw+' '+PV.ch);
+  PV.fitK=Math.min(PV.cw/(m.W+220),PV.ch/(m.D+220));
+}
+function pvTween(to,anim){
+  if(PV.tween){cancelAnimationFrame(PV.tween);PV.tween=0}
+  if(!anim){PV.k=to.k;PV.tx=to.tx;PV.ty=to.ty;pvClamp();pvApply();return}
+  const f={k:PV.k,tx:PV.tx,ty:PV.ty},t0=performance.now(),dur=260;
+  const step=t=>{
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    PV.k=f.k+(to.k-f.k)*e;PV.tx=f.tx+(to.tx-f.tx)*e;PV.ty=f.ty+(to.ty-f.ty)*e;
+    pvClamp();pvApply();
+    if(p<1)PV.tween=requestAnimationFrame(step);else PV.tween=0;
+  };
+  PV.tween=requestAnimationFrame(step);
+}
+function pvFit(anim){
+  const m=PV.model;if(!m)return;
+  const k=PV.fitK;
+  pvTween({k:k,tx:(PV.cw-m.W*k)/2,ty:(PV.ch-m.D*k)/2},anim!==false);
+}
+function pvZoomAt(sx,sy,factor,anim){
+  const k=Math.min(PV.fitK*16,Math.max(PV.fitK*0.55,PV.k*factor));
+  const px=(sx-PV.tx)/PV.k,py=(sy-PV.ty)/PV.k;
+  pvTween({k:k,tx:sx-px*k,ty:sy-py*k},!!anim);
+}
+function pvZoomTo(f){
+  if(!f)return;
+  const k=Math.min(PV.fitK*7,Math.max(PV.fitK*0.8,Math.min((PV.cw-110)/Math.max(40,f.w),(PV.ch-150)/Math.max(40,f.h))));
+  pvTween({k:k,tx:PV.cw/2-(f.x+f.w/2)*k,ty:PV.ch*0.45-(f.y+f.h/2)*k},true);
+}
+function pvDist(sh,x,y){
+  if(sh.t==='circle')return Math.max(0,Math.hypot(x-sh.cx,y-sh.cy)-sh.r);
+  if(sh.t==='seg'||sh.t==='track'){
+    const dx=sh.x2-sh.x1,dy=sh.y2-sh.y1,L2=dx*dx+dy*dy;
+    let t=L2?((x-sh.x1)*dx+(y-sh.y1)*dy)/L2:0;t=Math.max(0,Math.min(1,t));
+    return Math.hypot(x-(sh.x1+t*dx),y-(sh.y1+t*dy));
+  }
+  if(sh.t==='band'){
+    if(x>=sh.x&&x<=sh.x+sh.w&&y>=sh.y&&y<=sh.y+sh.h)return 0;
+    return Math.min(Math.abs(x-sh.x),Math.abs(x-sh.x-sh.w),Math.abs(y-sh.y),Math.abs(y-sh.y-sh.h));
+  }
+  if(sh.t==='rect')return(x>=sh.x&&x<=sh.x+sh.w&&y>=sh.y&&y<=sh.y+sh.h)?0:1e9;
+  if(sh.t==='frame'){
+    const inside=x>=sh.x-25&&x<=sh.x+sh.w+25&&y>=sh.y-25&&y<=sh.y+sh.h+25;
+    if(!inside)return 1e9;
+    return Math.min(Math.abs(x-sh.x),Math.abs(x-sh.x-sh.w),Math.abs(y-sh.y),Math.abs(y-sh.y-sh.h));
+  }
+  return 1e9;
+}
+function pvHit(sx,sy){
+  const m=PV.model;if(!m)return null;
+  const px=(sx-PV.tx)/PV.k,py=(sy-PV.ty)/PV.k,thr=16/PV.k;
+  const list=m.els.slice().sort((a,b)=>a.pri-b.pri);
+  for(let i=0;i<list.length;i++){
+    const e=list[i];let best=-1,bd=1e9;
+    for(let j=0;j<e.shapes.length;j++){const d=pvDist(e.shapes[j],px,py);if(d<bd){bd=d;best=j}}
+    if(bd<=thr)return{el:e,pt:(e.pts&&e.pts.length>1)?best:-1};
+    if(e.id==='canvas'&&px>=0&&py>=0&&px<=m.W&&py<=m.D)return{el:e,pt:-1};
+  }
+  return null;
+}
+function pvCard(){
+  const box=document.querySelector('#pvCard'),m=PV.model;if(!box||!m)return;
+  if(!PV.sel){
+    box.innerHTML='<div class="pv-card-h"><span class="pv-dotc" style="background:#2DD4EE;color:#2DD4EE"></span><b>Элементов в комнате: '+m.els.length+'</b></div>'
+      +'<div class="pv-card-s">Тапни по чертежу или выбери элемент ниже — покажу название, размер и отступы от стен. Цен здесь нет.</div>';
+    return;
+  }
+  const e=m.els.find(x=>x.id===PV.sel);
+  if(!e){box.innerHTML='';return}
+  let rows=e.rows||[],title=e.name;
+  if(e.pts&&e.pts.length>1&&PV.selPt>=0&&e.pts[PV.selPt]){
+    title=e.name+' · №'+(PV.selPt+1)+' из '+e.pts.length;
+    rows=pvPtRows(e.pts[PV.selPt],m.W,m.D);
+  }else if(e.pts&&e.pts.length===1){rows=pvPtRows(e.pts[0],m.W,m.D)}
+  box.innerHTML='<div class="pv-card-h"><span class="pv-dotc" style="background:'+e.color+';color:'+e.color+'"></span><b>'+esc(title)+'</b>'
+    +'<button class="pv-x" data-pv="clear" aria-label="Снять выделение">'+PV_ICONS.x+'</button></div>'
+    +'<div class="pv-kind">'+esc(e.kind)+' · <span class="num">'+esc(e.size)+'</span></div>'
+    +(e.note?'<div class="pv-note">'+esc(e.note)+'</div>':'')
+    +(rows.length?'<div class="pv-rows">'+rows.map(r=>'<div class="pv-row"><span>'+esc(r[0])+'</span><b class="num">'+esc(r[1])+'</b></div>').join('')+'</div>':'')
+    +'<button class="pv-btn pv-wide" data-pv="zoomTo">'+PV_ICONS.target+'Показать крупнее</button>';
+}
+function pvChips(){
+  const box=document.querySelector('#pvChips'),m=PV.model;if(!box||!m)return;
+  box.innerHTML=m.els.map(e=>'<button class="pv-chip'+(PV.sel===e.id?' on':'')+'" data-pv="chip" data-el="'+e.id+'"><i style="background:'+e.color+'"></i>'+esc(e.short)+'</button>').join('');
+  const on=box.querySelector('.pv-chip.on');
+  if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(err){}
+}
+function pvSelect(id,pt,zoom){
+  PV.sel=id;PV.selPt=(pt==null?-1:pt);
+  if(!id)PV.hover=null;
+  pvBuild();pvCard();pvChips();pvApply();
+  if(id&&zoom){const e=PV.model.els.find(x=>x.id===id);if(e)pvZoomTo(e.focus)}
+  vib(8);
+}
+function pvHTML(v,r){
+  return '<div class="pv-top">'
+    +'<button class="pv-ico" id="pvClose" data-pv="close" aria-label="Закрыть чертёж">'+PV_ICONS.x+'</button>'
+    +'<div class="pv-ttl"><b>'+esc(r.name)+'</b><span>'+num(r.w)+' × '+num(r.d)+' м · '+num(r.w*r.d)+' м² · BAUF '+(r.canvas==='270'?'270':'205')+' · '+esc(v.id)+'</span></div>'
+    +'<button class="pv-ico" data-pv="fit" aria-label="Вписать чертёж">'+PV_ICONS.fit+'</button></div>'
+    +'<div class="pv-stage" id="pvStage"><svg id="pvSvg" xmlns="http://www.w3.org/2000/svg"><g id="pvVp"></g></svg>'
+    +'<div class="pv-hint" id="pvHint">'+PV_ICONS.hand+'Тяни — двигаешь · щипок или колесо — приближаешь · тап по элементу — название и размеры</div>'
+    +'<div class="pv-zoomtag num" id="pvZoomTag">100%</div></div>'
+    +'<div class="pv-card" id="pvCard"></div>'
+    +'<div class="pv-chips" id="pvChips"></div>'
+    +'<div class="pv-bar">'
+    +'<div class="pv-zoom"><button class="pv-btn pv-sq" data-pv="zoomOut" aria-label="Отдалить">'+PV_ICONS.minus+'</button>'
+    +'<span class="num" id="pvPct">100%</span>'
+    +'<button class="pv-btn pv-sq" data-pv="zoomIn" aria-label="Приблизить">'+PV_ICONS.plus+'</button></div>'
+    +'<button class="pv-btn" data-pv="fit">'+PV_ICONS.fit+'Вписать</button>'
+    +'<button class="pv-btn'+(PV.show.offsets?' on':'')+'" data-pv="tOffsets">'+PV_ICONS.ruler+'Отступы</button>'
+    +'<button class="pv-btn'+(PV.show.grid?' on':'')+'" data-pv="tGrid">'+PV_ICONS.grid+'Сетка</button>'
+    +'<button class="pv-btn'+(PV.show.labels?' on':'')+'" data-pv="tLabels">'+PV_ICONS.tag+'Подписи</button>'
+    +'</div>';
+}
+function pvBind(){
+  const st=document.querySelector('#pvStage'),root=document.querySelector('#pvRoot');
+  if(!st||!root)return;
+  const rel=e=>{const b=st.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  const hideHint=()=>{const h=document.querySelector('#pvHint');if(h)h.classList.add('gone')};
+  st.addEventListener('pointerdown',e=>{
+    try{st.setPointerCapture(e.pointerId)}catch(err){}
+    const p=rel(e);PV.ptr.set(e.pointerId,p);
+    if(PV.tween){cancelAnimationFrame(PV.tween);PV.tween=0}
+    hideHint();st.classList.add('grabbing');
+    if(PV.ptr.size===1){PV.drag={x:p.x,y:p.y,tx:PV.tx,ty:PV.ty,moved:0,t0:Date.now(),id:e.pointerId};PV.pinch=null}
+    else if(PV.ptr.size===2){
+      const a=Array.from(PV.ptr.values());
+      const mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+      PV.pinch={d:Math.max(1,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),k:PV.k,px:(mid.x-PV.tx)/PV.k,py:(mid.y-PV.ty)/PV.k};
+      PV.drag=null;
+    }
+  });
+  st.addEventListener('pointermove',e=>{
+    const p=rel(e);
+    if(PV.ptr.has(e.pointerId))PV.ptr.set(e.pointerId,p);
+    if(PV.pinch&&PV.ptr.size>=2){
+      const a=Array.from(PV.ptr.values());
+      const d=Math.max(1,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));
+      const mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+      PV.k=PV.pinch.k*d/PV.pinch.d;
+      PV.tx=mid.x-PV.pinch.px*PV.k;PV.ty=mid.y-PV.pinch.py*PV.k;
+      pvClamp();pvApply();return;
+    }
+    if(PV.drag&&PV.ptr.size===1){
+      PV.tx=PV.drag.tx+(p.x-PV.drag.x);PV.ty=PV.drag.ty+(p.y-PV.drag.y);
+      PV.drag.moved=Math.max(PV.drag.moved,Math.hypot(p.x-PV.drag.x,p.y-PV.drag.y));
+      pvClamp();pvApply();return;
+    }
+    if(e.pointerType==='mouse'&&PV.ptr.size===0){
+      const h=pvHit(p.x,p.y),id=h?h.el.id:null;
+      if(id!==PV.hover){PV.hover=id;pvBuild();pvApply();st.style.cursor=id?'pointer':'grab'}
+    }
+  });
+  const up=e=>{
+    const wasDrag=(PV.drag&&PV.drag.id===e.pointerId)?PV.drag:null;
+    const p=PV.ptr.get(e.pointerId)||rel(e);
+    PV.ptr.delete(e.pointerId);
+    try{st.releasePointerCapture(e.pointerId)}catch(err){}
+    if(PV.ptr.size<2)PV.pinch=null;
+    if(PV.ptr.size===1){
+      const a=Array.from(PV.ptr.entries())[0];
+      PV.drag={x:a[1].x,y:a[1].y,tx:PV.tx,ty:PV.ty,moved:99,t0:Date.now(),id:a[0]};
+    }
+    if(PV.ptr.size===0){
+      st.classList.remove('grabbing');
+      if(wasDrag&&wasDrag.moved<9&&Date.now()-wasDrag.t0<500){
+        const now=Date.now();
+        if(now-PV.lastTap<330&&Math.hypot(p.x-PV.lastTapX,p.y-PV.lastTapY)<28){
+          PV.lastTap=0;
+          if(PV.k>PV.fitK*4)pvFit(true);else pvZoomAt(p.x,p.y,2,true);
+        }else{
+          PV.lastTap=now;PV.lastTapX=p.x;PV.lastTapY=p.y;
+          const h=pvHit(p.x,p.y);
+          if(h)pvSelect(h.el.id,h.pt,false);else pvSelect(null,-1,false);
+        }
+      }
+      PV.drag=null;
+    }
+  };
+  st.addEventListener('pointerup',up);
+  st.addEventListener('pointercancel',up);
+  st.addEventListener('wheel',e=>{
+    e.preventDefault();hideHint();
+    const b=st.getBoundingClientRect();
+    pvZoomAt(e.clientX-b.left,e.clientY-b.top,Math.exp(-e.deltaY*0.0016),false);
+  },{passive:false});
+  st.addEventListener('dblclick',e=>{
+    const b=st.getBoundingClientRect();
+    pvZoomAt(e.clientX-b.left,e.clientY-b.top,1.9,true);
+  });
+  st.addEventListener('contextmenu',e=>e.preventDefault());
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pv]');if(!b)return;
+    const a=b.dataset.pv;
+    if(a==='close')pvClose();
+    else if(a==='fit')pvFit(true);
+    else if(a==='zoomIn')pvZoomAt(PV.cw/2,PV.ch/2,1.4,true);
+    else if(a==='zoomOut')pvZoomAt(PV.cw/2,PV.ch/2,1/1.4,true);
+    else if(a==='clear')pvSelect(null,-1,false);
+    else if(a==='chip')pvSelect(b.dataset.el,-1,true);
+    else if(a==='zoomTo'){const el=PV.model.els.find(x=>x.id===PV.sel);if(el)pvZoomTo(el.focus)}
+    else if(a==='tOffsets'||a==='tGrid'||a==='tLabels'){
+      const key=a==='tOffsets'?'offsets':a==='tGrid'?'grid':'labels';
+      PV.show[key]=!PV.show[key];
+      b.classList.toggle('on',PV.show[key]);
+      try{const u=ui();u.planShow={offsets:PV.show.offsets,grid:PV.show.grid,labels:PV.show.labels};save(true)}catch(err){}
+      pvBuild();pvApply();vib(8);
+    }
+  });
+}
+function pvOpen(vid,rid){
+  const v=visit(vid);if(!v)return;
+  const r=v.rooms.find(x=>x.id===rid);if(!r)return;
+  if(PV.open)pvClose();
+  PV.open=true;PV.vid=vid;PV.rid=rid;PV.model=pvModel(v,r);
+  PV.sel=null;PV.selPt=-1;PV.hover=null;PV.ptr.clear();PV.drag=null;PV.pinch=null;PV.lastTap=0;
+  try{const u=ui();if(u.planShow)PV.show={offsets:!!u.planShow.offsets,grid:!!u.planShow.grid,labels:!!u.planShow.labels}}catch(err){}
+  const root=document.createElement('div');
+  root.className='pv';root.id='pvRoot';
+  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+  root.setAttribute('aria-label','Чертёж комнаты '+r.name);
+  root.innerHTML=pvHTML(v,r);
+  document.body.appendChild(root);
+  document.body.classList.add('pv-lock');
+  pvMeasure();pvBuild();pvCard();pvChips();pvFit(false);pvBind();
+  requestAnimationFrame(()=>{
+    root.classList.add('in');
+    const c=document.querySelector('#pvClose');if(c)c.focus();
+  });
+  vib(12);
+}
+function pvClose(){
+  const root=document.querySelector('#pvRoot');
+  if(root){root.classList.remove('in');setTimeout(()=>{if(root.parentNode)root.remove()},190)}
+  document.body.classList.remove('pv-lock');
+  if(PV.tween){cancelAnimationFrame(PV.tween);PV.tween=0}
+  if(PV.raf){cancelAnimationFrame(PV.raf);PV.raf=0}
+  const rid=PV.rid;
+  PV.open=false;PV.ptr.clear();PV.drag=null;PV.pinch=null;PV.model=null;PV.sel=null;
+  const back=document.querySelector('.plan-tap[data-r="'+rid+'"]');
+  if(back)try{back.focus()}catch(err){}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act="planOpen"]');if(!t)return;
+  e.preventDefault();
+  pvOpen(t.dataset.id,t.dataset.r);
+});
+document.addEventListener('keydown',e=>{
+  if(!PV.open){
+    const t=e.target&&e.target.closest?e.target.closest('[data-act="planOpen"]'):null;
+    if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pvOpen(t.dataset.id,t.dataset.r)}
+    return;
+  }
+  if(e.key==='Escape'){e.preventDefault();pvClose()}
+  else if(e.key==='+'||e.key==='='){pvZoomAt(PV.cw/2,PV.ch/2,1.4,true)}
+  else if(e.key==='-'||e.key==='_'){pvZoomAt(PV.cw/2,PV.ch/2,1/1.4,true)}
+  else if(e.key==='0'){pvFit(true)}
+  else if(e.key.indexOf('Arrow')===0){
+    const s=e.shiftKey?120:50;
+    if(e.key==='ArrowLeft')PV.tx+=s;
+    if(e.key==='ArrowRight')PV.tx-=s;
+    if(e.key==='ArrowUp')PV.ty+=s;
+    if(e.key==='ArrowDown')PV.ty-=s;
+    e.preventDefault();pvClamp();pvApply();
+  }
+});
+window.addEventListener('resize',()=>{if(PV.open){pvMeasure();pvBuild();pvFit(false)}});
+window.addEventListener('popstate',()=>{if(PV.open)pvClose()});
+`;
+
+/* ---- проверка и сборка ---- */
+let SRC="",OUT="",FILE_NAME="";
+const count=(s,a)=>s.split(a).length-1;
+function checks(src){
+  const looks=src.indexOf("titan_montazh_v1")>=0&&src.indexOf("Блок монтажников v1")>=0&&src.indexOf("function planSVG")>=0;
+  return[
+    {ok:looks,t:"Это блок монтажников",s:looks?"файл опознан по внутренним меткам":"не похоже на montazh-v1.html"},
+    {ok:src.length>20000,t:"Файл целый",s:Math.round(src.length/1024)+" КБ"},
+    {ok:count(src,A_STYLE)===1,t:"Место для стилей найдено",s:count(src,A_STYLE)+" совпадение"},
+    {ok:count(src,A_PLAN)===1,t:"Место чертежа в наряде найдено",s:count(src,A_PLAN)+" совпадение"},
+    {ok:count(src,A_START)===1,t:"Место для модуля найдено",s:count(src,A_START)+" совпадение"},
+    {ok:src.indexOf(MARKER)<0,t:"Обновление ещё не стоит",s:src.indexOf(MARKER)<0?"чисто":"уже установлено — второй раз не ставлю"}
+  ];
+}
+function paint(list){
+  $("#checks").innerHTML=list.map(c=>
+    '<div class="chk '+(c.ok?"ok":"bad")+'"><span class="ic">'+(c.ok?ICO.ok:ICO.bad)+'</span><span><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></span></div>'
+  ).join("");
+  const pass=list.every(c=>c.ok);
+  const v=$("#verdict");
+  v.className="verdict "+(pass?"v-ok":"v-bad");
+  v.innerHTML=(pass?ICO.ok:ICO.alert)+"<span>"+(pass?"Всё совпало — можно создавать новый файл":"Не совпало — файл не создаю, чтобы ничего не сломать")+"</span>";
+  $("#btnDl").disabled=!pass;$("#btnTry").disabled=!pass;
+  return pass;
+}
+function build(src){
+  let out=src.split(A_STYLE).join(PV_CSS+"\n</style>");
+  out=out.split(A_PLAN).join(R_PLAN);
+  out=out.split(A_START).join(PV_MODULE+"\n\n"+A_START);
+  return out;
+}
+function accept(src,name){
+  SRC=src;FILE_NAME=name||"montazh-v1.html";
+  $("#fileLine").innerHTML=ICO.file+'<span>Файл: <b>'+esc(FILE_NAME)+'</b> · '+Math.round(src.length/1024)+' КБ</span>';
+  const list=checks(src),pass=paint(list);
+  if(pass){
+    OUT=build(SRC);
+    toast("Проверка пройдена. Новый файл готов: +"+Math.round((OUT.length-SRC.length)/1024)+" КБ.","ok");
+  }else{
+    OUT="";
+    toast("Места вставки не совпали — ничего не создаю.","err");
+  }
+}
+async function fromSite(){
+  $("#fileLine").innerHTML='<span class="spin"></span><span>Беру montazh-v1.html рядом с этой страницей…</span>';
+  try{
+    const res=await fetch("montazh-v1.html",{cache:"no-store"});
+    if(!res.ok)throw new Error("http "+res.status);
+    const txt=await res.text();
+    if(txt.indexOf("titan_montazh_v1")<0)throw new Error("не тот файл");
+    accept(txt,"montazh-v1.html");
+  }catch(err){
+    $("#fileLine").innerHTML=ICO.alert+'<span>Сам взять не смог ('+esc(err.message)+'). Выбери файл кнопкой рядом — или открой обновлятор по ссылке с сайта.</span>';
+    $("#checks").innerHTML="";
+    const v=$("#verdict");v.className="verdict v-wait";v.innerHTML=ICO.info+"<span>Жду файл вручную</span>";
+    $("#btnDl").disabled=true;$("#btnTry").disabled=true;
+  }
+}
+function saveFile(name,text,type){
+  const blob=new Blob([text],{type:type||"text/html;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$("#btnFetch").onclick=fromSite;
+$("#btnPick").onclick=()=>$("#fileInp").click();
+$("#fileInp").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>accept(String(rd.result),f.name);
+  rd.onerror=()=>toast("Не смог прочитать файл.","err");
+  rd.readAsText(f);
+  e.target.value="";
+};
+$("#btnDl").onclick=()=>{
+  if(!OUT){toast("Сначала проверка должна пройти.","err");return}
+  saveFile("montazh-v1.html",OUT);
+  toast("Новый montazh-v1.html скачан. Положи на GitHub поверх старого.","ok");
+};
+$("#btnTry").onclick=()=>{
+  if(!OUT){toast("Сначала проверка должна пройти.","err");return}
+  const url=URL.createObjectURL(new Blob([OUT],{type:"text/html;charset=utf-8"}));
+  const w=window.open(url,"_blank");
+  if(!w)toast("Браузер закрыл вкладку — просто скачай файл и открой по ссылке.","err");
+  else toast("Открыл новый файл для пробы: зайди под Сергеем, раскрой комнату, тапни по чертежу.","info");
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+fromSite();
+</script>
+</body>
+</html>

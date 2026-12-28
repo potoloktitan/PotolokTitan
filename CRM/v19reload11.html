@@ -300,7 +300,7 @@ button.mc{cursor:pointer}
 </div></div>
 
 <div id="app">
-<header id="top"><span id="o35tag" style="margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#FFB03A,#FF8A5C);color:#231407;font:800 10px Manrope,sans-serif;white-space:nowrap">v35 • файл</span>
+<header id="top"><span id="o41tag" style="margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#FFB03A,#FF8A5C);color:#231407;font:800 10px Manrope,sans-serif;white-space:nowrap;cursor:pointer">v41 • файл</span>
 <div class="br"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#131B3A"/><path d="M7 25V13l11-5 11 5v12z" fill="#1A2242" stroke="#35E0FF" stroke-width="1.6"/><circle cx="13" cy="15" r="1.4" fill="#FFB03A"/><circle cx="23" cy="15" r="1.4" fill="#FFB03A"/><path d="M10 22h16" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
 <div><b>ТИТАН</b><small>замер · смета · кп</small></div></div>
 <div class="nav" id="nav"></div>
@@ -3156,12 +3156,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
-<script>/*O35*/
+
+
+<script>/*O41*/
 
 (function(){
-var T=window.__T||{};
-try{document.title=document.title.replace(/\s*·\s*v\d+$/,'')+' · v35';console.log('TITAN v35 inline-chips')}catch(e){}
-var WB=null,WSIG='',SN=null,SSIG='',HOLD=null,FILMH=null,PEND=false;
+var T={};
+var LINKED=false,LINKTRIES=0;
+function link(){
+ var w=window.__T;
+ if(w&&typeof w.R==='function'){T=w;LINKED=true;return true}
+ LINKED=false;return false;
+}
+var ERR=[];
+window.addEventListener('error',function(e){ERR.push(String(e.message||e).slice(0,120));if(ERR.length>6)ERR.shift();mark()});
+try{document.title=document.title.replace(/\s*·\s*v\d+$/,'')+' · v41'}catch(e){}
+var HOLD=null,FILMH=null,ROWS=null,RSIG='',OPENP=null,OPENI=null,SN=null,SSIG='',PEND=false,COACHKILL=0;
 var SVC=/гибк|обработк|монтаж|установк|демонтаж|выезд|заглушк|брус|доставк|подъём|подъем|сверлен|отверст|резк|спайк|пайк/i;
 function $(id){return document.getElementById(id)}
 function esc(x){try{return T.E?T.E(String(x)):String(x)}catch(e){return String(x)}}
@@ -3169,98 +3179,141 @@ function icn(k){try{return T.ic?T.ic(k):''}catch(e){return ''}}
 function sl(n,q){return '<div class="sl"><span class="n"><b>'+esc(n)+'</b></span><span class="q">'+esc(q)+'</span></div>'}
 function room(){try{return T.R?T.R():null}catch(e){return null}}
 function order(){try{return T.O?T.O():null}catch(e){return null}}
+function tool(){try{return (T.S&&T.S.tool)||'select'}catch(e){return 'select'}}
+function wallSel(){try{return (T.S&&T.S.sw!=null)}catch(e){return false}}
 function activeTab(){var b=document.querySelector('#pTabs .on')||document.querySelector('#mTabs .on');return b?(b.getAttribute('data-tab')||''):''}
 function bodyEl(){var w=window.innerWidth>1080;var pb=$('pBody'),mb=$('mBody');return w?(pb||mb):(mb||pb)}
 function queue(){if(PEND)return;PEND=true;requestAnimationFrame(function(){PEND=false;sync()})}
 function mark(){try{
- var t=$('o35tag');
- if(!t){var host=$('top')||document.querySelector('header')||document.body;if(!host)return;t=document.createElement('span');t.id='o35tag';host.appendChild(t)}
- t.textContent='v35 • живой';
- t.style.cssText='margin-left:6px;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#3DDC97,#2BB3A3);color:#04140E;font:800 10px Manrope,sans-serif;white-space:nowrap';
+ var t=$('o41tag');
+ if(!t){var host=$('top')||document.querySelector('header')||document.body;if(!host)return;t=document.createElement('span');t.id='o41tag';host.appendChild(t);
+  t.addEventListener('click',selfTest)}
+ var live=LINKED||(typeof T.R==='function');
+ t.textContent=live?(ERR.length?'v41 • ошибки '+ERR.length:'v41 • живой'):'v41 • жду связку';
+ t.style.cssText='margin-left:6px;padding:2px 8px;border-radius:9px;background:'+(live&&!ERR.length?'linear-gradient(135deg,#3DDC97,#2BB3A3)':'linear-gradient(135deg,#FFB03A,#FF8A5C)')+';color:#04140E;font:800 10px Manrope,sans-serif;white-space:nowrap;cursor:pointer';
 }catch(e){}}
-function opts(){
+function selfTest(){
+ var old=$('o41test');if(old){old.remove();return}
+ var r=room();
+ var lines=[];
+ lines.push('Версия модуля: v41');
+ lines.push('Связка __T: '+(LINKED?'подхвачена':'ещё нет (войди по PIN)'));
+ lines.push('Попыток подхвата: '+LINKTRIES);
+ lines.push('Открытая вкладка: '+(activeTab()||'не определена'));
+ lines.push('Стена выбрана: '+(wallSel()?'да':'нет'));
+ lines.push('Комната на чертеже: '+(r?r.name:'нет'));
+ lines.push('Блок профилей и вставок: '+(ROWS&&ROWS.isConnected?'на месте':'не вставлен'));
+ lines.push('Блок Состава потолка: '+(SN&&SN.isConnected?'на месте':'не вставлен'));
+ lines.push('3D-слой: '+(OV?'создан':'не создан'));
+ lines.push('Подсказка точки подавлена раз: '+COACHKILL);
+ lines.push('Ошибки страницы: '+(ERR.length?ERR.join(' | '):'нет'));
+ var d=document.createElement('div');d.id='o41test';
+ d.style.cssText='position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:2147483647;background:#0E1424;border:1px solid rgba(53,224,255,.5);border-radius:14px;padding:14px;max-width:440px;width:calc(100vw - 30px);box-shadow:0 24px 70px rgba(0,0,0,.75)';
+ var h='<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="flex:1;font:800 13px Manrope,sans-serif;color:#35E0FF">Самопроверка v41</b><button class="b x" id="o41tx">✕</button></div>';
+ for(var i=0;i<lines.length;i++){h+='<div style="font:600 11.5px/1.6 Manrope,sans-serif;color:#EAEEFA;border-bottom:1px solid rgba(150,170,225,.15);padding:4px 0">'+esc(lines[i])+'</div>'}
+ h+='<div style="font:600 10.5px Manrope,sans-serif;color:#93A0C4;margin-top:8px">Пришли этот скрин, если что-то не работает.</div>';
+ d.innerHTML=h;document.body.appendChild(d);
+ $('o41tx').addEventListener('click',function(){d.remove()});
+}
+function killCoach(){
+ if(tool()==='select')return;
+ var els=document.querySelectorAll('div');
+ for(var i=0;i<els.length;i++){
+  var el=els[i];
+  if(el.childElementCount>6)continue;
+  var tx=el.textContent||'';
+  if(tx.indexOf('Точка выбрана')<0||tx.length>220)continue;
+  var root=el;var p=el;
+  while(p&&p!==document.body){if(getComputedStyle(p).position==='fixed'){root=p;break}p=p.parentElement}
+  if(root.style.display!=='none'){root.style.display='none';COACHKILL++}
+ }
+}
+try{
+ new MutationObserver(function(muts){
+  for(var i=0;i<muts.length;i++){
+   var ad=muts[i].addedNodes;
+   for(var k=0;k<ad.length;k++){
+    var n=ad[k];
+    if(n.nodeType===1&&n.textContent&&n.textContent.indexOf('Точка выбрана')>=0){killCoach();return}
+   }
+  }
+ }).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+document.addEventListener('pointerup',function(){setTimeout(killCoach,0)},true);
+function profOpts(){
  var src=null,d=$('t7PDef');if(d&&d.options&&d.options.length)src=d;
  if(!src){var w=$('t7Walls');var s=w&&w.querySelector('select');if(s&&s.options.length)src=s}
  var out=[];
  if(src){for(var i=0;i<src.options.length;i++){var v=src.options[i].value,t=src.options[i].textContent||'';
   if(v==='')continue;if(SVC.test(t))continue;out.push({v:v,t:t})}}
- if(!out.length)out=[{v:'alu',t:'Алюминий'},{v:'pvh',t:'ПВХ'}];
+ if(!out.length)out=[{v:'alu',t:'Алюминиевый стеновой'},{v:'pvh',t:'ПВХ'}];
+ var hasAlu=false;for(var k=0;k<out.length;k++){if(/алюмин/i.test(out[k].t))hasAlu=true}
+ if(!hasAlu)out.unshift({v:'alu',t:'Алюминиевый стеновой'});
  out.push({v:'',t:'Без профиля'});
  return out;
 }
-function inList(v){var l=opts();for(var i=0;i<l.length;i++){if(l[i].v===v)return true}return false}
-function nameOf(v){if(v===null||v===undefined)return 'не задан';if(v==='')return 'Без профиля';var l=opts();for(var i=0;i<l.length;i++){if(l[i].v===v)return l[i].t}return 'не задан'}
-function curOf(r,i){
- var raw=(i===null)?r.profDef:((r.wallProf&&r.wallProf[i]!=null)?r.wallProf[i]:r.profDef);
- if(raw===undefined||raw===null)return null;
- if(raw==='')return '';
- return inList(raw)?raw:null;
-}
-function wallTitle(r,i){
- var L='ABCDEFGH';
- if(i===null)return 'По умолчанию';
+function insOpts(){return [{v:'white',t:'Белая вставка'},{v:'color',t:'Цветная вставка'},{v:'none',t:'Без вставки'}]}
+function nameOf(v,l,dflt){if(v===null||v===undefined)return dflt;for(var i=0;i<l.length;i++){if(l[i].v===v)return l[i].t}return dflt}
+function curP(r,i){var raw=(i===null)?r.profDef:((r.wallProf&&r.wallProf[i]!=null)?r.wallProf[i]:r.profDef);
+ if(raw===undefined||raw===null){var l=profOpts();for(var k=0;k<l.length;k++){if(/алюмин/i.test(l[k].t))return l[k].v}return l[0].v}
+ return raw}
+function curI(r,i){var raw=(i===null)?r.insDef:((r.wallIns&&r.wallIns[i]!=null)?r.wallIns[i]:r.insDef);
+ return (raw===undefined||raw===null)?'white':raw}
+function wallTitle(r,i){var L='ABCDEFGH';if(i===null)return 'По умолчанию';
  var a=r.pts[i],b=r.pts[(i+1)%r.pts.length];
- return L[i]+'–'+L[(i+1)%r.pts.length]+' · '+Math.hypot(b.x-a.x,b.y-a.y).toFixed(2)+' м';
-}
-function chipsHTML(r,key,list){
- var cur=curOf(r,key==='def'?null:parseInt(key,10));
- var h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">';
- for(var i=0;i<list.length;i++){
-  var on=(cur!==null&&list[i].v===cur);
-  h+='<button data-o35w="'+key+'" data-o35v="'+esc(list[i].v)+'" style="padding:6px 9px;border-radius:8px;border:1px solid '+(on?'#35E0FF':'rgba(150,170,225,.3)')+';background:'+(on?'rgba(53,224,255,.18)':'rgba(20,28,49,.55)')+';color:'+(on?'#35E0FF':'#EAEEFA')+';font:700 10.5px Manrope,sans-serif;cursor:pointer">'+esc(list[i].t)+(on?' ✓':'')+'</button>';
- }
+ return L[i]+'–'+L[(i+1)%r.pts.length]+' · '+Math.hypot(b.x-a.x,b.y-a.y).toFixed(2)+' м'}
+function listHTML(kind,key,cur,opts){
+ var h='<div class="o41list" style="max-height:180px;overflow:auto;margin-top:6px;border-top:1px solid rgba(150,170,225,.2);padding-top:6px">';
+ for(var i=0;i<opts.length;i++){var on=(opts[i].v===cur);
+  h+='<button data-o41'+kind+'pick="'+esc(opts[i].v)+'" data-o41key="'+key+'" style="display:block;width:100%;text-align:left;padding:9px 10px;margin:3px 0;border-radius:8px;border:1px solid '+(on?'#35E0FF':'rgba(150,170,225,.25)')+';background:'+(on?'rgba(53,224,255,.15)':'rgba(20,28,49,.5)')+';color:'+(on?'#35E0FF':'#EAEEFA')+';font:700 11.5px Manrope,sans-serif;cursor:pointer">'+esc(opts[i].t)+(on?' ✓':'')+'</button>'}
  h+='</div>';return h;
 }
-function wallsRender(){
- if(!WB)return;var r=room();if(!r||!r.pts||!r.pts.length)return;
- var list=opts();
- var h='<h5>'+icn('ru')+'Профиль по каждой стене</h5>';
- h+='<div style="border:1px solid rgba(150,170,225,.22);border-radius:10px;padding:8px;margin-bottom:6px">';
- h+='<div style="display:flex;align-items:baseline;gap:6px"><b style="font:800 11px Manrope,sans-serif;flex:1">По умолчанию</b><span data-o35name="def" style="font:700 10.5px Manrope,sans-serif;color:'+(curOf(r,null)===null?'#FFB03A':'#35E0FF')+'">'+esc(nameOf(curOf(r,null)))+'</span></div>';
- h+=chipsHTML(r,'def',list);
- h+='</div>';
- for(var i=0;i<r.pts.length;i++){
-  var cv=curOf(r,i);
-  h+='<div style="border:1px solid rgba(150,170,225,.22);border-radius:10px;padding:8px;margin-bottom:6px">';
-  h+='<div style="display:flex;align-items:baseline;gap:6px"><b style="font:800 11px Manrope,sans-serif;flex:1">'+esc(wallTitle(r,i))+'</b><span data-o35name="'+i+'" style="font:700 10.5px Manrope,sans-serif;color:'+(cv===null?'#FFB03A':'#35E0FF')+'">'+esc(nameOf(cv))+'</span></div>';
-  h+=chipsHTML(r,String(i),list);
+function rowsRender(){
+ if(!ROWS)return;var r=room();if(!r||!r.pts||!r.pts.length)return;
+ var pl=profOpts(),il=insOpts();
+ var h='<h5>'+icn('ru')+'Стены · профиль и вставка</h5>';
+ var keys=['def'];for(var i=0;i<r.pts.length;i++)keys.push(String(i));
+ for(var k=0;k<keys.length;k++){
+  var key=keys[k],idx=(key==='def')?null:parseInt(key,10);
+  var cp=curP(r,idx),ci=curI(r,idx);
+  h+='<div style="border:1px solid rgba(150,170,225,.22);border-radius:10px;padding:8px;margin-bottom:7px">';
+  h+='<div style="font:800 11.5px Manrope,sans-serif;margin-bottom:5px">'+esc(wallTitle(r,idx))+'</div>';
+  h+='<div style="display:flex;align-items:center;gap:6px"><span style="flex:1;font:600 11px Manrope,sans-serif;color:#93A0C4">Профиль</span><span style="font:700 11px Manrope,sans-serif;color:#35E0FF">'+esc(nameOf(cp,pl,'не задан'))+'</span><button class="b x" data-o41ptoggle="'+key+'">'+(OPENP===key?'Свернуть':'Изменить')+'</button></div>';
+  if(OPENP===key)h+=listHTML('p',key,cp,pl);
+  h+='<div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span style="flex:1;font:600 11px Manrope,sans-serif;color:#93A0C4">Вставка</span><span style="font:700 11px Manrope,sans-serif;color:#3DDC97">'+esc(nameOf(ci,il,'не задана'))+'</span><button class="b x" data-o41itoggle="'+key+'">'+(OPENI===key?'Свернуть':'Изменить')+'</button></div>';
+  if(OPENI===key)h+=listHTML('i',key,ci,il);
   h+='</div>';
  }
- h+='<div class="nt" style="margin:6px 0 0">'+icn('no')+'<div>Кнопки профилей всегда видны. Тап — выбор сохраняется сразу и подсвечивается. Ничего не всплывает и не закрывается.</div></div>';
- WB.innerHTML=h;
- var bs=WB.querySelectorAll('[data-o35w]');
- for(var k=0;k<bs.length;k++){(function(btn){
-  btn.addEventListener('click',function(e){
-   e.stopPropagation();e.preventDefault();
-   var w=btn.getAttribute('data-o35w'),v=btn.getAttribute('data-o35v');
-   var rr=room();if(!rr)return;
-   if(w==='def'){rr.profDef=v}else{rr.wallProf=rr.wallProf||{};rr.wallProf[parseInt(w,10)]=v}
-   try{T.save()}catch(err){}
-   var key=w;var cur=curOf(rr,key==='def'?null:parseInt(key,10));
-   var group=WB.querySelectorAll('[data-o35w="'+key+'"]');
-   for(var g=0;g<group.length;g++){
-    var on=(cur!==null&&group[g].getAttribute('data-o35v')===cur);
-    group[g].style.borderColor=on?'#35E0FF':'rgba(150,170,225,.3)';
-    group[g].style.background=on?'rgba(53,224,255,.18)':'rgba(20,28,49,.55)';
-    group[g].style.color=on?'#35E0FF':'#EAEEFA';
-    var txt=group[g].textContent.replace(' ✓','');
-    group[g].textContent=txt+(on?' ✓':'');
-   }
-   var nm=WB.querySelector('[data-o35name="'+key+'"]');
-   if(nm){nm.textContent=nameOf(cur);nm.style.color=(cur===null?'#FFB03A':'#35E0FF')}
-   WSIG=sigOf(rr);
-  });
- })(bs[k])}
+ h+='<div class="nt" style="margin:6px 0 0">'+icn('no')+'<div>По умолчанию: алюминиевый профиль и белая вставка по всему периметру. Списки открываются в строке и стоят, пока не выберешь. Размеры и диагонали — в таблицах выше.</div></div>';
+ ROWS.innerHTML=h;
+ var pt=ROWS.querySelectorAll('[data-o41ptoggle]');
+ for(var a=0;a<pt.length;a++){(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var key=b.getAttribute('data-o41ptoggle');OPENP=(OPENP===key)?null:key;OPENI=null;rowsRender()})})(pt[a])}
+ var it=ROWS.querySelectorAll('[data-o41itoggle]');
+ for(var c=0;c<it.length;c++){(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var key=b.getAttribute('data-o41itoggle');OPENI=(OPENI===key)?null:key;OPENP=null;rowsRender()})})(it[c])}
+ var pp=ROWS.querySelectorAll('[data-o41ppick]');
+ for(var d=0;d<pp.length;d++){(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var key=b.getAttribute('data-o41key'),v=b.getAttribute('data-o41ppick');var rr=room();if(!rr)return;
+  if(key==='def'){rr.profDef=v}else{rr.wallProf=rr.wallProf||{};rr.wallProf[parseInt(key,10)]=v}
+  try{T.save()}catch(err){}
+  OPENP=null;RSIG='';rowsRender();try{T.all()}catch(err){}
+ })})(pp[d])}
+ var ip=ROWS.querySelectorAll('[data-o41ipick]');
+ for(var f=0;f<ip.length;f++){(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var key=b.getAttribute('data-o41key'),v=b.getAttribute('data-o41ipick');var rr=room();if(!rr)return;
+  if(key==='def'){rr.insDef=v}else{rr.wallIns=rr.wallIns||{};rr.wallIns[parseInt(key,10)]=v}
+  try{T.save()}catch(err){}
+  OPENI=null;RSIG='';rowsRender();
+ })})(ip[f])}
 }
-function sigOf(r){return JSON.stringify([r.id,r.profDef===undefined?null:r.profDef,r.wallProf||{},r.pts.map(function(p){return [p.x,p.y]}),opts().map(function(o){return o.v})])}
-function wallsMount(B,r){
- var sig=sigOf(r);
- if(!WB){WB=document.createElement('div');WB.className='bk';WB.id='o35prof';WB.style.cssText='--k:var(--am)';
-  WB.addEventListener('pointerdown',function(e){e.stopPropagation()},false);
-  WB.addEventListener('click',function(e){e.stopPropagation()},false);
-  WSIG=sig;wallsRender()}
- else if(WSIG!==sig){WSIG=sig;wallsRender()}
- if(WB.parentNode!==B)B.appendChild(WB);
+function rowsMount(B,r){
+ var sig=JSON.stringify([r.id,r.profDef===undefined?null:r.profDef,r.wallProf||{},r.insDef===undefined?null:r.insDef,r.wallIns||{},r.pts.map(function(p){return [p.x,p.y]}),profOpts().map(function(o){return o.v})]);
+ if(!ROWS){ROWS=document.createElement('div');ROWS.className='bk';ROWS.id='o41prof';ROWS.style.cssText='--k:var(--am)';
+  ROWS.addEventListener('pointerdown',function(e){e.stopPropagation()},false);
+  RSIG=sig;rowsRender()}
+ else if(RSIG!==sig&&OPENP===null&&OPENI===null){RSIG=sig;rowsRender()}
+ if(ROWS.parentNode!==B)B.appendChild(ROWS);
 }
 function ordersBar(){try{
  var host=document.querySelector('#ctr .r2');if(!host)return;var s=$('ordSel');
@@ -3284,35 +3337,33 @@ function topBtn(){try{
 }catch(e){}}
 function specRender(){
  if(!SN)return;var r=room(),o=order();if(!r)return;
- var h='<div class="bk" style="--k:var(--cy)"><h5>'+icn('ru')+'Состав потолка · '+esc(r.name)+'</h5>';
+ var h='<div class="bk" style="--k:var(--cy)"><h5>'+icn('ru')+'Состав потолка на чертеже · '+esc(r.name)+'</h5>';
  try{if(r.pts&&r.pts.length>=3&&r.closed!==false){var A=0,P=0;
   try{var cc=T.cut(o,r);A=cc?cc.A:T.area(r)}catch(e){try{A=T.area(r)}catch(e2){}}
   try{P=T.per(r)}catch(e){}
   h+=sl('Площадь',T.r2(A)+' м²')+sl('Периметр',T.r2(P)+' м')+sl('Высота',r.h+' м')+sl('Углов',r.pts.length)}
   else h+='<div class="nt a">Контур не замкнут</div>'}catch(e){}
- h+='</div><div class="bk" style="--k:var(--am)"><h5>'+icn('ly')+'Элементы на потолке</h5>';
+ h+='</div><div class="bk" style="--k:var(--am)"><h5>'+icn('ly')+'Элементы этого потолка</h5>';
  try{var cnt={},len={};(r.els||[]).forEach(function(e){cnt[e.type]=(cnt[e.type]||0)+1;
    try{var d=T.td(e.type);if(d&&d.line)len[e.type]=(len[e.type]||0)+T.elen(e)}catch(err){}});
-  var ks=Object.keys(cnt);if(!ks.length)h+='<div class="nt" style="margin:0">Пока ничего не размещено</div>';
+  var ks=Object.keys(cnt);if(!ks.length)h+='<div class="nt" style="margin:0">На этом потолке пока ничего не размещено</div>';
   ks.forEach(function(k){var d=null;try{d=T.td(k)}catch(err){}var nm=d?d.n:k;
    var ln=(d&&d.line)?(' · '+T.r2(len[k]||0)+' м'):'';
    h+=sl(esc(nm)+(d&&d.line?' · линия':' · точка'),cnt[k]+' шт'+ln)})}catch(e){}
  h+='</div><div class="bk" style="--k:var(--vi)"><h5>'+icn('bx')+'Позиции сметы по этому потолку</h5>';
  try{var lines=[];try{lines=(T.calc(o,o.q.v).lines)||[]}catch(err){}
-  var has=lines.some(function(l){return l.room||l.roomId});
-  var mine=has?lines.filter(function(l){return (l.room&&l.room===r.name)||(l.roomId&&l.roomId===r.id)}):[];
-  if(!has)h+='<div class="nt" style="margin:0">Позиции считаются по заказу целиком; по потолку смотри элементы выше.</div>';
-  else if(!mine.length)h+='<div class="nt" style="margin:0">Нет позиций по этому потолку</div>';
+  var mine=lines.filter(function(l){return (l.room&&l.room===r.name)||(l.roomId&&l.roomId===r.id)});
+  if(!mine.length)h+='<div class="nt" style="margin:0">По этому потолку позиций пока нет; элементы выше — его состав.</div>';
   mine.forEach(function(l){h+=sl(esc(l.n),l.q+' '+esc(l.u))})}catch(e){}
- h+='</div><div class="bk" style="--k:var(--gr)"><h5>'+icn('pl')+'Из каталога вручную</h5>';
+ h+='</div><div class="bk" style="--k:var(--gr)"><h5>'+icn('pl')+'Каталог этого потолка</h5>';
  try{var cat=r.cat||[];if(!cat.length)h+='<div class="nt" style="margin:0">Пусто</div>';
   cat.forEach(function(x){var live=null;try{(T.S.price||[]).forEach(function(pp){if(pp.id===x.pid)live=pp})}catch(err){}
-   h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-o35q="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'})}catch(e){}
- h+='</div><div class="nt g" style="margin:7px 0 0">'+icn('no')+'<div>Состав только открытого потолка. Весь заказ — кнопка Состав сверху у Свет и 3D.</div></div>';
+   h+='<div class="sl" style="align-items:center"><span class="n"><b>'+esc(live?live.n:x.n)+'</b></span><input type="number" inputmode="decimal" min="0" step="any" data-o41q="'+x.id+'" value="'+x.qty+'" style="width:64px;text-align:right"><span class="q">'+esc(live?live.u:(x.u||''))+'</span></div>'})}catch(e){}
+ h+='</div><div class="nt g" style="margin:7px 0 0">'+icn('no')+'<div>Это состав только того потолка, который сейчас на чертеже. Весь заказ — кнопка Состав сверху у 3D, Свет и Чертёж.</div></div>';
  SN.innerHTML=h;
- var ins=SN.querySelectorAll('input[data-o35q]');
+ var ins=SN.querySelectorAll('input[data-o41q]');
  for(var i=0;i<ins.length;i++){(function(inp){
-  function commit(){var id=inp.getAttribute('data-o35q');var rr=room();if(!rr||!rr.cat)return;
+  function commit(){var id=inp.getAttribute('data-o41q');var rr=room();if(!rr||!rr.cat)return;
    var it=null;rr.cat.forEach(function(x){if(x.id===id)it=x});
    if(it){it.qty=parseFloat(inp.value)||0;try{T.save()}catch(e){}}}
   inp.addEventListener('change',commit);inp.addEventListener('blur',commit);
@@ -3321,35 +3372,239 @@ function specRender(){
 function specMount(B,r,o){
  var sig=JSON.stringify([r.id,r.name,r.h,(r.els||[]).length,(r.cat||[]).map(function(x){return [x.id,x.qty]}),r.pts?r.pts.length:0,o&&o.q?o.q.v:'']);
  var a=document.activeElement;var typing=(SN&&a&&SN.contains(a));
- if(!SN){SN=document.createElement('div');SN.id='o35spec';SSIG=sig;specRender()}
+ if(!SN){SN=document.createElement('div');SN.id='o41spec';SSIG=sig;specRender()}
  else if(SSIG!==sig&&!typing){SSIG=sig;specRender()}
  if(SN.parentNode!==B){B.innerHTML='';B.appendChild(SN)}
 }
+var V={raf:0,yaw:-38,pitch:26,zoom:1,tYaw:-38,tPitch:26,tZoom:1,lab:12,hs:1,walls:true,grid:true,dims:true,elems:true,wire:false,pr:Math.min(2,window.devicePixelRatio||1),ptrs:{},nptr:0,dist:0,down:null,moved:0,hits:[],tipT:0};
+var OV=null,CV=null,CX=null,CTL=null,TIP=null,CHIP=null,BASECV=null;
+function vStyle(){
+ if($('o41css'))return;
+ var s=document.createElement('style');s.id='o41css';
+ s.textContent='#o41ctl::-webkit-scrollbar,.o41list::-webkit-scrollbar{height:8px;width:8px}#o41ctl::-webkit-scrollbar-track,.o41list::-webkit-scrollbar-track{background:#0A0F1C;border-radius:8px}#o41ctl::-webkit-scrollbar-thumb,.o41list::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#4C7DFF,#35E0FF);border-radius:8px}#o41ctl input[type=range]{accent-color:#35E0FF;width:96px}#o41ctl label{display:inline-flex;align-items:center;gap:5px;font:700 10.5px Manrope,sans-serif;color:#93A0C4;white-space:nowrap}#o41ctl .grp{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(150,170,225,.22);border-radius:10px;background:rgba(11,17,32,.85);margin-right:8px}';
+ document.head.appendChild(s);
+}
+function pt3(p,cx,cy,scale,w,h){
+ var x=p.x-cx,y=p.y-cy,z=p.z;
+ var cyw=Math.cos(V.yaw*Math.PI/180),syw=Math.sin(V.yaw*Math.PI/180);
+ var x1=x*cyw-y*syw,y1=x*syw+y*cyw;
+ var cp=Math.cos(V.pitch*Math.PI/180),sp=Math.sin(V.pitch*Math.PI/180);
+ var y2=y1*cp-z*sp,z2=y1*sp+z*cp;
+ var d=16/V.zoom;var f=760/(d+z2);
+ var base=760/16;
+ var k=scale*(f/base);
+ return {x:w/2+x1*k,y:h*0.56+y2*k,s:f,d:z2};
+}
+function vBuild(){
+ vStyle();
+ OV=document.createElement('div');OV.id='o41view';
+ OV.style.cssText='position:absolute;inset:0;z-index:6;display:none;background:radial-gradient(900px 500px at 30% 0%,rgba(76,125,255,.16),transparent 60%),radial-gradient(700px 420px at 80% 100%,rgba(167,139,250,.12),transparent 60%),#070C16';
+ CV=document.createElement('canvas');CV.id='o41cv';
+ CV.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab';
+ OV.appendChild(CV);
+ CHIP=document.createElement('div');CHIP.id='o41chip';
+ CHIP.style.cssText='position:absolute;top:10px;left:10px;padding:6px 11px;border-radius:10px;border:1px solid rgba(53,224,255,.35);background:rgba(11,17,32,.85);color:#35E0FF;font:800 11px Manrope,sans-serif;pointer-events:none';
+ OV.appendChild(CHIP);
+ TIP=document.createElement('div');TIP.id='o41tip';
+ TIP.style.cssText='position:absolute;display:none;padding:7px 11px;border-radius:9px;border:1px solid rgba(255,111,216,.5);background:rgba(20,10,26,.92);color:#FF6FD8;font:800 11.5px Manrope,sans-serif;pointer-events:none;max-width:220px';
+ OV.appendChild(TIP);
+ CTL=document.createElement('div');CTL.id='o41ctl';
+ CTL.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px;border-radius:12px;background:rgba(5,8,15,.72);border:1px solid rgba(150,170,225,.2)';
+ CTL.innerHTML=
+  '<span class="grp"><label>Зум<input id="v41zoom" type="range" min="0.4" max="3" step="0.05" value="1"></label>'+
+  '<label>Поворот<input id="v41yaw" type="range" min="-180" max="180" step="1" value="-38"></label>'+
+  '<label>Наклон<input id="v41pitch" type="range" min="6" max="85" step="1" value="26"></label></span>'+
+  '<span class="grp"><label>Высота стен<input id="v41hs" type="range" min="0.2" max="1.6" step="0.05" value="1"></label>'+
+  '<label>Подписи<input id="v41lab" type="range" min="8" max="20" step="1" value="12"></label></span>'+
+  '<span class="grp"><label><input id="v41dims" type="checkbox" checked>Размеры</label>'+
+  '<label><input id="v41grid" type="checkbox" checked>Сетка</label>'+
+  '<label><input id="v41walls" type="checkbox" checked>Стены</label>'+
+  '<label><input id="v41elems" type="checkbox" checked>Элементы</label>'+
+  '<label><input id="v41wire" type="checkbox">Каркас</label></span>'+
+  '<span class="grp"><label>Качество<select id="v41pr" style="background:#141C31;color:#EAEEFA;border:1px solid rgba(150,170,225,.3);border-radius:7px;padding:3px 6px;font:700 10.5px Manrope,sans-serif"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2" selected>2×</option></select></label>'+
+  '<button class="b x" id="v41reset">Сброс</button><button class="b x g" id="v41png">PNG</button></span>';
+ OV.appendChild(CTL);
+ BASECV.appendChild(OV);
+ CX=CV.getContext('2d');
+ function bind(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn)}
+ bind('v41zoom','input',function(){V.tZoom=parseFloat(this.value)});
+ bind('v41yaw','input',function(){V.tYaw=parseFloat(this.value)});
+ bind('v41pitch','input',function(){V.tPitch=parseFloat(this.value)});
+ bind('v41hs','input',function(){V.hs=parseFloat(this.value)});
+ bind('v41lab','input',function(){V.lab=parseFloat(this.value)});
+ bind('v41dims','change',function(){V.dims=this.checked});
+ bind('v41grid','change',function(){V.grid=this.checked});
+ bind('v41walls','change',function(){V.walls=this.checked});
+ bind('v41elems','change',function(){V.elems=this.checked});
+ bind('v41wire','change',function(){V.wire=this.checked});
+ bind('v41pr','change',function(){V.pr=parseFloat(this.value);vSize()});
+ bind('v41reset','click',function(){V.tYaw=-38;V.tPitch=26;V.tZoom=1;V.hs=1;V.lab=12;V.walls=V.grid=V.dims=V.elems=true;V.wire=false;
+  $('v41zoom').value=1;$('v41yaw').value=-38;$('v41pitch').value=26;$('v41hs').value=1;$('v41lab').value=12;
+  $('v41dims').checked=$('v41grid').checked=$('v41walls').checked=$('v41elems').checked=true;$('v41wire').checked=false});
+ bind('v41png','click',function(){try{var u=CV.toDataURL('image/png');var a=document.createElement('a');a.href=u;a.download='potolok-3d.png';a.click()}catch(e){}});
+ CV.addEventListener('pointerdown',function(e){CV.setPointerCapture(e.pointerId);V.ptrs[e.pointerId]={x:e.clientX,y:e.clientY};V.nptr++;
+  if(V.nptr===1){V.down={x:e.clientX,y:e.clientY};V.moved=0;CV.style.cursor='grabbing'}
+  if(V.nptr===2){var ks=Object.keys(V.ptrs);V.dist=Math.hypot(V.ptrs[ks[0]].x-V.ptrs[ks[1]].x,V.ptrs[ks[0]].y-V.ptrs[ks[1]].y)}});
+ CV.addEventListener('pointermove',function(e){
+  if(!V.ptrs[e.pointerId])return;
+  var p=V.ptrs[e.pointerId];var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(V.nptr===1){V.moved+=Math.abs(dx)+Math.abs(dy);V.tYaw+=dx*0.4;V.tPitch=Math.max(6,Math.min(85,V.tPitch+dy*0.3));
+   $('v41yaw').value=Math.round(((V.tYaw+180)%360+360)%360-180);$('v41pitch').value=Math.round(V.tPitch)}
+  else if(V.nptr===2){var ks=Object.keys(V.ptrs);var d=Math.hypot(V.ptrs[ks[0]].x-V.ptrs[ks[1]].x,V.ptrs[ks[0]].y-V.ptrs[ks[1]].y);
+   if(V.dist>0){V.tZoom=Math.max(0.4,Math.min(3,V.tZoom*(d/V.dist)));$('v41zoom').value=V.tZoom}V.dist=d}});
+ function up(e){if(V.ptrs[e.pointerId]){delete V.ptrs[e.pointerId];V.nptr=Math.max(0,V.nptr-1)}
+  if(V.nptr===0){CV.style.cursor='grab';
+   if(V.down&&V.moved<7){hit(e.clientX,e.clientY)}V.down=null}}
+ CV.addEventListener('pointerup',up);CV.addEventListener('pointercancel',up);
+ CV.addEventListener('wheel',function(e){e.preventDefault();V.tZoom=Math.max(0.4,Math.min(3,V.tZoom*Math.exp(-e.deltaY*0.0012)));$('v41zoom').value=V.tZoom},{passive:false});
+}
+function vSize(){
+ if(!OV||!CV)return;
+ var r=OV.getBoundingClientRect();
+ var w=Math.max(50,r.width),h=Math.max(50,r.height);
+ CV.width=Math.round(w*V.pr);CV.height=Math.round(h*V.pr);
+}
+function vRender(){
+ if(!CX||!OV)return;
+ var w=CV.width/V.pr,h=CV.height/V.pr;
+ CX.setTransform(V.pr,0,0,V.pr,0,0);
+ CX.clearRect(0,0,w,h);
+ var r=room();
+ if(!r||!r.pts||r.pts.length<3){CHIP.textContent='Контур не замкнут';return}
+ var cx=0,cy=0;for(var i=0;i<r.pts.length;i++){cx+=r.pts[i].x;cy+=r.pts[i].y}cx/=r.pts.length;cy/=r.pts.length;
+ var span=0;for(i=0;i<r.pts.length;i++){span=Math.max(span,Math.hypot(r.pts[i].x-cx,r.pts[i].y-cy))}
+ var scale=Math.min(w,h)/(span*2.6||1);
+ var H=(r.h||2.7)*V.hs;
+ var areaTxt='?';try{areaTxt=T.r2(T.area(r))}catch(e){}
+ CHIP.textContent=(r.name||'Потолок')+' · '+areaTxt+' м² · h '+(r.h||2.7)+' м';
+ V.yaw+=(V.tYaw-V.yaw)*0.16;V.pitch+=(V.tPitch-V.pitch)*0.16;V.zoom+=(V.tZoom-V.zoom)*0.16;
+ var faces=[];
+ var n=r.pts.length;
+ if(V.grid){
+  CX.strokeStyle='rgba(150,170,225,.14)';CX.lineWidth=1;
+  var g=Math.ceil(span+2);
+  for(var gx=-g;gx<=g;gx++){
+   var a=pt3({x:cx+gx,y:cy-g,z:0},cx,cy,scale,w,h),b=pt3({x:cx+gx,y:cy+g,z:0},cx,cy,scale,w,h);
+   CX.beginPath();CX.moveTo(a.x,a.y);CX.lineTo(b.x,b.y);CX.stroke();
+   a=pt3({x:cx-g,y:cy+gx,z:0},cx,cy,scale,w,h);b=pt3({x:cx+g,y:cy+gx,z:0},cx,cy,scale,w,h);
+   CX.beginPath();CX.moveTo(a.x,a.y);CX.lineTo(b.x,b.y);CX.stroke();
+  }
+ }
+ var hues=['76,125,255','53,224,255','167,139,250','61,220,151','255,176,58','255,111,216'];
+ if(V.walls&&!V.wire){
+  for(i=0;i<n;i++){
+   var a2=r.pts[i],b2=r.pts[(i+1)%n];
+   var p0=pt3({x:a2.x,y:a2.y,z:0},cx,cy,scale,w,h),p1=pt3({x:b2.x,y:b2.y,z:0},cx,cy,scale,w,h);
+   var p2=pt3({x:b2.x,y:b2.y,z:H},cx,cy,scale,w,h),p3=pt3({x:a2.x,y:a2.y,z:H},cx,cy,scale,w,h);
+   faces.push({d:(p0.d+p1.d+p2.d+p3.d)/4,pts:[p0,p1,p2,p3],col:hues[i%hues.length],wall:true});
+  }
+ }
+ var ceil=[];for(i=0;i<n;i++){ceil.push(pt3({x:r.pts[i].x,y:r.pts[i].y,z:H},cx,cy,scale,w,h))}
+ var cd=0;for(i=0;i<ceil.length;i++)cd+=ceil[i].d;cd/=ceil.length;
+ faces.push({d:cd-0.01,pts:ceil,col:'53,224,255',wall:false});
+ faces.sort(function(a,b){return b.d-a.d});
+ for(i=0;i<faces.length;i++){
+  var f=faces[i];
+  CX.beginPath();CX.moveTo(f.pts[0].x,f.pts[0].y);
+  for(var k=1;k<f.pts.length;k++)CX.lineTo(f.pts[k].x,f.pts[k].y);
+  CX.closePath();
+  if(V.wire){CX.strokeStyle='rgba('+f.col+',.8)';CX.lineWidth=1.2;CX.stroke()}
+  else{CX.fillStyle='rgba('+f.col+','+(f.wall?0.10:0.14)+')';CX.fill();
+   CX.strokeStyle='rgba('+f.col+','+(f.wall?0.55:0.9)+')';CX.lineWidth=f.wall?1.2:2;CX.stroke()}
+ }
+ if(V.dims){
+  CX.font='800 '+V.lab+'px Manrope,sans-serif';CX.textAlign='center';CX.textBaseline='middle';
+  var L='ABCDEFGH';
+  for(i=0;i<n;i++){
+   var a3=r.pts[i],b3=r.pts[(i+1)%n];
+   var mx=(a3.x+b3.x)/2,my=(a3.y+b3.y)/2;
+   var nx=-(b3.y-a3.y),ny=(b3.x-a3.x);var nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+   var q=pt3({x:mx+nx*0.35,y:my+ny*0.35,z:H},cx,cy,scale,w,h);
+   var len=Math.hypot(b3.x-a3.x,b3.y-a3.y)*100;
+   var txt=L[i]+'–'+L[(i+1)%n]+' '+len.toFixed(0)+' см';
+   var tw=CX.measureText(txt).width;
+   CX.fillStyle='rgba(7,12,22,.85)';CX.fillRect(q.x-tw/2-5,q.y-V.lab/2-4,tw+10,V.lab+8);
+   CX.strokeStyle='rgba(255,176,58,.5)';CX.lineWidth=1;CX.strokeRect(q.x-tw/2-5,q.y-V.lab/2-4,tw+10,V.lab+8);
+   CX.fillStyle='#FFB03A';CX.fillText(txt,q.x,q.y);
+  }
+ }
+ V.hits=[];
+ if(V.elems){
+  (r.els||[]).forEach(function(e){
+   var q=pt3({x:e.x,y:e.y,z:H},cx,cy,scale,w,h);
+   var nm=e.type;try{var d=T.td(e.type);if(d&&d.n)nm=d.n}catch(err){}
+   V.hits.push({x:q.x,y:q.y,n:nm,t:e.type});
+   CX.beginPath();CX.arc(q.x,q.y,7,0,6.283);
+   CX.fillStyle='rgba(255,111,216,.9)';CX.fill();
+   CX.strokeStyle='#070C16';CX.lineWidth=2;CX.stroke();
+   CX.fillStyle='#070C16';CX.font='900 8px Manrope,sans-serif';CX.textAlign='center';CX.textBaseline='middle';
+   CX.fillText(String(nm).charAt(0).toUpperCase(),q.x,q.y+0.5);
+  });
+ }
+}
+function hit(cx,cy){
+ if(!OV)return;
+ var rect=CV.getBoundingClientRect();
+ var x=cx-rect.left,y=cy-rect.top;
+ var best=null,bd=18;
+ for(var i=0;i<V.hits.length;i++){var d=Math.hypot(V.hits[i].x-x,V.hits[i].y-y);if(d<bd){bd=d;best=V.hits[i]}}
+ if(best){
+  TIP.textContent=best.n+' · '+best.t;
+  TIP.style.display='block';
+  TIP.style.left=Math.max(6,Math.min(rect.width-160,best.x+10))+'px';
+  TIP.style.top=Math.max(6,best.y-34)+'px';
+  clearTimeout(V.tipT);V.tipT=setTimeout(function(){TIP.style.display='none'},2600);
+ }else{TIP.style.display='none'}
+}
+function vLoop(){V.raf=requestAnimationFrame(vLoop);vRender()}
+function vStart(){if(!V.raf)vLoop()}
+function vStop(){if(V.raf){cancelAnimationFrame(V.raf);V.raf=0}}
 function sync(){try{
- mark();
+ link();mark();
+ if(!LINKED){return}
+ killCoach();
  var side=$('side');if(side&&side.style.display!=='none')side.style.display='none';
  ordersBar();topBtn();
  if(!HOLD){HOLD=document.createElement('div');HOLD.style.display='none';document.body.appendChild(HOLD)}
  if(!FILMH){FILMH=document.createElement('div');FILMH.style.display='none';document.body.appendChild(FILMH)}
  var t=activeTab(),B=bodyEl();if(!B)return;
+ var isWalls=(t==='walls')||!!B.querySelector('input[data-wl]');
  var f=$('t7Film');
- if(f){if(t==='props'){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}
-  else if(f.parentNode!==FILMH){FILMH.appendChild(f);f.style.display='none'}}
+ if(f){
+  if(t==='props'&&!isWalls&&!wallSel()){if(f.parentNode!==B)B.appendChild(f);f.style.display='';f.style.visibility=''}
+  else if(f.parentNode!==FILMH){FILMH.appendChild(f);f.style.display='none';f.style.visibility='hidden'}
+ }
  var p=$('t7Prof');
  if(p){if(p.parentNode!==HOLD)HOLD.appendChild(p);p.style.display='none';p.style.visibility='hidden'}
  var lb=document.querySelectorAll('#pTabs button[data-tab="light"],#mTabs button[data-tab="light"]');
  for(var i=0;i<lb.length;i++){if(lb[i].style.display!=='none')lb[i].style.display='none'}
  var r=room(),o=order();
- var isWalls=(t==='walls')||!!B.querySelector('input[data-wl]');
- if(isWalls&&r){wallsMount(B,r)}
- else if(WB&&WB.parentNode!==HOLD){HOLD.appendChild(WB)}
+ if(isWalls&&r){rowsMount(B,r)}
+ else if(ROWS&&ROWS.parentNode!==HOLD){HOLD.appendChild(ROWS);OPENP=null;OPENI=null}
  if(t==='spec'&&r)specMount(B,r,o);
-}catch(e){}}
+ var cv=$('cv')||document.querySelector('#ctr canvas');
+ var is3d=false;try{is3d=(T.S&&T.S.cv==='3d')}catch(e){}
+ if(cv&&cv.parentElement){
+  var par=cv.parentElement;
+  if(getComputedStyle(par).position==='static')par.style.position='relative';
+  if(!OV){BASECV=par;vBuild();vSize()}
+  if(is3d){OV.style.display='block';cv.style.visibility='hidden';
+   var rr=OV.getBoundingClientRect();
+   if(Math.abs(CV.width/V.pr-rr.width)>2||Math.abs(CV.height/V.pr-rr.height)>2)vSize();
+   vStart()}
+  else{OV.style.display='none';cv.style.visibility='';vStop();if(TIP)TIP.style.display='none'}
+ }
+}catch(e){ERR.push('sync: '+String(e.message||e).slice(0,100));if(ERR.length>6)ERR.shift();mark()}}
+var POLL=setInterval(function(){
+ LINKTRIES++;
+ if(link()){clearInterval(POLL);sync();setTimeout(sync,300);setTimeout(sync,1200)}
+ else{mark();if(LINKTRIES>240)clearInterval(POLL)}
+},500);
 try{
  var ob=new MutationObserver(function(){queue()});
- ['pTabs','mTabs'].forEach(function(id){var el=$(id);if(el)ob.observe(el,{childList:true})});
+ ['pTabs','mTabs','pBody','mBody'].forEach(function(id){var el=$(id);if(el)ob.observe(el,{childList:true})});
 }catch(e){}
-window.addEventListener('resize',queue);
+window.addEventListener('resize',function(){vSize();queue()});
 sync();setTimeout(sync,250);setTimeout(sync,900);setTimeout(sync,2000);
 })();
 
