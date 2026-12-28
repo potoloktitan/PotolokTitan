@@ -501,6 +501,90 @@ body.pv-lock{overflow:hidden}
 .pv-chip-all{border-color:#3DDC9744;color:#3DDC97}
 .pv-chip-all.on{background:linear-gradient(135deg,#2BC98A,#7FD84C);color:#03211A;border-color:#3DDC9788}
 
+
+/* TITAN-ONBOARD-v3 · крупные цифры размеров + обучение */
+.pv-dimt{stroke-width:4.6px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.pv-hint{font-size:12px;animation:pvHintPulse 2.4s ease-in-out 3}
+@keyframes pvHintPulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,238,0)}50%{box-shadow:0 0 0 3px rgba(45,212,238,.16)}}
+
+/* ---- памятка первого входа ---- */
+body.tm-lock{overflow:hidden}
+.tm{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -10%,#13233F 0%,#0B1424 45%,#070C16 100%);
+  opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.tm.in{opacity:1;transform:none}
+.tm-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tm-art .b1{position:absolute;width:70vw;height:70vw;left:-22vw;top:-26vw;border-radius:50%;filter:blur(70px);opacity:.55;
+  background:radial-gradient(circle,#123C5E,transparent 65%);animation:tmDrift 24s ease-in-out infinite alternate}
+.tm-art .b2{position:absolute;width:60vw;height:60vw;right:-20vw;bottom:-24vw;border-radius:50%;filter:blur(70px);opacity:.45;
+  background:radial-gradient(circle,#3A2A08,transparent 65%);animation:tmDrift 32s ease-in-out infinite alternate-reverse}
+@keyframes tmDrift{to{transform:translate(5vw,4vh) scale(1.12)}}
+.tm-art svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.tm-scroll{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 16px 14px}
+.tm-in{max-width:540px;margin:0 auto}
+.tm-mark{font-size:22px;font-weight:900;letter-spacing:8px;color:#EAF1FB}
+.tm-line{height:3px;width:150px;margin:5px 0 13px;border-radius:3px;background:linear-gradient(90deg,#FFB224,#2DD4EE,#4D8DFF);position:relative}
+.tm-line::before,.tm-line::after{content:"";position:absolute;top:-2px;width:7px;height:7px;border-radius:50%;background:#FFB224}
+.tm-line::before{left:0}.tm-line::after{right:0;background:#2DD4EE}
+.tm-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:#2DD4EE12;
+  border:1px solid #2DD4EE3D;color:#2DD4EE;font-size:10.5px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+.tm-hi{margin:12px 0 3px;color:#2DD4EE;font-size:13px;font-weight:800}
+.tm h2{font-size:24px;font-weight:900;line-height:1.2;letter-spacing:.2px}
+.tm-lead{margin-top:7px;color:#8FA3C0;font-size:13.5px;max-width:460px}
+.tm-list{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.tm-item{position:relative;display:flex;gap:12px;padding:13px 14px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,#152238,#101A2C);border:1px solid #243654;
+  animation:tmRise .5s calc(var(--i)*.07s) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes tmRise{from{opacity:0;transform:translateY(14px)}}
+.tm-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.tm-n{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:900;
+  color:#04121E;background:var(--g);box-shadow:0 8px 20px -10px var(--c)}
+.tm-tx{flex:1;min-width:0;position:relative;z-index:1}
+.tm-tx b{display:block;font-size:14.5px;font-weight:800;margin-bottom:3px}
+.tm-tx p{font-size:12.5px;color:#8FA3C0;line-height:1.5}
+.tm-wm{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--c);opacity:.13;pointer-events:none}
+.tm-wm svg{width:52px;height:52px}
+.tm-foot{position:relative;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #243654;
+  background:linear-gradient(180deg,rgba(9,15,27,.75),rgba(9,15,27,.99))}
+.tm-fin{max-width:540px;margin:0 auto}
+.tm-note{font-size:11.5px;color:#5C7091;font-weight:600;text-align:center;margin-bottom:10px}
+.tm-btns{display:flex;gap:9px}
+.tm-btns .btn{flex:1}
+@media(max-width:400px){.tm h2{font-size:21px}.tm-btns{flex-direction:column}}
+
+/* ---- подсказки по экрану ---- */
+.tt{position:fixed;inset:0;z-index:132;opacity:0;transition:opacity .22s ease}
+.tt.in{opacity:1}
+.tt-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ttRing{animation:ttDash 1.4s linear infinite}
+@keyframes ttDash{to{stroke-dashoffset:-30}}
+#ttGlow{filter:blur(3px)}
+.tt-card{position:absolute;width:min(360px,calc(100vw - 24px));padding:14px;border-radius:18px;
+  background:linear-gradient(160deg,#182741,#0E1728);border:1px solid #31466B;
+  box-shadow:0 26px 60px -18px rgba(0,0,0,.9),0 0 0 1px rgba(45,212,238,.08);
+  transition:left .26s cubic-bezier(.2,.8,.2,1),top .26s cubic-bezier(.2,.8,.2,1),opacity .18s,transform .18s}
+.tt-card.swap{opacity:0;transform:translateY(6px)}
+.tt-card.nudge{animation:ttNudge .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes ttNudge{25%{transform:translateY(-4px)}60%{transform:translateY(2px)}}
+.tt-arrow{position:absolute;width:14px;height:14px;background:#182741;border-left:1px solid #31466B;border-top:1px solid #31466B;transform:rotate(45deg)}
+.tt-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tt-step{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#2DD4EE}
+.tt-scr{font-size:10px;font-weight:800;letter-spacing:.6px;color:#5C7091;text-transform:uppercase}
+.tt-card h3{font-size:16.5px;font-weight:900;margin-bottom:5px;line-height:1.25}
+.tt-card p{font-size:12.8px;color:#8FA3C0;line-height:1.5}
+.tt-nav{display:flex;align-items:center;gap:7px;margin-top:12px}
+.tt-dots{display:flex;gap:5px;flex:1}
+.tt-dots i{width:6px;height:6px;border-radius:50%;background:#31466B;transition:.22s}
+.tt-dots i.on{width:18px;border-radius:4px;background:linear-gradient(90deg,#2DD4EE,#4D8DFF)}
+.tt-skip{font-size:11.5px;font-weight:800;color:#5C7091;padding:7px 4px;transition:.15s}
+.tt-skip:hover{color:#8FA3C0}
+.tt-btn{padding:9px 13px;border-radius:11px;font-size:12.5px;font-weight:800;border:1px solid #31466B;background:#121E33;color:#8FA3C0;transition:.16s;min-height:38px}
+.tt-btn:hover{color:#EAF1FB;border-color:#2DD4EE66}
+.tt-btn:active{transform:scale(.96)}
+.tt-pri{background:linear-gradient(135deg,#19B8D8,#3D7BFF);border-color:#2DD4EE88;color:#04121E;
+  box-shadow:0 8px 22px -10px rgba(45,212,238,.6)}
+.tt-hide{display:none}
+
 </style>
 </head>
 <body>
@@ -934,7 +1018,7 @@ function checkPin(){
     session=inst.id;try{localStorage.setItem(SKEY,session)}catch(e){}
     pinBuf="";pinErr=0;
     go({name:"home"},false);
-    toast("Привет, "+inst.name+"! Твои выезды на неделю.","ok");vib([12,40,12]);
+    toast("Привет, "+inst.name+"! Твои выезды на неделю.","ok");vib([12,40,12]);ttBoot();
   }else{
     pinErr++;pinBuf="";
     document.querySelectorAll("#cells .pcell").forEach(c=>{c.classList.add("err");setTimeout(()=>c.classList.remove("err"),450)});
@@ -1368,6 +1452,7 @@ function openDrawer(){
   +'<div class="mem"><i style="width:'+Math.max(2,pct)+'%"></i></div>'
   +'<div class="muted" style="font-size:11.5px">'+kb+' КБ из ~4 500 КБ · фото хранятся здесь до передачи в офис</div>'
   +'</div>'
+  +'<div class="dsect"><span class="lbl">Обучение</span><button class="dbtn" data-act="tour">'+I.info+'<span>Как работать<small>памятка и подсказки по экранам</small></span></button></div>'
   +'<div class="dsect"><span class="lbl">Служебное</span>'
   +'<button class="dbtn warn" data-act="resetDemo">'+I.refresh+'<span>Сбросить тестовые данные<small>вернуть стенд к исходным выездам</small></span></button>'
   +'<button class="dbtn" data-act="logout">'+I.out+'<span>Сменить монтажника<small>выход из личного PIN</small></span></button>'
@@ -1456,7 +1541,7 @@ document.addEventListener('click',e=>{
     case'logout':logout();break;
     case'settings':openDrawer();break;
     case'closeDrawer':closeDrawer();break;
-    case'open':reqOpen=false;openRooms={};sigDraft=null;go({name:'visit',id});break;
+    case'open':reqOpen=false;openRooms={};sigDraft=null;go({name:'visit',id});ttAfterVisit();break;
     case'back':case'backHome':go({name:'home'});break;
     case'day':{const u=ui();u.day=u.day===t.dataset.d?null:t.dataset.d;save(true);render();break}
     case'filter':ui().filter=t.dataset.f;save(true);render();break;
@@ -1484,6 +1569,7 @@ document.addEventListener('click',e=>{
     case'backup':backup();break;
     case'resetDemo':resetDemo();break;
     case'confirmReset':confirmReset();break;
+    case'tour':closeDrawer();ttReplay();break;
     case'closeModal':closeModal();break;
   }
 });
@@ -1872,6 +1958,8 @@ function pvDims(m){
   return d;
 }
 function pvDimSVG(d){
+  /* TITAN-DIM-FONT-15 · цифры размеров на треть крупнее */
+  const FS=15;
   const c=d.c||'#8FA3C0',dash=d.ext?'':' stroke-dasharray="5 4"';
   const span=Math.abs(d.b-d.a);
   let s='';
@@ -1880,13 +1968,13 @@ function pvDimSVG(d){
     if(d.ext)s+='<line x1="'+d.a+'" y1="0" x2="'+d.a+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>'
       +'<line x1="'+d.b+'" y1="0" x2="'+d.b+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>';
     s+='<line x1="'+d.a+'" y1="'+d.at+'" x2="'+d.b+'" y2="'+d.at+'" stroke="'+c+'" stroke-width="1.3"'+dash+' vector-effect="non-scaling-stroke" opacity=".95"/>'+dot(d.a,d.at)+dot(d.b,d.at);
-    s+='<text class="pv-t" data-fs="11" data-span="'+span+'" x="'+((d.a+d.b)/2)+'" y="'+d.at+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle">'+esc(d.label)+'</text>';
+    s+='<text class="pv-t pv-dimt" data-fs="'+FS+'" data-span="'+span+'" x="'+((d.a+d.b)/2)+'" y="'+d.at+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle">'+esc(d.label)+'</text>';
   }else{
     if(d.ext)s+='<line x1="0" y1="'+d.a+'" x2="'+d.at+'" y2="'+d.a+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>'
       +'<line x1="0" y1="'+d.b+'" x2="'+d.at+'" y2="'+d.b+'" stroke="'+c+'" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>';
     s+='<line x1="'+d.at+'" y1="'+d.a+'" x2="'+d.at+'" y2="'+d.b+'" stroke="'+c+'" stroke-width="1.3"'+dash+' vector-effect="non-scaling-stroke" opacity=".95"/>'+dot(d.at,d.a)+dot(d.at,d.b);
     const mx=d.at,my=(d.a+d.b)/2;
-    s+='<text class="pv-t" data-fs="11" data-span="'+span+'" data-vert="1" x="'+mx+'" y="'+my+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 '+mx+' '+my+')">'+esc(d.label)+'</text>';
+    s+='<text class="pv-t pv-dimt" data-fs="'+FS+'" data-span="'+span+'" data-vert="1" x="'+mx+'" y="'+my+'" fill="'+c+'" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 '+mx+' '+my+')">'+esc(d.label)+'</text>';
   }
   return s;
 }
@@ -2299,6 +2387,7 @@ function pvBind(){
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-pv]');if(!b)return;
     const a=b.dataset.pv;
+    {const hh=document.querySelector('#pvHint');if(hh)hh.classList.add('gone')}
     if(a==='close')pvClose();
     else if(a==='fit')pvFit(true);
     else if(a==='zoomIn')pvZoomAt(PV.cw/2,PV.ch/2,1.4,true);
@@ -2381,12 +2470,291 @@ window.addEventListener('resize',()=>{if(PV.open){pvMeasure();pvBuild();pvFit(fa
 window.addEventListener('popstate',()=>{if(PV.open)pvClose()});
 
 
+
+/* TITAN-ONBOARD-v3 · обучение при первом запуске: памятка + подсказки по экрану */
+const TT={on:false,memoOn:false,screen:null,steps:[],i:0,hole:null,tween:0,root:null,card:null};
+function ttFlags(){const u=ui();if(!u.tour)u.tour={};return u.tour}
+function ttMark(k){const f=ttFlags();f[k]=true;try{save(true)}catch(e){}}
+function ttVW(){return window.innerWidth}
+function ttVH(){return window.innerHeight}
+function ttCl(v,a,b){return Math.min(b,Math.max(a,v))}
+function ttReduce(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function ttRR(x,y,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  return 'M'+(x+r)+','+y+'H'+(x+w-r)+'A'+r+','+r+' 0 0 1 '+(x+w)+','+(y+r)
+    +'V'+(y+h-r)+'A'+r+','+r+' 0 0 1 '+(x+w-r)+','+(y+h)
+    +'H'+(x+r)+'A'+r+','+r+' 0 0 1 '+x+','+(y+h-r)
+    +'V'+(y+r)+'A'+r+','+r+' 0 0 1 '+(x+r)+','+y+'Z';
+}
+function ttPaint(){
+  const h=TT.hole;if(!h||!TT.root)return;
+  const vw=ttVW(),vh=ttVH();
+  const sc=TT.root.querySelector('#ttScrim');
+  if(sc)sc.setAttribute('d','M0,0H'+vw+'V'+vh+'H0Z'+ttRR(h.x,h.y,h.w,h.h,h.r));
+  ['#ttRing','#ttGlow'].forEach(s=>{
+    const e=TT.root.querySelector(s);if(!e)return;
+    e.setAttribute('x',h.x);e.setAttribute('y',h.y);
+    e.setAttribute('width',Math.max(0,h.w));e.setAttribute('height',Math.max(0,h.h));e.setAttribute('rx',h.r);
+  });
+  const t=TT.root.querySelector('#ttTicks');if(!t)return;
+  const L=13,o=7;
+  const c=(cx,cy,sx,sy)=>'<path d="M'+(cx+sx*L)+','+cy+'H'+cx+'V'+(cy+sy*L)+'"/>';
+  t.innerHTML=c(h.x-o,h.y-o,1,1)+c(h.x+h.w+o,h.y-o,-1,1)+c(h.x+h.w+o,h.y+h.h+o,-1,-1)+c(h.x-o,h.y+h.h+o,1,-1);
+}
+function ttTween(to,anim){
+  if(TT.tween){cancelAnimationFrame(TT.tween);TT.tween=0}
+  if(!anim||!TT.hole||ttReduce()){TT.hole=to;ttPaint();return}
+  const f={x:TT.hole.x,y:TT.hole.y,w:TT.hole.w,h:TT.hole.h,r:TT.hole.r},t0=performance.now(),dur=260;
+  const step=t=>{
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    TT.hole={x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,w:f.w+(to.w-f.w)*e,h:f.h+(to.h-f.h)*e,r:f.r+(to.r-f.r)*e};
+    ttPaint();
+    if(p<1)TT.tween=requestAnimationFrame(step);else TT.tween=0;
+  };
+  TT.tween=requestAnimationFrame(step);
+}
+function ttSteps(screen){
+  if(screen==='home'){
+    return[
+      {sel:'.vlist .vcard',alt:'.vlist',screen:'Мои выезды',title:'Только твои выезды',
+       text:'Здесь объекты, куда тебя поставил менеджер. Чужие заказы и чужая ЗП не показываются. Нажми карточку — откроется наряд.'},
+      {sel:'.sumstrip',screen:'Мои выезды',title:'ЗП за неделю и остатки',
+       text:'Сколько выездов сегодня, сколько заработаешь за неделю и сколько остатков забрать у клиентов.'},
+      {sel:'.week',screen:'Мои выезды',title:'Неделя по дням',
+       text:'Нажми день — останутся только его выезды. Нажми ещё раз — вернутся все. Точка на дне значит, что там есть работа в процессе.'},
+      {sel:'.appbar [data-act="settings"]',screen:'Настройки',title:'Данные и связки',
+       text:'Файл от офиса, отчёт в приёмку, резервная копия. Здесь же кнопка «Как работать» — вернуть памятку и подсказки.'}
+    ];
+  }
+  const v=(route&&route.name==='visit')?visit(route.id):null;
+  const st=v?v.status:'work';
+  const last=st==='plan'
+    ?{title:'Сначала «Начать»',text:'Нажми «Начать» — тогда откроются отметки в наряде, фото и подпись. Кнопка «Завершить» появится, когда всё будет готово.'}
+    :(st==='review'||st==='done')
+      ?{title:'Отчёт для офиса',text:'Монтаж завершён. Нажми «Передать» — скачается файл с фото, подписью и отметками. Отдай менеджеру, владелец увидит его в приёмке.'}
+      :{title:'Завершить монтаж',text:'Кнопка откроется, когда отмечено всё, есть хотя бы одно фото и подпись клиента. Отчёт уйдёт владельцу в приёмку.'};
+  return[
+    {sel:'.money',screen:'Наряд объекта',title:'Твоя ЗП и остаток',
+     text:'ЗП считается из прайса по колонке «Монтаж», минимум 7 000 ₽ за выезд. Нажми плитку ЗП — покажу расчёт по позициям. Остаток — сколько забрать у клиента после монтажа.'},
+    {sel:'.room .room-h',alt:'.room',screen:'Наряд объекта',title:'Наряд по комнатам',
+     text:'Размеры, профили, свет и количества — без цен клиента. Тапни чертёж: двигай пальцем, приближай щипком, нажми элемент — увидишь размеры каждого.'},
+    {sel:'.card.photos',screen:'Наряд объекта',title:'Фото и подпись',
+     text:'Сними готовый потолок: общий вид, свет, ниши. Ниже — бланк, клиент расписывается пальцем. Без фото и подписи завершить нельзя.'},
+    {sel:'.bottombar',screen:'Наряд объекта',title:last.title,text:last.text}
+  ];
+}
+function ttStart(screen){
+  if(TT.on||TT.memoOn||!me())return;
+  const steps=ttSteps(screen).filter(s=>document.querySelector(s.sel)||(s.alt&&document.querySelector(s.alt)));
+  if(!steps.length){ttMark(screen);return}
+  TT.on=true;TT.screen=screen;TT.steps=steps;TT.i=0;TT.hole=null;
+  const root=document.createElement('div');
+  root.className='tt';root.id='ttRoot';
+  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Подсказки по экрану');
+  root.innerHTML='<svg class="tt-svg" id="ttSvg" aria-hidden="true">'
+    +'<path id="ttScrim" fill="rgba(4,8,16,.8)" fill-rule="evenodd"></path>'
+    +'<rect id="ttGlow" fill="none" stroke="#2DD4EE" stroke-width="7" opacity=".22"></rect>'
+    +'<rect id="ttRing" fill="none" stroke="#2DD4EE" stroke-width="2" stroke-dasharray="10 6"></rect>'
+    +'<g id="ttTicks" fill="none" stroke="#FFB224" stroke-width="2.5" stroke-linecap="round"></g></svg>'
+    +'<div class="tt-card" id="ttCard"><span class="tt-arrow" id="ttArrow"></span>'
+    +'<div class="tt-top"><span class="tt-step" id="ttStep"></span><span class="tt-scr" id="ttScr"></span></div>'
+    +'<h3 id="ttTitle"></h3><p id="ttText"></p>'
+    +'<div class="tt-nav"><button class="tt-skip" data-tt="skip">Пропустить</button>'
+    +'<span class="tt-dots" id="ttDots"></span>'
+    +'<button class="tt-btn tt-hide" data-tt="prev" id="ttPrev">Назад</button>'
+    +'<button class="tt-btn tt-pri" data-tt="next" id="ttNext">Дальше</button></div></div>';
+  document.body.appendChild(root);
+  TT.root=root;TT.card=root.querySelector('#ttCard');
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tt]');
+    if(!b){const c=TT.card;if(c){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}return}
+    const a=b.dataset.tt;
+    if(a==='next')ttNext();else if(a==='prev')ttPrev();else if(a==='skip')ttEnd('skip');
+  });
+  requestAnimationFrame(()=>{root.classList.add('in');ttShow(0,false)});
+  vib(12);
+}
+function ttShow(i,anim){
+  if(!TT.on||!TT.root)return;
+  if(i>=TT.steps.length){ttEnd('done');return}
+  const st=TT.steps[i];
+  let el=document.querySelector(st.sel)||(st.alt?document.querySelector(st.alt):null);
+  if(!el||!el.isConnected){
+    TT.steps.splice(i,1);
+    if(!TT.steps.length){ttEnd('done');return}
+    ttShow(Math.min(i,TT.steps.length-1),anim);return;
+  }
+  TT.i=i;
+  const r0=el.getBoundingClientRect();
+  if(r0.top<12||r0.bottom>ttVH()-12){try{el.scrollIntoView({block:'center',inline:'nearest'})}catch(e){}}
+  const card=TT.card;
+  card.classList.add('swap');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!TT.on||!TT.root)return;
+    const r=el.getBoundingClientRect();
+    if(r.width<2||r.height<2){ttNext();return}
+    const vw=ttVW(),vh=ttVH(),pad=8,gap=14;
+    const hx=ttCl(r.left-pad,4,vw-8),hy=ttCl(r.top-pad,4,vh-8);
+    const hole={x:hx,y:hy,w:Math.max(8,Math.min(r.width+pad*2,vw-hx-4)),h:Math.max(8,Math.min(r.height+pad*2,vh-hy-4)),r:0};
+    hole.r=Math.min(16,hole.h/2,hole.w/2);
+    card.querySelector('#ttTitle').textContent=st.title;
+    card.querySelector('#ttText').textContent=st.text;
+    card.querySelector('#ttStep').textContent='Шаг '+(i+1)+' из '+TT.steps.length;
+    card.querySelector('#ttScr').textContent=st.screen;
+    card.querySelector('#ttDots').innerHTML=TT.steps.map((s,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('');
+    card.querySelector('#ttPrev').classList.toggle('tt-hide',i===0);
+    card.querySelector('#ttNext').textContent=(i===TT.steps.length-1)?'Готово':'Дальше';
+    const cw=card.offsetWidth,ch=card.offsetHeight;
+    let top,side,arrow=true;
+    if(vh-(hole.y+hole.h)-gap>=ch+10){top=hole.y+hole.h+gap;side='below'}
+    else if(hole.y-gap>=ch+10){top=hole.y-gap-ch;side='above'}
+    else{
+      arrow=false;
+      top=(hole.y>vh-(hole.y+hole.h))?12:vh-ch-12;
+      side=(top<vh/2)?'below':'above';
+    }
+    top=ttCl(top,10,Math.max(10,vh-ch-10));
+    const left=ttCl(hole.x+hole.w/2-cw/2,12,Math.max(12,vw-cw-12));
+    card.style.left=left+'px';card.style.top=top+'px';
+    const ar=card.querySelector('#ttArrow');
+    const ax=ttCl(hole.x+hole.w/2-left-7,14,Math.max(14,cw-28));
+    ar.style.left=ax+'px';
+    if(!arrow){ar.style.display='none'}
+    else{
+      ar.style.display='block';
+      if(side==='below'){ar.style.top='-7px';ar.style.bottom='auto';ar.style.transform='rotate(45deg)'}
+      else{ar.style.top='auto';ar.style.bottom='-7px';ar.style.transform='rotate(225deg)'}
+    }
+    card.classList.remove('swap');
+    ttTween(hole,anim);
+    try{card.querySelector('#ttNext').focus({preventScroll:true})}catch(e){}
+  }));
+}
+function ttNext(){if(!TT.on)return;if(TT.i>=TT.steps.length-1)ttEnd('done');else ttShow(TT.i+1,true)}
+function ttPrev(){if(!TT.on||TT.i===0)return;ttShow(TT.i-1,true)}
+function ttEnd(mode,silent){
+  if(!TT.on)return;
+  const scr=TT.screen;
+  TT.on=false;
+  if(!silent)ttMark(scr);
+  if(TT.tween){cancelAnimationFrame(TT.tween);TT.tween=0}
+  const root=TT.root;TT.root=null;TT.card=null;TT.hole=null;TT.steps=[];TT.i=0;TT.screen=null;
+  if(root){root.classList.remove('in');setTimeout(()=>{if(root.parentNode)root.remove()},230)}
+  if(silent)return;
+  setTimeout(()=>{
+    if(mode==='skip')toast('Подсказки скрыты. Вернуть — в настройках, кнопка «Как работать».','info');
+    else if(scr==='home')toast('Подсказки по объекту появятся, когда откроешь выезд.','info');
+    else toast('Обучение пройдено. Вернуть — в настройках, кнопка «Как работать».','ok');
+  },260);
+}
+function ttMemo(){
+  if(TT.memoOn||TT.on||!me())return;
+  TT.memoOn=true;
+  const m=me();
+  const items=[
+    ['1','#2DD4EE','linear-gradient(135deg,#2DD4EE,#4D8DFF)',I.list,'Только твои выезды','В списке объекты, куда тебя поставил менеджер. Чужие заказы и чужая ЗП не показываются.'],
+    ['2','#FFB224','linear-gradient(135deg,#FFB224,#FF8A3D)',I.room,'Наряд и чертёж','Размеры, профили, свет и количества — без цен клиента. Тапни чертёж: двигай пальцем, приближай щипком, нажми элемент — покажу размеры каждого.'],
+    ['3','#3DDC97','linear-gradient(135deg,#3DDC97,#7FD84C)',I.rub,'ЗП и остаток','ЗП считается из прайса по колонке «Монтаж», минимум 7 000 ₽ за выезд. Остаток — сколько забрать у клиента после монтажа.'],
+    ['4','#F471B5','linear-gradient(135deg,#F471B5,#A78BFA)',I.cam,'Фото и подпись','Сними готовый потолок и дай клиенту расписаться пальцем прямо на экране. Без фото и подписи завершить нельзя.'],
+    ['5','#A78BFA','linear-gradient(135deg,#A78BFA,#4D8DFF)',I.flag,'Завершить и передать','Отчёт уйдёт владельцу в приёмку. Файл передаёшь в офис — сервер появится позже.']
+  ];
+  const root=document.createElement('div');
+  root.className='tm';root.id='tmRoot';
+  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Как работать в блоке монтажника');
+  root.innerHTML='<div class="tm-art" aria-hidden="true"><span class="b1"></span><span class="b2"></span>'
+    +'<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">'
+    +'<g stroke="#1B2B47" stroke-width="1"><line x1="600" y1="110" x2="-100" y2="800"/><line x1="600" y1="110" x2="260" y2="800"/>'
+    +'<line x1="600" y1="110" x2="600" y2="800"/><line x1="600" y1="110" x2="940" y2="800"/><line x1="600" y1="110" x2="1300" y2="800"/>'
+    +'<line x1="150" y1="340" x2="1050" y2="340"/><line x1="30" y1="500" x2="1170" y2="500"/></g>'
+    +'<line x1="120" y1="420" x2="1080" y2="420" stroke="#2DD4EE" stroke-width="2.5" opacity=".45"/>'
+    +'<line x1="220" y1="600" x2="980" y2="600" stroke="#FFB224" stroke-width="2" opacity=".3"/></svg></div>'
+    +'<div class="tm-scroll"><div class="tm-in">'
+    +'<div class="tm-mark">ТИТАН</div><div class="tm-line"></div>'
+    +'<span class="tm-badge">'+I.helmet+'Первый запуск · 1 минута</span>'
+    +'<div class="tm-hi">Привет, '+esc(m.name)+'</div>'
+    +'<h2>Пять шагов от выезда до приёмки</h2>'
+    +'<div class="tm-lead">Памятка на минуту. Дальше приложение подскажет прямо на экране — стрелкой по нужным кнопкам.</div>'
+    +'<div class="tm-list">'
+    +items.map((it,i)=>'<div class="tm-item" style="--i:'+i+';--c:'+it[1]+';--g:'+it[2]+'">'
+      +'<span class="tm-n">'+it[0]+'</span><div class="tm-tx"><b>'+esc(it[4])+'</b><p>'+esc(it[5])+'</p></div>'
+      +'<span class="tm-wm">'+it[3]+'</span></div>').join('')
+    +'</div></div></div>'
+    +'<div class="tm-foot"><div class="tm-fin">'
+    +'<div class="tm-note">Подсказки покажем один раз. Вернуть — в настройках, кнопка «Как работать».</div>'
+    +'<div class="tm-btns"><button class="btn btn-ghost" data-tm="skip">Пропустить</button>'
+    +'<button class="btn btn-pri" data-tm="go">'+I.check+'Понятно, показать подсказки</button></div>'
+    +'</div></div>';
+  document.body.appendChild(root);
+  document.body.classList.add('tm-lock');
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tm]');if(!b)return;
+    if(b.dataset.tm==='go')ttMemoGo();else ttMemoSkip();
+  });
+  requestAnimationFrame(()=>{
+    root.classList.add('in');
+    try{const b=root.querySelector('[data-tm="go"]');if(b)b.focus({preventScroll:true})}catch(e){}
+  });
+  vib([12,40,12]);
+}
+function ttMemoClose(){
+  const root=document.querySelector('#tmRoot');
+  TT.memoOn=false;
+  document.body.classList.remove('tm-lock');
+  if(root){root.classList.remove('in');setTimeout(()=>{if(root.parentNode)root.remove()},300)}
+}
+function ttMemoGo(){
+  if(!TT.memoOn)return;
+  ttMark('memo');
+  ttMemoClose();
+  setTimeout(()=>{
+    if(route.name!=='home'){go({name:'home'},false)}
+    setTimeout(()=>ttStart('home'),260);
+  },320);
+}
+function ttMemoSkip(){
+  if(!TT.memoOn)return;
+  const f=ttFlags();f.memo=true;f.home=true;f.visit=true;try{save(true)}catch(e){}
+  ttMemoClose();
+  setTimeout(()=>toast('Обучение пропущено. Вернуть — в настройках, кнопка «Как работать».','info'),320);
+}
+function ttBoot(){
+  if(!me())return;
+  const f=ttFlags();
+  if(!f.memo){setTimeout(ttMemo,700);return}
+  if(!f.home&&route.name==='home'){setTimeout(()=>ttStart('home'),700)}
+}
+function ttAfterVisit(){
+  if(!me()||TT.on||TT.memoOn)return;
+  const f=ttFlags();
+  if(!f.memo||!f.home||f.visit)return;
+  setTimeout(()=>{if(route.name==='visit'&&!TT.on&&!TT.memoOn)ttStart('visit')},480);
+}
+function ttReplay(){
+  if(!me())return;
+  if(TT.on)ttEnd('skip',true);
+  const u=ui();u.tour={};try{save(true)}catch(e){}
+  setTimeout(ttMemo,220);
+}
+document.addEventListener('keydown',e=>{
+  if(TT.memoOn){
+    if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();ttMemoGo()}
+    return;
+  }
+  if(!TT.on)return;
+  if(e.key==='Escape'){e.preventDefault();ttEnd('skip')}
+  else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();ttNext()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();ttPrev()}
+});
+window.addEventListener('resize',()=>{if(TT.on)ttShow(TT.i,false)});
+
+
 /* ---------- старт ---------- */
 if(!navigator.onLine)document.body.classList.add('offline');
 load();
 route={name:me()?'home':'pin'};
 try{history.replaceState(route,'')}catch(e){}
 render();
+ttBoot();
 </script>
 </body>
 </html>
