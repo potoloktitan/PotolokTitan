@@ -585,6 +585,14 @@ body.tm-lock{overflow:hidden}
   box-shadow:0 8px 22px -10px rgba(45,212,238,.6)}
 .tt-hide{display:none}
 
+
+/* TITAN-DECISION-v5 · решения офиса */
+.c-amber{color:var(--amber);background:#FFB22414;border-color:#FFB2243D}
+.b-rework{background:#FF5D7312;border-color:#FF5D7344;color:var(--red)}
+.b-warranty{background:#FFB22412;border-color:#FFB22444;color:var(--amber)}
+.banner small{display:block;font-weight:600;color:var(--mut);margin-top:3px;font-size:11.5px}
+.banner b{font-weight:900}
+
 </style>
 </head>
 <body>
@@ -758,7 +766,9 @@ function zpOf(v){
   const rows=visitPositions(v).map(p=>({...p,sum:Math.round(p.qty*p.rate)}));
   let total=rows.reduce((a,b)=>a+b.sum,0);const min=total<MIN_ZP;
   if(min)total=MIN_ZP;
-  return{rows,total,min,shared:v.assignees.length>1};
+  const warrantyNoPay=!!(v.rework&&v.rework.kind==='warranty'&&!v.rework.payRework);
+  if(warrantyNoPay)total=0;
+  return{rows,total,min:min&&!warrantyNoPay,shared:v.assignees.length>1,warrantyNoPay};
 }
 function balanceOf(v){
   if(v.override)return{amount:v.override.amount,base:v.balance,reason:v.override.reason,edited:true};
@@ -1083,7 +1093,7 @@ function vcardHTML(v,i){
   return '<button class="vcard s-'+v.status+'" style="--i:'+i+'" data-act="open" data-id="'+v.id+'">'
   +'<div class="vtime"><div class="t num">'+v.time+'</div><div class="d">'+v.dur+' ч</div>'+(v.date!==TODAY?'<div class="dd">'+p.d+' '+MONTHS[p.m-1]+'</div>':'')+'</div>'
   +'<div class="vmain"><div class="cl">'+esc(v.client)+'</div><div class="ad">'+esc(v.address)+'</div>'
-  +'<div class="vrow"><span class="chip '+st.c+'">'+st.t+'</span><span class="chip c-type">'+esc(v.type)+'</span>'+teamChip(v)+'<span class="chip c-type num">'+v.id+'</span></div>'
+  +'<div class="vrow"><span class="chip '+st.c+'">'+st.t+'</span><span class="chip c-type">'+esc(v.type)+'</span>'+teamChip(v)+rwChip(v)+'<span class="chip c-type num">'+v.id+'</span></div>'
   +'<div class="vmeta"><span>'+v.rooms.length+' помещ.</span><span>ЗП <b class="zp num">'+money(zp.total)+'</b>'+(zp.shared?' <span style="color:var(--magenta)">целиком</span>':'')+'</span>'
   +'<span>остаток <b class="bal num">'+money(bal.amount)+'</b>'+(bal.edited?' ✎':'')+'</span></div>'
   +(v.status==="work"?'<div class="vprog"><i style="width:'+pr.pct+'%"></i></div>':'')
@@ -1108,9 +1118,11 @@ function visitHTML(id){
   +'<a class="ad" href="https://yandex.ru/maps/?text='+encodeURIComponent("Москва, "+v.address)+'" target="_blank" rel="noopener">'+I.pin+esc(v.address)+' · открыть карту</a>'
   +'<div class="row"><span class="chip '+st.c+'">'+st.t+'</span><span class="chip c-type">'+esc(v.type)+'</span><span class="chip c-type num">'+v.dur+' ч</span>'
   +(co.length?'<span class="chip c-team">'+I.team+'с '+esc(co.join(", "))+'</span>':'')+'</div></div>';
+  if(v.rework&&v.rework.active&&v.status==="work")h+='<div class="banner '+(v.rework.kind==='warranty'?'b-warranty':'b-rework')+'">'+I.alert+'<span><b>'+(v.rework.kind==='warranty'?'Гарантийный возврат':'Возврат на доработку')+'</b> · '+esc(v.rework.note)+'<small>'+(v.rework.kind==='warranty'?(v.rework.payRework?'доработка оплачивается как обычный выезд':'гарантия · без доп. ЗП'):'исправить, новое фото, подпись заново — и завершить снова')+' · решение от '+drDate(v.rework.decidedAt)+'</small></span></div>';
   if(v.status==="plan")h+='<button class="btn btn-amber" style="width:100%;margin-bottom:12px" data-act="start" data-id="'+v.id+'">'+I.flag+' Начать монтаж</button>';
-  if(v.status==="review")h+='<div class="banner b-review">'+I.eye+'<span>На проверке у владельца · приёмка <b class="num">'+esc(v.acceptId)+'</b> · завершил '+esc(v.completedBy||"—")+' · '+stampLabel(v.completedAt)+'</span></div>';
-  if(v.status==="done")h+='<div class="banner b-done">'+I.check+'<span>Принят владельцем · приёмка <b class="num">'+esc(v.acceptId)+'</b></span></div>';
+  if(v.status==="review")h+='<div class="banner b-review">'+I.eye+'<span>На проверке у владельца · приёмка <b class="num">'+esc(v.acceptId)+'</b> · завершил '+esc(v.completedBy||"—")+' · '+stampLabel(v.completedAt)+((v.cycles||1)>1?' · круг '+v.cycles:'')+'</span></div>'
+    +'<button class="btn btn-pri" style="width:100%;margin-bottom:12px" data-act="loadDecision" data-id="'+v.id+'">'+I.up+' Загрузить решение офиса</button>';
+  if(v.status==="done")h+='<div class="banner b-done">'+I.check+'<span>Принят владельцем · приёмка <b class="num">'+esc(v.acceptId)+'</b>'+(v.warrantyUntil?' · гарантия до '+drDate(v.warrantyUntil):'')+'</span></div>';
   if(ro)h+='<div class="timeline">'+[["Запланирован",true,""],["В работе",!!v.startedAt,stampLabel(v.startedAt)],["На проверке",!!v.completedAt,stampLabel(v.completedAt)],["Принят",v.status==="done",""]].map(t=>'<div class="tstep'+(t[1]?" on":"")+'"><div class="tn">'+t[0]+'</div><div class="td">'+t[2]+'</div></div>').join("")+'</div>';
   h+='<div class="money">'
   +'<button class="mcard mzp" data-act="zp" data-id="'+v.id+'"><div class="k">'+I.rub+' Моя ЗП</div>'
@@ -1200,8 +1212,9 @@ function sigHTML(v,ro){
 function finishReqs(v){
   const r=[],pr=progressOf(v);
   if(pr.done<pr.total)r.push('отметить выполненное: осталось '+(pr.total-pr.done)+' поз.');
-  if(!v.photos.length)r.push('добавить хотя бы 1 фото готового потолка');
-  if(!v.signature)r.push('получить подпись клиента');
+  const rw=!!(v.rework&&v.rework.active),base=rw?(v.rework.basePhotos||0):0;
+  if(v.photos.length<=base)r.push(rw?'добавить новое фото после доработки':'добавить хотя бы 1 фото готового потолка');
+  if(!v.signature)r.push(rw?'получить подпись клиента заново':'получить подпись клиента');
   return r;
 }
 
@@ -1373,17 +1386,21 @@ function openFinish(id){
 function confirmFinish(id){
   const v=visit(id);if(!v)return;
   if(finishReqs(v).length){closeModal();toast('Не всё готово — проверь наряд.','err');return}
-  v.status='review';v.completedAt=nowStamp();v.completedBy=me().name;v.acceptId='A-'+(S.seq++);
-  S.outbox.push({acceptId:v.acceptId,orderId:v.id,ts:v.completedAt});
+  const again=!!(v.rework&&v.rework.active);
+  v.status='review';v.completedAt=nowStamp();v.completedBy=me().name;
+  if(!again||!v.acceptId)v.acceptId='A-'+(S.seq++);
+  if(again){v.rework.active=false;v.rework.finishedAt=v.completedAt;v.cycles=(v.cycles||1)+1}
+  S.outbox.push({acceptId:v.acceptId,orderId:v.id,ts:v.completedAt,cycle:v.cycles||1});
   save();closeModal();vib([20,60,20,60,40]);
   go({name:'success',id});
 }
 function acceptRecord(v){
   const zp=zpOf(v),bal=balanceOf(v);
-  return{type:'titan-accept',v:1,acceptId:v.acceptId,orderId:v.id,client:v.client,address:v.address,
+  return{type:'titan-accept',v:2,acceptId:v.acceptId,orderId:v.id,client:v.client,address:v.address,
     assignees:v.assignees.map(instName),completedAt:v.completedAt,completedBy:v.completedBy,
     zp:zp.total,zpShared:zp.shared,zpRows:zp.rows.map(r=>({name:r.name,qty:r.qty,unit:r.unit,rate:r.rate,sum:r.sum})),zpMinApplied:zp.min,
     balance:bal.amount,balanceEdited:bal.edited,balanceBase:bal.base,balanceReason:bal.reason,balanceReceived:v.received,
+    cycle:v.cycles||1,reworkKind:v.rework?v.rework.kind:null,payRework:v.rework?!!v.rework.payRework:null,reworkNote:v.rework?v.rework.note:'',warrantyNoPay:!!zp.warrantyNoPay,
     checklist:v.rooms.map(r=>({room:r.name,w:r.w,d:r.d,items:roomPositions(r).map(posInfo).map(p=>({name:p.name,qty:p.qty,unit:p.unit,done:!!v.checks[p.id]}))})),
     general:GENERAL.map((g,i)=>({name:g,done:!!v.general[i]})),
     photos:v.photos.map(p=>({src:p.src,ts:p.ts})),signature:v.signature};
@@ -1416,9 +1433,10 @@ function openZP(id){
   modal('<h3>'+I.rub+' ЗП по объекту · '+v.id+'</h3>'
   +'<div class="msub">Считается из прайса по колонке «Монтаж» · ставки: '+(S.priceSource==='office'?'офисный прайс':'тестовые (реальные придут файлом из прайса)')+'</div>'
   +zp.rows.map(r=>'<div class="zp-row"><span class="n">'+esc(r.name)+'</span><span class="q num">'+num(r.qty)+' '+esc(r.unit)+' × '+money(r.rate)+'</span><span class="s num">'+money(r.sum)+'</span></div>').join('')
+  +(zp.warrantyNoPay?'<div class="minbadge">Гарантийная доработка — без доп. ЗП (решение владельца). Расчёт по позициям — справочно.</div>':'')
   +(zp.min?'<div class="minbadge">Расчёт вышел меньше минимума — применена минимальная ЗП 7 000 ₽ за выезд.</div>':'')
   +(zp.shared?'<div class="teambadge">Объект на '+v.assignees.length+' ('+esc(v.assignees.map(instName).join(', '))+'). Показана полная ЗП объекта — как делить, решаете между собой.</div>':'')
-  +'<div class="mtotal"><span>Итого ЗП объекта</span><span class="v num">'+money(zp.total)+'</span></div>'
+  +'<div class="mtotal"><span>'+(zp.warrantyNoPay?'ЗП доработки':'Итого ЗП объекта')+'</span><span class="v num">'+money(zp.total)+'</span></div>'
   +'<div class="mbtns"><button class="btn" data-act="closeModal">Понятно</button></div>');
 }
 
@@ -1436,6 +1454,7 @@ function openDrawer(){
   d.innerHTML='<h3>'+I.gear+' Данные и связки</h3>'
   +'<div class="dsect"><span class="lbl">Обмен с офисом (файлом, без сервера)</span>'
   +'<button class="dbtn" data-act="importOffice">'+I.up+'<span>Загрузить данные офиса<small>выезды, наряды, правки остатка, ставки «Монтаж»</small></span></button>'
+  +'<button class="dbtn" data-act="loadDecision">'+I.up+'<span>Загрузить решение офиса<small>принято · возврат · гарантийная доработка</small></span></button>'
   +'<button class="dbtn" data-act="template">'+I.down+'<span>Шаблон файла для менеджера<small>пример: правка остатка и ставки монтажа</small></span></button>'
   +'<button class="dbtn" data-act="backup">'+I.down+'<span>Резервная копия блока<small>всё состояние этого телефона</small></span></button>'
   +'</div>'
@@ -1570,6 +1589,7 @@ document.addEventListener('click',e=>{
     case'resetDemo':resetDemo();break;
     case'confirmReset':confirmReset();break;
     case'tour':closeDrawer();ttReplay();break;
+    case'loadDecision':drPick(id||null);break;
     case'closeModal':closeModal();break;
   }
 });
@@ -2746,6 +2766,62 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'){e.preventDefault();ttPrev()}
 });
 window.addEventListener('resize',()=>{if(TT.on)ttShow(TT.i,false)});
+
+
+
+/* TITAN-DECISION-v5 · решения офиса: принято / возврат / гарантийная доработка */
+const DR={file:null,pending:null};
+function drDate(iso){if(!iso)return'—';const t=new Date(iso);if(isNaN(t.getTime()))return'—';return t.getDate()+' '+MONTHS[t.getMonth()]+' '+t.getFullYear()}
+function rwChip(v){
+  if(!v.rework)return'';
+  const w=v.rework.kind==='warranty';
+  if(v.rework.active)return '<span class="chip '+(w?'c-amber':'c-red')+'">'+(w?'гарантия · доработка':'доработка')+'</span>';
+  if(w&&!v.rework.payRework)return '<span class="chip c-amber">без доп. ЗП</span>';
+  return'';
+}
+function drPick(id){
+  DR.pending=id||null;
+  if(!DR.file){
+    DR.file=document.createElement('input');DR.file.type='file';DR.file.accept='.json,application/json';DR.file.hidden=true;
+    document.body.appendChild(DR.file);
+    DR.file.addEventListener('change',()=>{const f=DR.file.files[0];DR.file.value='';if(f)drRead(f)});
+  }
+  DR.file.click();
+}
+function drRead(f){
+  const rd=new FileReader();
+  rd.onload=()=>{let d=null;try{d=JSON.parse(String(rd.result))}catch(e){}
+    if(!d||d.type!=='titan-accept-result'){toast('Это не файл решения офиса — ничего не меняю.','err');return}
+    drApply(d)};
+  rd.onerror=()=>toast('Не смог прочитать файл.','err');
+  rd.readAsText(f);
+}
+function drApply(d){
+  const v=visit(d.orderId);
+  if(!v){toast('Решение по чужому заказу ('+(d.orderId||'—')+') — у тебя такого выезда нет. Отказ.','err');return}
+  if(!d.acceptId||d.acceptId!==v.acceptId){toast('Решение по другой приёмке — файл устарел или не от этого отчёта. Отказ.','err');return}
+  const kind=d.kind||(d.status==='warranty'?'warranty':d.status==='rework'?'rework':d.status==='accepted'?'accepted':null);
+  if(!kind){toast('В файле нет понятного решения — статус не трогаю.','err');return}
+  if(kind==='accepted'){
+    if(v.status==='done'){toast('Этот объект уже принят — повторно не применяю.','info');return}
+    if(v.status!=='review'){toast('Объект не на проверке — решение применить нельзя.','err');return}
+    v.status='done';
+    v.warrantyUntil=d.warrantyUntil||new Date(new Date(d.decidedAt||Date.now()).getTime()+365*864e5).toISOString();
+    v.officeDecidedAt=d.decidedAt||nowStamp();
+    save();closeDrawer();vib([15,50,15]);
+    toast('Владелец принял работу · гарантия до '+drDate(v.warrantyUntil),'ok');
+  }else{
+    if(kind==='rework'&&v.status!=='review'){toast('Обычный возврат применяется к объекту «На проверке». Отказ.','err');return}
+    if(kind==='warranty'&&v.status!=='done'&&v.status!=='review'){toast('Гарантийный возврат применяется к принятому объекту. Отказ.','err');return}
+    if(v.rework&&v.rework.loadedAt&&v.rework.decidedAt===d.decidedAt){toast('Это решение уже загружено — объект уже в доработке.','info');return}
+    v.status='work';v.startedAt=v.startedAt||nowStamp();
+    v.rework={kind:kind,payRework:kind==='warranty'?!!d.payRework:true,note:d.note||'без описания',decidedAt:d.decidedAt||nowStamp(),loadedAt:nowStamp(),basePhotos:v.photos.length,active:true};
+    v.signature=null;sigDraft=null;
+    save();closeDrawer();vib([30,60,30]);
+    toast((kind==='warranty'?'Гарантийный возврат: ':'Возврат на доработку: ')+v.rework.note,'info');
+  }
+  if(route.name==='visit'&&route.id===v.id)refreshDetail(v.id,true);else render();
+}
 
 
 /* ---------- старт ---------- */

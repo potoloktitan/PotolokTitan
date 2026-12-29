@@ -2674,5 +2674,584 @@ setTimeout(function(){ if(!S.booted) bootFail('модуль не стартов�
 
 })();
 </script>
+
+<style id="abBridgeStyle">
+
+/* TITAN-ACCEPT-BRIDGE-v1 + TITAN-WARRANTY-v5 · отчёты монтажников и гарантийный круг */
+body.ab-lock{overflow:hidden}
+#abFab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9000;
+  display:inline-flex;align-items:center;gap:9px;padding:13px 17px;border-radius:18px;border:1px solid #2DD4EE88;
+  background:linear-gradient(135deg,#19B8D8,#3D7BFF);color:#04121E;font-family:var(--font,"Avenir Next","Segoe UI",system-ui,sans-serif);
+  font-size:13.5px;font-weight:900;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 16px 40px -12px rgba(45,212,238,.65),0 4px 14px rgba(0,0,0,.4);transition:.18s}
+#abFab:hover{transform:translateY(-2px)}
+#abFab:active{transform:scale(.96)}
+#abFab svg{width:19px;height:19px;flex:none}
+#abFab.hide{display:none}
+#abFab .ab-badge{min-width:22px;height:22px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:#241300;color:#FFB224;font-size:11.5px;font-weight:900}
+#abFab.pulse::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:2px solid rgba(45,212,238,.5);animation:abPulse 2s ease-out infinite;pointer-events:none}
+@keyframes abPulse{0%{opacity:.9;transform:scale(.96)}70%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+#abPanel{position:fixed;inset:0;z-index:9100;display:flex;flex-direction:column;
+  font-family:var(--font,"Avenir Next","Segoe UI",system-ui,sans-serif);color:#EAF1FB;font-size:15px;line-height:1.45;
+  background:linear-gradient(rgba(45,212,238,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,238,.03) 1px,transparent 1px),radial-gradient(120% 90% at 50% -10%,#12203A 0%,#0A1220 55%,#070C16 100%);
+  background-size:42px 42px,42px 42px,cover;opacity:0;transform:translateY(16px);transition:opacity .24s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+#abPanel.in{opacity:1;transform:none}
+#abPanel *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+#abPanel button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#abPanel a{color:#2DD4EE;text-decoration:none}
+#abPanel :focus-visible{outline:2px solid #2DD4EE;outline-offset:2px;border-radius:6px}
+#abPanel .ab-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#abPanel .ab-in{max-width:680px;margin:0 auto;padding:0 16px}
+#abPanel *{scrollbar-width:thin;scrollbar-color:#2DD4EE55 #101A2E}
+#abPanel ::-webkit-scrollbar{width:8px;height:8px}
+#abPanel ::-webkit-scrollbar-track{background:#101A2E;border-radius:8px}
+#abPanel ::-webkit-scrollbar-thumb{background:linear-gradient(#2DD4EE88,#4D8DFF88);border-radius:8px;border:2px solid #101A2E}
+.ab-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:linear-gradient(180deg,rgba(10,17,30,.97),rgba(10,17,30,.86));backdrop-filter:blur(14px);border-bottom:1px solid #243654}
+.ab-head .ab-t{flex:1;min-width:0}
+.ab-head .ab-t b{display:block;font-size:16.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-head .ab-t small{display:block;font-size:11px;color:#8FA3C0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-ico{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#121E33;border:1px solid #243654;color:#8FA3C0;transition:.16s}
+.ab-ico:hover{color:#2DD4EE;border-color:#2DD4EE66}
+.ab-ico:active{transform:scale(.93)}
+.ab-ico svg{width:19px;height:19px}
+.ab-imp{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:900;
+  background:linear-gradient(135deg,#19B8D8,#3D7BFF);border:1px solid #2DD4EE88;color:#04121E;box-shadow:0 8px 22px -10px rgba(45,212,238,.6);transition:.16s;white-space:nowrap}
+.ab-imp:hover{transform:translateY(-1px)}
+.ab-imp:active{transform:scale(.96)}
+.ab-imp svg{width:15px;height:15px}
+.ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 0 10px}
+@media(max-width:430px){.ab-stats{grid-template-columns:repeat(2,1fr)}}
+.ab-stat{padding:11px 12px;border-radius:14px;border:1px solid #243654;background:#101C30;text-align:left;position:relative;overflow:hidden;transition:.16s;cursor:pointer}
+.ab-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.ab-stat:hover{transform:translateY(-1px);border-color:#31466B}
+.ab-stat b{display:block;font-size:19px;font-weight:900}
+.ab-stat small{font-size:9.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#5C7091}
+.ab-stat.sv::before{background:#A78BFA}.ab-stat.sv b{color:#A78BFA}
+.ab-stat.sg::before{background:#3DDC97}.ab-stat.sg b{color:#3DDC97}
+.ab-stat.sr::before{background:#FF5D73}.ab-stat.sr b{color:#FF5D73}
+.ab-stat.sw::before{background:#FFB224}.ab-stat.sw b{color:#FFB224}
+.ab-stat.on{box-shadow:0 0 0 2px rgba(45,212,238,.25);border-color:#2DD4EE66}
+.ab-tools{display:flex;gap:8px;margin-bottom:9px}
+.ab-search{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;background:#121E33;border:1px solid #243654;border-radius:12px;transition:.15s}
+.ab-search:focus-within{border-color:#2DD4EE77;box-shadow:0 0 0 3px #2DD4EE1A}
+.ab-search svg{width:15px;height:15px;color:#5C7091;flex:none}
+.ab-search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:13.5px;color:#EAF1FB;height:100%;font-family:inherit}
+.ab-search input::placeholder{color:#5C7091}
+.ab-sort{height:42px;padding:0 10px;border-radius:12px;background:#121E33;border:1px solid #243654;color:#8FA3C0;font-size:12px;font-weight:700;outline:0;cursor:pointer;font-family:inherit}
+.ab-sort option{background:#121E33;color:#EAF1FB}
+.ab-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px}
+.ab-chip{flex:none;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:800;background:#121E33;border:1px solid #243654;color:#8FA3C0;transition:.15s;white-space:nowrap}
+.ab-chip:hover{color:#EAF1FB}
+.ab-chip.on{background:linear-gradient(135deg,#19B8D8,#3D7BFF);color:#04121E;border-color:#2DD4EE88}
+.ab-chip .n{opacity:.75;margin-left:3px}
+.ab-list{display:flex;flex-direction:column;gap:10px;padding-bottom:26px}
+.ab-card{position:relative;overflow:hidden;width:100%;text-align:left;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(160deg,#152238,#101A2C);border:1px solid #243654;transition:.18s;animation:abRise .45s calc(var(--i)*.05s) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes abRise{from{opacity:0;transform:translateY(12px)}}
+.ab-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.ab-card.s-review::before{background:#A78BFA}
+.ab-card.s-accepted::before{background:#3DDC97}
+.ab-card.s-rework::before{background:#FF5D73}
+.ab-card.s-warranty::before{background:#FFB224}
+.ab-card:hover{transform:translateY(-2px);border-color:#2DD4EE55;box-shadow:0 14px 34px -16px rgba(45,212,238,.25)}
+.ab-card:active{transform:scale(.985)}
+.ab-card-top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ab-card-top b{flex:1;min-width:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-st{flex:none;font-size:10px;font-weight:800;padding:3px 9px;border-radius:14px;white-space:nowrap}
+.ab-st.review{background:#A78BFA14;border:1px solid #A78BFA44;color:#A78BFA}
+.ab-st.accepted{background:#3DDC9714;border:1px solid #3DDC9744;color:#3DDC97}
+.ab-st.rework{background:#FF5D7314;border:1px solid #FF5D7344;color:#FF5D73}
+.ab-st.warranty{background:#FFB22414;border:1px solid #FFB22444;color:#FFB224}
+.ab-addr{font-size:11.5px;color:#8FA3C0;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.ab-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:#8FA3C012;border:1px solid #8FA3C030;color:#8FA3C0}
+.ab-prog{height:5px;border-radius:4px;background:#0B1424;overflow:hidden;margin-bottom:8px}
+.ab-prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#FFB224,#B8E94C);transition:width .4s}
+.ab-prog.full i{background:linear-gradient(90deg,#3DDC97,#B8E94C)}
+.ab-foot{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#8FA3C0;font-weight:600}
+.ab-foot b{color:#EAF1FB}
+.ab-foot .zp{color:#2DD4EE}.ab-foot .bal{color:#FFB224}.ab-foot .ok{color:#3DDC97}.ab-foot .no{color:#FF5D73}
+.ab-empty{padding:46px 20px;text-align:center;color:#8FA3C0}
+.ab-empty svg{width:50px;height:50px;color:#31466B;margin:0 auto 12px;display:block}
+.ab-empty b{display:block;color:#EAF1FB;font-size:15px;margin-bottom:6px}
+.ab-empty .ab-steps{max-width:340px;margin:12px auto 16px;text-align:left;display:flex;flex-direction:column;gap:7px}
+.ab-empty .ab-steps div{position:relative;padding-left:24px;font-size:12.5px}
+.ab-empty .ab-steps div::before{content:attr(data-n);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:6px;background:#2DD4EE18;border:1px solid #2DD4EE3D;color:#2DD4EE;font-size:10px;font-weight:900;display:grid;place-items:center}
+.ab-det{padding:14px 0 26px}
+.ab-hero{padding:15px;border-radius:16px;border:1px solid #31466B;position:relative;overflow:hidden;margin-bottom:11px;background:linear-gradient(135deg,#171233 0%,#1B2247 50%,#0E2C46 100%)}
+.ab-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#A78BFA,#2DD4EE,transparent);animation:abSweep 3.4s linear infinite}
+@keyframes abSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.ab-hero h2{font-size:18px;font-weight:900;margin-bottom:3px}
+.ab-hero .ab-ad{display:flex;align-items:center;gap:6px;color:#8FA3C0;font-size:12.5px;margin-bottom:9px}
+.ab-hero .ab-ad svg{width:13px;height:13px;color:#A78BFA;flex:none}
+.ab-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ab-ban{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:13px;font-size:12.5px;font-weight:700;margin-bottom:11px;border:1px solid}
+.ab-ban svg{width:17px;height:17px;flex:none;margin-top:1px}
+.ab-ban.review{background:#A78BFA10;border-color:#A78BFA44;color:#A78BFA}
+.ab-ban.accepted{background:#3DDC9710;border-color:#3DDC9744;color:#3DDC97}
+.ab-ban.rework{background:#FF5D7310;border-color:#FF5D7344;color:#FF5D73}
+.ab-ban.warranty{background:#FFB22410;border-color:#FFB22444;color:#FFB224}
+.ab-ban small{display:block;font-weight:600;color:#8FA3C0;margin-top:2px}
+.ab-money{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+@media(max-width:400px){.ab-money{grid-template-columns:1fr}}
+.ab-m{padding:13px;border-radius:14px;border:1px solid #31466B;text-align:left;position:relative;transition:.15s}
+button.ab-m:hover{transform:translateY(-1px)}
+.ab-m.zp{background:linear-gradient(135deg,#0A2E3A,#123055)}
+.ab-m.bal{background:linear-gradient(135deg,#3A2A08,#3A1E2E)}
+.ab-m .k{font-size:9.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#8FA3C0;display:flex;align-items:center;gap:5px}
+.ab-m .k svg{width:12px;height:12px}
+.ab-m .v{font-size:20px;font-weight:900;margin:4px 0 2px}
+.ab-m.zp .v{color:#2DD4EE}.ab-m.bal .v{color:#FFB224}
+.ab-m .s{font-size:10.5px;color:#8FA3C0}
+.ab-m .more{position:absolute;top:11px;right:11px;color:#5C7091}
+.ab-m .more svg{width:14px;height:14px}
+.ab-recv{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:9px;font-size:10.5px;font-weight:800}
+.ab-recv.yes{background:#3DDC9714;border:1px solid #3DDC9744;color:#3DDC97}
+.ab-recv.no{background:#FFB22412;border:1px solid #FFB2243D;color:#FFB224}
+.ab-edited{display:inline-flex;margin-top:6px;padding:3px 9px;border-radius:9px;font-size:10px;font-weight:800;background:#F471B512;border:1px solid #F471B53D;color:#F471B5}
+.ab-sec{display:flex;align-items:center;gap:8px;margin:15px 2px 8px}
+.ab-sec svg{width:14px;height:14px;color:#A78BFA;flex:none}
+.ab-sec .l{flex:1;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#5C7091}
+.ab-room{border-radius:14px;border:1px solid #243654;background:#121E33;overflow:hidden;margin-bottom:8px}
+.ab-room-h{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #1B2B47}
+.ab-room-h .rn{flex:1;min-width:0}
+.ab-room-h .rn b{display:block;font-size:13.5px;font-weight:800}
+.ab-room-h .rn span{font-size:11px;color:#8FA3C0}
+.ab-ring{position:relative;flex:none}
+.ab-ring svg{transform:rotate(-90deg);display:block}
+.ab-ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:8.5px;font-weight:900;color:#8FA3C0}
+.ab-pos{display:flex;align-items:center;gap:10px;padding:9px 13px;font-size:12.5px}
+.ab-pos+.ab-pos{border-top:1px dashed #1B2B47}
+.ab-box{width:21px;height:21px;flex:none;border-radius:7px;border:2px solid #31466B;display:grid;place-items:center;color:transparent}
+.ab-box svg{width:12px;height:12px}
+.ab-pos.done .ab-box{background:linear-gradient(135deg,#3DDC97,#B8E94C);border-color:#3DDC97;color:#03211A}
+.ab-pos .pn{flex:1;min-width:0;font-weight:600}
+.ab-pos.done .pn{color:#8FA3C0}
+.ab-pos.miss .pn{color:#FF5D73}
+.ab-pos .qty{flex:none;font-size:11.5px;font-weight:800;color:#2DD4EE}
+.ab-pos.done .qty{color:#3DDC97}
+.ab-gen{border-radius:14px;border:1px solid #243654;background:#121E33;padding:3px 0}
+.ab-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media(max-width:380px){.ab-photos{grid-template-columns:repeat(2,1fr)}}
+.ab-ph{position:relative;aspect-ratio:4/3;border-radius:11px;overflow:hidden;border:1px solid #31466B;background:#1F3050;cursor:zoom-in;transition:.15s;padding:0}
+.ab-ph:hover{transform:scale(1.03);border-color:#2DD4EE66}
+.ab-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ab-ph .tm{position:absolute;left:4px;bottom:4px;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:#070C16CC;color:#8FA3C0}
+.ab-noph{padding:16px;border-radius:12px;border:1.5px dashed #31466B;text-align:center;color:#5C7091;font-size:12px}
+.ab-sig{display:flex;gap:12px;align-items:center;padding:11px;border-radius:13px;background:#3DDC970D;border:1px solid #3DDC9733}
+.ab-sig img{width:130px;height:52px;object-fit:contain;background:#F7F2E7;border-radius:9px;flex:none;cursor:zoom-in}
+.ab-sig .t{font-size:12px;font-weight:700;color:#3DDC97}
+.ab-sig .t span{display:block;color:#8FA3C0;font-weight:600;font-size:11px}
+.ab-nosig{padding:13px;border-radius:13px;background:#FF5D730D;border:1px solid #FF5D7333;color:#FF5D73;font-size:12.5px;font-weight:700}
+.ab-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.ab-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 15px;border-radius:14px;font-size:13.5px;font-weight:900;border:1px solid #31466B;background:#182741;color:#EAF1FB;transition:.16s;min-height:48px;min-width:140px}
+.ab-btn svg{width:16px;height:16px;flex:none}
+.ab-btn:hover{transform:translateY(-1px);border-color:#2DD4EE66}
+.ab-btn:active{transform:scale(.97)}
+.ab-btn.green{background:linear-gradient(135deg,#2BC98A,#7FD84C);border-color:#3DDC9788;color:#03211A;box-shadow:0 10px 26px -10px rgba(61,220,151,.5)}
+.ab-btn.red{color:#FF5D73;border-color:#FF5D7355;background:#FF5D7310}
+.ab-btn.pri{background:linear-gradient(135deg,#19B8D8,#3D7BFF);border-color:#2DD4EE88;color:#04121E}
+.ab-btn.amber{background:linear-gradient(135deg,#FFB224,#FF8A3D);border-color:#FFB22488;color:#241300;box-shadow:0 10px 26px -10px rgba(255,178,36,.5)}
+.ab-btn.sm{padding:9px 12px;min-height:38px;font-size:12px;border-radius:11px}
+.ab-subact{display:flex;gap:8px;margin-top:9px}
+.ab-subact .ab-btn{flex:1}
+#abModalWrap{position:fixed;inset:0;z-index:9200;background:rgba(4,8,16,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;font-family:var(--font,"Avenir Next","Segoe UI",system-ui,sans-serif);color:#EAF1FB;animation:abFade .2s}
+@keyframes abFade{from{opacity:0}}
+@media(min-width:660px){#abModalWrap{align-items:center}}
+.ab-modal{width:100%;max-width:560px;max-height:86dvh;overflow-y:auto;border-radius:22px 22px 0 0;background:linear-gradient(170deg,#152238,#0E1728);border:1px solid #31466B;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:abUp .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:660px){.ab-modal{border-radius:22px}}
+@keyframes abUp{from{transform:translateY(40px);opacity:0}}
+.ab-modal h3{font-size:17px;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.ab-modal h3 svg{width:19px;height:19px;color:#A78BFA;flex:none}
+.ab-modal .msub{font-size:12.5px;color:#8FA3C0;margin-bottom:13px}
+.ab-row{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed #243654;font-size:13px}
+.ab-row:last-child{border-bottom:0}
+.ab-row .k{color:#8FA3C0}.ab-row .v{font-weight:800;text-align:right}
+.ab-warns{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFB22410;border:1px solid #FFB22433}
+.ab-warns b{display:block;color:#FFB224;font-size:12px;margin-bottom:5px}
+.ab-warns li{margin:3px 0 3px 16px;font-size:12px;color:#8FA3C0}
+.ab-zp-row{display:flex;align-items:baseline;gap:8px;padding:7px 2px;border-bottom:1px dashed #243654;font-size:12.5px}
+.ab-zp-row .n{flex:1;font-weight:600}
+.ab-zp-row .q{color:#5C7091;font-size:11px;white-space:nowrap}
+.ab-zp-row .s{font-weight:800;color:#2DD4EE;white-space:nowrap}
+.ab-total{display:flex;justify-content:space-between;padding:12px 2px 2px;font-size:16px;font-weight:900}
+.ab-total .v{color:#2DD4EE}
+.ab-minbadge{margin-top:9px;padding:8px 11px;border-radius:10px;background:#FFB22412;border:1px solid #FFB2243D;color:#FFB224;font-size:11.5px;font-weight:700}
+.ab-teambadge{margin-top:9px;padding:8px 11px;border-radius:10px;background:#F471B512;border:1px solid #F471B53D;color:#F471B5;font-size:11.5px;font-weight:700}
+.ab-ta{width:100%;min-height:96px;padding:11px 12px;border-radius:12px;background:#0B1424;border:1px solid #31466B;outline:0;font-size:13.5px;color:#EAF1FB;font-family:inherit;resize:vertical;line-height:1.5}
+.ab-ta:focus{border-color:#FF5D7377;box-shadow:0 0 0 3px #FF5D731A}
+.ab-ta-hint{font-size:11px;color:#5C7091;margin-top:6px}
+.ab-pay{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:12px;background:#0B1424;border:1px solid #31466B;cursor:pointer;transition:.15s}
+.ab-pay:hover{border-color:#FFB22466}
+.ab-pay input{position:absolute;opacity:0;pointer-events:none}
+.ab-paybox{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid #31466B;display:grid;place-items:center;color:transparent;transition:.15s;margin-top:1px}
+.ab-paybox svg{width:13px;height:13px}
+.ab-pay input:checked+.ab-paybox{background:linear-gradient(135deg,#FFB224,#FF8A3D);border-color:#FFB224;color:#241300}
+.ab-paytx b{display:block;font-size:13px;font-weight:800;color:#EAF1FB}
+.ab-paytx small{display:block;font-size:11px;color:#8FA3C0;font-weight:600;margin-top:2px;line-height:1.45}
+.ab-mbtns{display:flex;gap:9px;margin-top:15px}
+.ab-mbtns .ab-btn{flex:1}
+#abLb{position:fixed;inset:0;z-index:9300;background:rgba(3,6,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;animation:abFade .2s;font-family:var(--font,"Avenir Next","Segoe UI",system-ui,sans-serif)}
+#abLb img{max-width:100%;max-height:72dvh;border-radius:14px;border:1px solid #31466B;box-shadow:0 18px 50px -18px rgba(0,0,0,.65)}
+#abLb .ab-lb-t{color:#8FA3C0;font-size:12.5px;font-weight:700}
+#abLb .ab-lb-nav{display:flex;gap:10px;align-items:center}
+#abToasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9400;display:flex;flex-direction:column;gap:8px;width:min(480px,92vw);pointer-events:none;font-family:var(--font,"Avenir Next","Segoe UI",system-ui,sans-serif)}
+.ab-toast{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;color:#EAF1FB;background:linear-gradient(160deg,#1B2B47,#152238);border:1px solid #31466B;box-shadow:0 16px 40px -12px rgba(0,0,0,.7);font-size:13px;font-weight:700;pointer-events:auto;animation:abTin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes abTin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.ab-toast.out{animation:abTout .25s forwards}
+@keyframes abTout{to{opacity:0;transform:translateY(10px)}}
+.ab-toast svg{width:17px;height:17px;flex:none}
+.ab-toast.ok svg{color:#3DDC97}.ab-toast.err svg{color:#FF5D73}.ab-toast.info svg{color:#2DD4EE}
+.ab-toast span{flex:1}
+.ab-toast button{color:#2DD4EE;font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:9px;background:#2DD4EE14;border:1px solid #2DD4EE3D;white-space:nowrap;cursor:pointer;font-family:inherit}
+@media(prefers-reduced-motion:reduce){#abPanel,#abPanel *,#abFab,#abModalWrap *,#abLb,#abToasts *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+<script>
+
+/* TITAN-ACCEPT-BRIDGE-v1 + TITAN-WARRANTY-v5 · приём отчётов монтажников и гарантийный круг */
+(function(){
+'use strict';
+if(window.__titanAcceptBridge)return;window.__titanAcceptBridge=1;
+var KEY='titan_accept_reports_v1';
+var MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function q(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return new Intl.NumberFormat('ru-RU').format(Math.round(Number(n)||0))+' ₽'}
+function num(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(Number(n)||0)}
+function pad(n){return String(n).padStart(2,'0')}
+function dObj(iso){var d=new Date(iso);return isNaN(d.getTime())?null:d}
+function fmtDT(iso){var d=dObj(iso);return d?d.getDate()+' '+MON[d.getMonth()]+' · '+pad(d.getHours())+':'+pad(d.getMinutes()):'—'}
+function fmtD(iso){var d=dObj(iso);return d?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear():'—'}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var IC={
+inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>',
+pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+rub:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V4h6a4.5 4.5 0 0 1 0 9H6"/><path d="M6 17h7"/></svg>',
+wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>',
+up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/><path d="M4 4h16"/></svg>',
+trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
+alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".4" fill="currentColor"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+room:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 9h17" opacity=".55"/><path d="M8 14h8" stroke="#A78BFA"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2"/></svg>',
+left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>'
+};
+var DB={v:1,items:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.v===1&&Array.isArray(p.items))DB=p}}catch(e){}
+var ST={open:false,view:'list',cur:null,filter:'all',q:'',sort:'new',lb:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('Память браузера заполнена. Скачай копию и удали старые отчёты.','err');return false}}
+function byId(id){for(var i=0;i<DB.items.length;i++)if(DB.items[i].acceptId===id)return DB.items[i];return null}
+function counts(){var c={review:0,accepted:0,rework:0,warranty:0};DB.items.forEach(function(r){c[r.status]=(c[r.status]||0)+1});return c}
+function progress(rec){var d=0,t=0;(rec.checklist||[]).forEach(function(rm){(rm.items||[]).forEach(function(it){t++;if(it.done)d++})});(rec.general||[]).forEach(function(g){t++;if(g.done)d++});return{done:d,total:t,pct:t?Math.round(d/t*100):0}}
+function ring(pct,size,color){var r=14,c=2*Math.PI*r;return '<div class="ab-ring" style="width:'+size+'px;height:'+size+'px"><svg viewBox="0 0 34 34" style="width:'+size+'px;height:'+size+'px"><circle cx="17" cy="17" r="'+r+'" fill="none" stroke="#243654" stroke-width="3.4"/><circle cx="17" cy="17" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct/100))+'"/></svg><span class="pct">'+pct+'%</span></div>'}
+var ST_META={review:{t:'На проверке'},accepted:{t:'Принята'},rework:{t:'Возврат'},warranty:{t:'Гарантия · возврат'}};
+var toastsEl=null;
+function toast(msg,kind,action){
+  if(!toastsEl){toastsEl=document.createElement('div');toastsEl.id='abToasts';toastsEl.setAttribute('aria-live','polite');document.body.appendChild(toastsEl)}
+  var t=document.createElement('div');t.className='ab-toast '+(kind||'ok');
+  t.innerHTML=(kind==='err'?IC.alert:kind==='info'?IC.info:IC.check)+'<span>'+esc(msg)+'</span>';
+  if(action){var b=document.createElement('button');b.textContent=action.label;b.onclick=function(){action.fn();kill()};t.appendChild(b)}
+  toastsEl.appendChild(t);
+  function kill(){t.classList.add('out');setTimeout(function(){t.remove()},260)}
+  setTimeout(kill,action?6500:3600);
+}
+function download(name,obj){var blob=new Blob([JSON.stringify(obj,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function exportResult(id){
+  var r=byId(id);if(!r||!r.decidedAt){toast('Сначала прими или верни работу.','err');return}
+  var kind=r.status==='warranty'?'warranty':(r.status==='rework'?'rework':'accepted');
+  download('reshenie-'+r.acceptId+'.json',{type:'titan-accept-result',v:2,acceptId:r.acceptId,orderId:r.orderId,status:r.status,kind:kind,payRework:kind==='warranty'?!!r.payRework:(kind==='rework'?true:null),note:r.note||'',decidedAt:r.decidedAt,warrantyUntil:r.warrantyUntil||null,by:'Владелец'});
+  toast('Файл решения скачан — передай монтажнику или менеджеру.','ok');
+}
+function backup(){if(!DB.items.length){toast('Пока пусто — нечего сохранять.','info');return}var d=new Date();download('priemka-arhiv-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json',{type:'titan-accept-archive',v:1,exportedAt:d.toISOString(),items:DB.items});toast('Копия всех отчётов скачана.','ok')}
+var fileInp=null;
+function pickFiles(){
+  if(!fileInp){fileInp=document.createElement('input');fileInp.type='file';fileInp.accept='.json,application/json';fileInp.multiple=true;fileInp.hidden=true;document.body.appendChild(fileInp);
+    fileInp.addEventListener('change',function(){if(fileInp.files.length)readFiles(Array.prototype.slice.call(fileInp.files));fileInp.value=''})}
+  fileInp.click();
+}
+function readFiles(files){
+  var results=[],pending=files.length;
+  files.forEach(function(f){var rd=new FileReader();
+    rd.onload=function(){try{results.push({name:f.name,data:JSON.parse(String(rd.result))})}catch(e){results.push({name:f.name,err:'не читается'})}if(--pending===0)applyImports(results)};
+    rd.onerror=function(){results.push({name:f.name,err:'не читается'});if(--pending===0)applyImports(results)};
+    rd.readAsText(f)});
+}
+function validRec(o){return o&&o.type==='titan-accept'&&typeof o.acceptId==='string'&&o.acceptId&&typeof o.orderId==='string'&&o.orderId&&typeof o.client==='string'&&o.client}
+function applyImports(results){
+  var added=0,updated=0,skipped=0,bad=0,firstId=null;
+  results.forEach(function(res){
+    if(res.err){bad++;return}
+    var d=res.data;
+    if(d&&d.type==='titan-accept-archive'&&Array.isArray(d.items)){
+      d.items.forEach(function(it){if(!validRec(it)){bad++;return}var ex=byId(it.acceptId);
+        if(ex&&ex.status==='accepted'){skipped++;return}
+        if(ex){DB.items[DB.items.indexOf(ex)]=it;updated++}else{DB.items.push(it);added++}
+        if(!firstId)firstId=it.acceptId});
+      return;
+    }
+    var list=Array.isArray(d)?d:[d];
+    list.forEach(function(o){
+      if(!validRec(o)){bad++;return}
+      var ex=byId(o.acceptId);
+      if(ex&&ex.status==='accepted'){skipped++;return}
+      var rec={};for(var k in o)rec[k]=o[k];
+      rec.status='review';rec.importedAt=new Date().toISOString();rec.decidedAt=null;rec.note='';rec.warrantyUntil=null;
+      rec.acceptCount=ex?(ex.acceptCount||0):0;if(ex&&ex.warrantyUntil)rec.prevWarrantyUntil=ex.warrantyUntil;
+      if(!Array.isArray(rec.photos))rec.photos=[];
+      if(!Array.isArray(rec.checklist))rec.checklist=[];
+      if(!Array.isArray(rec.general))rec.general=[];
+      if(ex){DB.items[DB.items.indexOf(ex)]=rec;updated++}else{DB.items.push(rec);added++}
+      if(!firstId)firstId=rec.acceptId;
+    });
+  });
+  save();updateFab();
+  if(ST.open){if(firstId){ST.view='detail';ST.cur=firstId}render()}
+  var parts=[];if(added)parts.push('новых: '+added);if(updated)parts.push('обновлено: '+updated);if(skipped)parts.push('уже приняты: '+skipped);if(bad)parts.push('не подошло: '+bad);
+  if(added||updated){toast('Отчёты загружены · '+parts.join(' · '),'ok');vib([12,40,12])}
+  else if(skipped)toast('Эти отчёты уже приняты — повторно не загружаю.','info');
+  else toast('Файл не похож на отчёт монтажника (нужен titan-accept). Ничего не загружено.','err');
+}
+var fab=null,panel=null;
+function makeFab(){fab=document.createElement('button');fab.id='abFab';fab.setAttribute('data-ab','open');fab.setAttribute('aria-label','Отчёты монтажников');fab.innerHTML=IC.inbox+'<span>Отчёты монтажников</span><span class="ab-badge" id="abFabBadge" hidden>0</span>';document.body.appendChild(fab);updateFab()}
+function updateFab(){if(!fab)return;var n=counts().review,b=q('#abFabBadge');if(b){b.hidden=!n;b.textContent=n}fab.classList.toggle('pulse',n>0)}
+function openPanel(){if(ST.open)return;ST.open=true;ST.view='list';ST.cur=null;document.body.classList.add('ab-lock');fab.classList.add('hide');
+  if(!panel){panel=document.createElement('div');panel.id='abPanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Отчёты монтажников');document.body.appendChild(panel)}
+  panel.style.display='flex';render();requestAnimationFrame(function(){panel.classList.add('in')});vib(10)}
+function closePanel(){if(!ST.open)return;ST.open=false;document.body.classList.remove('ab-lock');fab.classList.remove('hide');closeModal();closeLb();
+  if(panel){panel.classList.remove('in');setTimeout(function(){if(!ST.open&&panel)panel.style.display='none'},240)}}
+function render(){if(!panel)return;if(ST.view==='detail'&&byId(ST.cur))panel.innerHTML=detailHTML(byId(ST.cur));else{ST.view='list';panel.innerHTML=listHTML()}}
+function filtered(){
+  var list=DB.items.slice();
+  if(ST.filter!=='all')list=list.filter(function(r){return r.status===ST.filter});
+  if(ST.q){var s=ST.q.toLowerCase();list=list.filter(function(r){return (r.client+' '+r.address+' '+r.orderId+' '+r.acceptId+' '+(r.completedBy||'')+' '+(r.assignees||[]).join(' ')).toLowerCase().indexOf(s)>=0})}
+  if(ST.sort==='new')list.sort(function(a,b){return String(b.completedAt||b.importedAt).localeCompare(String(a.completedAt||a.importedAt))});
+  else if(ST.sort==='old')list.sort(function(a,b){return String(a.completedAt||a.importedAt).localeCompare(String(b.completedAt||b.importedAt))});
+  else list.sort(function(a,b){return String(a.orderId).localeCompare(String(b.orderId))});
+  return list;
+}
+function listHTML(){
+  var c=counts(),list=filtered();
+  var F=[['all','Все',DB.items.length],['review','На проверке',c.review],['accepted','Принятые',c.accepted],['rework','Возврат',c.rework],['warranty','Гарантия',c.warranty]];
+  return '<div class="ab-head"><div class="ab-t"><b>Отчёты монтажников</b><small>приёмка · проверка владельцем</small></div>'
+    +'<button class="ab-imp" data-ab="import">'+IC.up+'Загрузить отчёт</button>'
+    +'<button class="ab-ico" data-ab="backup" aria-label="Копия всех отчётов" title="Копия всех отчётов">'+IC.down+'</button>'
+    +'<button class="ab-ico" data-ab="close" aria-label="Закрыть">'+IC.x+'</button></div>'
+    +'<div class="ab-scroll"><div class="ab-in">'
+    +'<div class="ab-stats">'
+    +'<button class="ab-stat sv'+(ST.filter==='review'?' on':'')+'" data-ab="filter" data-f="review"><b>'+c.review+'</b><small>на проверке</small></button>'
+    +'<button class="ab-stat sg'+(ST.filter==='accepted'?' on':'')+'" data-ab="filter" data-f="accepted"><b>'+c.accepted+'</b><small>принято</small></button>'
+    +'<button class="ab-stat sr'+(ST.filter==='rework'?' on':'')+'" data-ab="filter" data-f="rework"><b>'+c.rework+'</b><small>возврат</small></button>'
+    +'<button class="ab-stat sw'+(ST.filter==='warranty'?' on':'')+'" data-ab="filter" data-f="warranty"><b>'+c.warranty+'</b><small>гарантия</small></button></div>'
+    +'<div class="ab-tools"><label class="ab-search">'+IC.search+'<input id="abQ" type="search" placeholder="Клиент, адрес, № заказа…" value="'+esc(ST.q)+'" autocomplete="off"></label>'
+    +'<select class="ab-sort" id="abSort" aria-label="Сортировка"><option value="new"'+(ST.sort==='new'?' selected':'')+'>сначала новые</option><option value="old"'+(ST.sort==='old'?' selected':'')+'>сначала старые</option><option value="order"'+(ST.sort==='order'?' selected':'')+'>по заказу</option></select></div>'
+    +'<div class="ab-chips">'+F.map(function(f){return '<button class="ab-chip'+(ST.filter===f[0]?' on':'')+'" data-ab="filter" data-f="'+f[0]+'">'+f[1]+'<span class="n">'+f[2]+'</span></button>'}).join('')+'</div>'
+    +'<div class="ab-list" id="abList">'+(list.length?list.map(cardHTML).join(''):emptyHTML())+'</div>'
+    +'</div></div>';
+}
+function cardHTML(r,i){
+  var pr=progress(r),m=ST_META[r.status]||ST_META.review;
+  var team=(r.assignees||[]).length>1?' · команда: '+r.assignees.map(esc).join(', '):'';
+  return '<button class="ab-card s-'+r.status+'" style="--i:'+i+'" data-ab="open-rec" data-id="'+esc(r.acceptId)+'">'
+    +'<div class="ab-card-top"><b>'+esc(r.client)+'</b><span class="ab-st '+r.status+'">'+m.t+'</span></div>'
+    +'<div class="ab-addr">'+esc(r.address||'')+' · завершил '+esc(r.completedBy||'—')+' · '+fmtDT(r.completedAt)+team+'</div>'
+    +'<div class="ab-meta"><span class="ab-tag">'+esc(r.orderId)+'</span><span class="ab-tag">'+esc(r.acceptId)+'</span><span class="ab-tag">'+(r.checklist||[]).length+' помещ.</span>'+((r.cycle||1)>1?'<span class="ab-tag">круг '+r.cycle+'</span>':'')+'</div>'
+    +'<div class="ab-prog'+(pr.pct===100?' full':'')+'"><i style="width:'+pr.pct+'%"></i></div>'
+    +'<div class="ab-foot"><span>чек <b class="'+(pr.pct===100?'ok':'')+'">'+pr.done+'/'+pr.total+'</b></span><span>фото <b>'+((r.photos||[]).length)+'</b></span><span>подпись '+(r.signature?'<b class="ok">✓</b>':'<b class="no">нет</b>')+'</span><span>ЗП <b class="zp">'+money(r.zp)+'</b></span><span>остаток <b class="bal">'+money(r.balance)+'</b>'+(r.balanceReceived?' <b class="ok">получен</b>':'')+'</span></div>'
+    +'</button>';
+}
+function emptyHTML(){
+  if(DB.items.length)return '<div class="ab-empty">'+IC.search+'<b>Ничего не найдено</b>Сбрось фильтр или измени поиск.</div>';
+  return '<div class="ab-empty">'+IC.inbox+'<b>Отчётов пока нет</b>Здесь появятся завершённые монтажи.'
+    +'<div class="ab-steps"><div data-n="1">Монтажник на объекте жмёт «Завершить»</div><div data-n="2">Затем «Передать в офис» — скачивается файл отчёта</div><div data-n="3">Загрузи файл сюда — проверь и прими работу</div></div>'
+    +'<button class="ab-btn pri" style="max-width:280px;margin:0 auto" data-ab="import">'+IC.up+'Загрузить отчёт</button></div>';
+}
+function detailHTML(r){
+  var pr=progress(r);
+  var h='<div class="ab-head"><button class="ab-ico" data-ab="back-list" aria-label="К списку">'+IC.back+'</button>'
+    +'<div class="ab-t"><b>'+esc(r.client)+'</b><small>'+esc(r.orderId)+' · приёмка '+esc(r.acceptId)+'</small></div>'
+    +'<button class="ab-ico" data-ab="close" aria-label="Закрыть">'+IC.x+'</button></div>'
+    +'<div class="ab-scroll"><div class="ab-in"><div class="ab-det">'
+    +'<div class="ab-hero"><h2>'+esc(r.client)+'</h2>'
+    +'<a class="ab-ad" href="https://yandex.ru/maps/?text='+encodeURIComponent('Москва, '+(r.address||''))+'" target="_blank" rel="noopener">'+IC.pin+esc(r.address||'')+'</a>'
+    +'<div class="ab-tags"><span class="ab-tag">завершил '+esc(r.completedBy||'—')+'</span><span class="ab-tag">'+fmtDT(r.completedAt)+'</span>'
+    +((r.assignees||[]).length>1?'<span class="ab-tag">бригада: '+r.assignees.map(esc).join(', ')+'</span>':'')
+    +'<span class="ab-tag">'+pr.done+'/'+pr.total+' чек</span>'+((r.cycle||1)>1?'<span class="ab-tag">круг '+r.cycle+'</span>':'')+'</div></div>';
+  if(r.status==='review')h+='<div class="ab-ban review">'+IC.eye+'<span>Ждёт твоей проверки<small>Посмотри фото, подпись и чек-лист — потом прими или верни.</small></span></div>';
+  if(r.status==='accepted')h+='<div class="ab-ban accepted">'+IC.shield+'<span>Принята '+fmtDT(r.decidedAt)+'<small>Гарантия 12 мес · до '+fmtD(r.warrantyUntil)+'</small></span></div>';
+  if(r.status==='rework')h+='<div class="ab-ban rework">'+IC.alert+'<span>Возвращена на доработку '+fmtDT(r.decidedAt)+'<small>Причина: '+esc(r.note||'—')+'. Исправленный отчёт загрузится поверх и снова встанет на проверку.</small></span></div>';
+  if(r.status==='warranty')h+='<div class="ab-ban warranty">'+IC.alert+'<span>Гарантийный возврат '+fmtDT(r.decidedAt)+'<small>Причина: '+esc(r.note||'—')+' · '+(r.payRework?'доработка оплачивается':'без доп. ЗП')+'. Ждём исправленный отчёт — он обновит эту запись.</small></span></div>';
+  h+='<div class="ab-money">'
+    +'<button class="ab-m zp" data-ab="zp" data-id="'+esc(r.acceptId)+'"><div class="k">'+IC.rub+'ЗП по объекту</div><div class="v">'+money(r.zp)+'</div>'
+    +'<div class="s">'+((r.reworkKind==='warranty'&&!r.payRework)?'гарантия · без доп. ЗП':'прайс · колонка «Монтаж»'+(r.zpShared?' · общий объект':''))+'</div><span class="more">'+IC.info+'</span></button>'
+    +'<div class="ab-m bal"><div class="k">'+IC.wallet+'Остаток от клиента</div><div class="v">'+money(r.balance)+'</div>'
+    +'<div class="s">'+(r.balance?'доплата после монтажа':'оплачен полностью')+'</div>'
+    +(r.balance?'<span class="ab-recv '+(r.balanceReceived?'yes':'no')+'">'+(r.balanceReceived?'✓ получен монтажником':'не отмечен полученным')+'</span>':'')
+    +(r.balanceEdited?'<br><span class="ab-edited">✎ правка менеджера · было '+money(r.balanceBase)+(r.balanceReason?' · '+esc(r.balanceReason):'')+'</span>':'')
+    +'</div></div>';
+  h+='<div class="ab-sec">'+IC.room+'<span class="l">Чек-лист по комнатам</span><span class="ab-tag">'+pr.done+'/'+pr.total+'</span></div>';
+  (r.checklist||[]).forEach(function(rm){
+    var items=rm.items||[],d=items.filter(function(x){return x.done}).length;
+    var pct=items.length?Math.round(d/items.length*100):0;
+    h+='<div class="ab-room"><div class="ab-room-h"><div class="rn"><b>'+esc(rm.room)+'</b><span>'+num(rm.w)+' × '+num(rm.d)+' м · '+d+'/'+items.length+'</span></div>'+ring(pct,32,pct===100?'#3DDC97':'#FFB224')+'</div>'
+      +items.map(function(it){return '<div class="ab-pos'+(it.done?' done':' miss')+'"><span class="ab-box">'+IC.check+'</span><span class="pn">'+esc(it.name)+'</span><span class="qty">'+num(it.qty)+' '+esc(it.unit||'')+'</span></div>'}).join('')+'</div>';
+  });
+  if((r.general||[]).length){
+    h+='<div class="ab-sec">'+IC.list+'<span class="l">Перед уходом с объекта</span></div><div class="ab-gen">'
+      +r.general.map(function(g){return '<div class="ab-pos'+(g.done?' done':' miss')+'"><span class="ab-box">'+IC.check+'</span><span class="pn">'+esc(g.name)+'</span></div>'}).join('')+'</div>';
+  }
+  h+='<div class="ab-sec">'+IC.cam+'<span class="l">Фотоотчёт</span><span class="ab-tag">'+(r.photos||[]).length+'</span></div>';
+  if((r.photos||[]).length){
+    h+='<div class="ab-photos">'+r.photos.map(function(p,i){return '<button class="ab-ph" data-ab="lb" data-id="'+esc(r.acceptId)+'" data-i="'+i+'" aria-label="Фото '+(i+1)+'"><img src="'+p.src+'" alt="Фото потолка">'+(p.ts?'<span class="tm">'+fmtDT(p.ts)+'</span>':'')+'</button>'}).join('')+'</div>';
+  }else h+='<div class="ab-noph">Фото в отчёте нет — это повод вернуть на доработку.</div>';
+  h+='<div class="ab-sec">'+IC.pen+'<span class="l">Подпись клиента</span></div>';
+  if(r.signature)h+='<div class="ab-sig"><img src="'+r.signature.src+'" alt="Подпись клиента" data-ab="lbsig" data-id="'+esc(r.acceptId)+'"><div class="t">'+esc(r.signature.name||r.client)+'<span>подписано '+fmtDT(r.signature.ts)+'</span></div></div>';
+  else h+='<div class="ab-nosig">Подписи клиента нет — работа не подтверждена на объекте.</div>';
+  h+='<div class="ab-actions">';
+  if(r.status==='review'){
+    h+='<button class="ab-btn green" data-ab="accept-ask" data-id="'+esc(r.acceptId)+'">'+IC.check+'Принять работу</button>'
+      +'<button class="ab-btn red" data-ab="rework-ask" data-id="'+esc(r.acceptId)+'">'+IC.refresh+'Вернуть</button>';
+  }else if(r.status==='accepted'){
+    h+='<button class="ab-btn amber" data-ab="warranty-ask" data-id="'+esc(r.acceptId)+'">'+IC.alert+'Клиент нашёл недоделку</button>'
+      +'<button class="ab-btn pri" data-ab="result" data-id="'+esc(r.acceptId)+'">'+IC.down+'Файл решения</button>';
+  }else{
+    h+='<button class="ab-btn pri" data-ab="result" data-id="'+esc(r.acceptId)+'">'+IC.down+'Файл решения</button>'
+      +'<button class="ab-btn '+(r.status==='warranty'?'amber':'red')+'" data-ab="'+(r.status==='warranty'?'warranty-ask':'rework-ask')+'" data-id="'+esc(r.acceptId)+'">'+IC.refresh+'Изменить причину</button>';
+  }
+  h+='</div><div class="ab-subact"><button class="ab-btn sm red" data-ab="del-ask" data-id="'+esc(r.acceptId)+'">'+IC.trash+'Удалить отчёт</button></div>'
+    +'<div style="height:10px"></div></div></div></div>';
+  return h;
+}
+function modal(html){closeModal();var w=document.createElement('div');w.id='abModalWrap';w.innerHTML='<div class="ab-modal" role="dialog" aria-modal="true">'+html+'</div>';w.addEventListener('click',function(e){if(e.target===w)closeModal()});document.body.appendChild(w)}
+function closeModal(){var w=q('#abModalWrap');if(w)w.remove()}
+function zpModal(id){
+  var r=byId(id);if(!r)return;var rows=r.zpRows||[];
+  modal('<h3>'+IC.rub+'ЗП по объекту · '+esc(r.orderId)+'</h3><div class="msub">Расчёт монтажника из прайса по колонке «Монтаж»</div>'
+    +(rows.length?rows.map(function(x){return '<div class="ab-zp-row"><span class="n">'+esc(x.name)+'</span><span class="q">'+num(x.qty)+' '+esc(x.unit||'')+' × '+money(x.rate)+'</span><span class="s">'+money(x.sum)+'</span></div>'}).join(''):'<div class="msub">Разбор по позициям в этом отчёте не передан.</div>')
+    +(r.zpMinApplied?'<div class="ab-minbadge">Применена минимальная ЗП 7 000 ₽ за выезд.</div>':'')
+    +(r.reworkKind==='warranty'&&!r.payRework?'<div class="ab-minbadge">Гарантийная доработка — без доп. ЗП (решение владельца).</div>':'')
+    +(r.reworkKind==='warranty'&&r.payRework?'<div class="ab-teambadge">Гарантийная доработка оплачивается как обычный выезд.</div>':'')
+    +(r.zpShared?'<div class="ab-teambadge">Общий объект ('+(r.assignees||[]).map(esc).join(', ')+'). ЗП показана целиком — делёж между собой.</div>':'')
+    +'<div class="ab-total"><span>Итого ЗП</span><span class="v">'+money(r.zp)+'</span></div>'
+    +'<div class="ab-mbtns"><button class="ab-btn" data-ab="modal-close">Понятно</button></div>');
+}
+function acceptAsk(id){
+  var r=byId(id);if(!r)return;var pr=progress(r),warns=[];
+  if(pr.done<pr.total)warns.push('чек-лист закрыт не полностью: '+pr.done+' из '+pr.total);
+  if(!(r.photos||[]).length)warns.push('в отчёте нет фото');
+  if(!r.signature)warns.push('нет подписи клиента');
+  if(r.balance&&!r.balanceReceived)warns.push('остаток '+money(r.balance)+' не отмечен полученным');
+  var repeat=!!r.reworkKind||(r.acceptCount||0)>0;
+  modal('<h3>'+IC.shield+'Принять работу?</h3>'
+    +'<div class="msub">'+(repeat?'Повторное принятие после доработки — гарантия 12 месяцев пойдёт заново от новой даты.':'Статус станет «Принята», откроется гарантия 12 месяцев.')+'</div>'
+    +'<div class="ab-row"><span class="k">Заказ</span><span class="v">'+esc(r.orderId)+' · '+esc(r.client)+'</span></div>'
+    +'<div class="ab-row"><span class="k">Завершил</span><span class="v">'+esc(r.completedBy||'—')+' · '+fmtDT(r.completedAt)+'</span></div>'
+    +'<div class="ab-row"><span class="k">Чек-лист</span><span class="v">'+pr.done+'/'+pr.total+'</span></div>'
+    +'<div class="ab-row"><span class="k">Фото / подпись</span><span class="v">'+(r.photos||[]).length+' фото · '+(r.signature?'подписано ✓':'нет')+'</span></div>'
+    +'<div class="ab-row"><span class="k">ЗП</span><span class="v" style="color:#2DD4EE">'+money(r.zp)+'</span></div>'
+    +'<div class="ab-row"><span class="k">Остаток</span><span class="v" style="color:#FFB224">'+money(r.balance)+(r.balanceReceived?' · получен ✓':'')+'</span></div>'
+    +(warns.length?'<div class="ab-warns"><b>Обрати внимание:</b><ul>'+warns.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>':'')
+    +'<div class="ab-mbtns"><button class="ab-btn" data-ab="modal-close">Отмена</button><button class="ab-btn green" data-ab="accept-yes" data-id="'+esc(id)+'">'+IC.check+'Принять</button></div>');
+}
+function acceptYes(id){
+  var r=byId(id);if(!r)return;var now=new Date(),repeat=!!r.reworkKind||((r.acceptCount||0)>0);
+  r.acceptCount=(r.acceptCount||0)+1;r.lastReworkKind=r.reworkKind||null;r.reworkKind=null;r.payRework=null;
+  r.status='accepted';r.decidedAt=now.toISOString();r.note='';r.warrantyUntil=new Date(now.getTime()+365*864e5).toISOString();
+  save();closeModal();updateFab();render();vib([15,50,15]);
+  toast((repeat?'Повторное принятие · ':'Работа принята · ')+'гарантия 12 мес, до '+fmtD(r.warrantyUntil),'ok',{label:'Файл решения',fn:function(){exportResult(id)}});
+}
+function reworkAsk(id){
+  var r=byId(id);if(!r)return;
+  modal('<h3>'+IC.refresh+'Вернуть на доработку</h3><div class="msub">Причина обязательна — монтажник должен понять, что исправить.</div>'
+    +'<textarea class="ab-ta" id="abNote" placeholder="Например: нет фото ниши в спальне, переделать угол у окна…">'+esc(r.note||'')+'</textarea>'
+    +'<div class="ab-ta-hint">Исправленный отчёт загрузится поверх этого и снова встанет на проверку.</div>'
+    +'<div class="ab-mbtns"><button class="ab-btn" data-ab="modal-close">Отмена</button><button class="ab-btn red" data-ab="rework-save" data-id="'+esc(id)+'">'+IC.refresh+'Вернуть</button></div>');
+  var ta=q('#abNote');if(ta)try{ta.focus()}catch(e){}
+}
+function reworkSave(id){
+  var r=byId(id);if(!r)return;var ta=q('#abNote'),note=ta?ta.value.trim():'';
+  if(note.length<3){toast('Напиши причину — хотя бы пару слов.','err');if(ta)ta.focus();return}
+  r.status='rework';r.note=note;r.decidedAt=new Date().toISOString();r.warrantyUntil=null;
+  save();closeModal();updateFab();render();vib([30,60,30]);
+  toast('Возвращена на доработку. Причина сохранена.','info',{label:'Файл решения',fn:function(){exportResult(id)}});
+}
+function warrantyAsk(id){
+  var r=byId(id);if(!r)return;
+  modal('<h3>'+IC.alert+'Клиент нашёл недоделку</h3><div class="msub">Работа уже принята. Откроем гарантийный возврат: монтажник доделает и пришлёт отчёт заново.</div>'
+    +'<div class="ab-row"><span class="k">Заказ</span><span class="v">'+esc(r.orderId)+' · '+esc(r.client)+'</span></div>'
+    +'<div class="ab-row"><span class="k">Принята</span><span class="v">'+fmtDT(r.decidedAt)+'</span></div>'
+    +'<textarea class="ab-ta" id="abWNote" placeholder="Что заметил клиент: например, отошла вставка у окна, не работает спот в спальне…">'+esc(r.status==='warranty'?(r.note||''):'')+'</textarea>'
+    +'<label class="ab-pay"><input type="checkbox" id="abWPay"'+(r.status==='warranty'&&r.payRework?' checked':'')+'><span class="ab-paybox">'+IC.check+'</span><span class="ab-paytx"><b>Оплатить доработку</b><small>по умолчанию выключено — исправление своей работы без доп. ЗП; включи, если случай платный (например, клиент сам повредил)</small></span></label>'
+    +'<div class="ab-ta-hint">После повторного принятия гарантия 12 месяцев пойдёт заново.</div>'
+    +'<div class="ab-mbtns"><button class="ab-btn" data-ab="modal-close">Отмена</button><button class="ab-btn amber" data-ab="warranty-save" data-id="'+esc(id)+'">'+IC.refresh+'Открыть возврат</button></div>');
+  var ta=q('#abWNote');if(ta)try{ta.focus()}catch(e){}
+}
+function warrantySave(id){
+  var r=byId(id);if(!r)return;var ta=q('#abWNote'),note=ta?ta.value.trim():'';
+  if(note.length<3){toast('Опиши недоделку — хотя бы пару слов.','err');if(ta)ta.focus();return}
+  var pay=q('#abWPay');
+  r.status='warranty';r.note=note;r.payRework=!!(pay&&pay.checked);r.decidedAt=new Date().toISOString();
+  save();closeModal();updateFab();render();vib([30,60,30]);
+  toast('Гарантийный возврат открыт · '+(r.payRework?'доработка оплачивается':'без доп. ЗП'),'info',{label:'Файл решения',fn:function(){exportResult(id)}});
+}
+function delAsk(id){var r=byId(id);if(!r)return;modal('<h3>'+IC.alert+'Удалить отчёт?</h3><div class="msub">'+esc(r.acceptId)+' · '+esc(r.client)+'. Фото и подпись будут удалены с этого устройства. Действие не вернуть.</div><div class="ab-mbtns"><button class="ab-btn" data-ab="modal-close">Отмена</button><button class="ab-btn red" data-ab="del-yes" data-id="'+esc(id)+'">'+IC.trash+'Удалить</button></div>')}
+function delYes(id){var i=DB.items.findIndex(function(x){return x.acceptId===id});if(i<0)return;DB.items.splice(i,1);save();closeModal();updateFab();ST.view='list';ST.cur=null;render();toast('Отчёт удалён.','info')}
+function openLb(photos,idx,title){closeLb();ST.lb={photos:photos,idx:idx,title:title};var w=document.createElement('div');w.id='abLb';document.body.appendChild(w);renderLb()}
+function renderLb(){var w=q('#abLb');if(!w||!ST.lb)return;var L=ST.lb,p=L.photos[L.idx];
+  w.innerHTML='<img src="'+p.src+'" alt="'+esc(L.title)+'"><div class="ab-lb-t">'+esc(L.title)+' · '+(L.idx+1)+' из '+L.photos.length+(p.ts?' · '+fmtDT(p.ts):'')+'</div><div class="ab-lb-nav">'
+    +(L.photos.length>1?'<button class="ab-ico" data-ab="lb-prev" aria-label="Предыдущее">'+IC.left+'</button>':'')
+    +'<button class="ab-ico" data-ab="lb-close" aria-label="Закрыть">'+IC.x+'</button>'
+    +(L.photos.length>1?'<button class="ab-ico" data-ab="lb-next" aria-label="Следующее">'+IC.right+'</button>':'')+'</div>'}
+function closeLb(){var w=q('#abLb');if(w)w.remove();ST.lb=null}
+function lbStep(d){if(!ST.lb)return;var n=ST.lb.photos.length;ST.lb.idx=(ST.lb.idx+d+n)%n;renderLb()}
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-ab]'):null;if(!t)return;
+  var a=t.getAttribute('data-ab'),id=t.getAttribute('data-id');
+  if(a==='open')openPanel();
+  else if(a==='close')closePanel();
+  else if(a==='import')pickFiles();
+  else if(a==='backup')backup();
+  else if(a==='filter'){ST.filter=t.getAttribute('data-f');ST.view='list';render()}
+  else if(a==='open-rec'){ST.view='detail';ST.cur=id;render();var sc=q('#abPanel .ab-scroll');if(sc)sc.scrollTop=0}
+  else if(a==='back-list'){ST.view='list';ST.cur=null;render()}
+  else if(a==='zp')zpModal(id);
+  else if(a==='accept-ask')acceptAsk(id);
+  else if(a==='accept-yes')acceptYes(id);
+  else if(a==='rework-ask')reworkAsk(id);
+  else if(a==='rework-save')reworkSave(id);
+  else if(a==='warranty-ask')warrantyAsk(id);
+  else if(a==='warranty-save')warrantySave(id);
+  else if(a==='del-ask')delAsk(id);
+  else if(a==='del-yes')delYes(id);
+  else if(a==='result')exportResult(id);
+  else if(a==='modal-close')closeModal();
+  else if(a==='lb'){var r=byId(id);if(r&&(r.photos||[]).length)openLb(r.photos,parseInt(t.getAttribute('data-i'),10)||0,'Фото · '+r.client)}
+  else if(a==='lbsig'){var r2=byId(id);if(r2&&r2.signature)openLb([r2.signature],0,'Подпись · '+(r2.signature.name||r2.client))}
+  else if(a==='lb-close')closeLb();
+  else if(a==='lb-prev')lbStep(-1);
+  else if(a==='lb-next')lbStep(1);
+});
+document.addEventListener('input',function(e){if(e.target.id==='abQ'){ST.q=e.target.value;var list=q('#abList');if(list){var l=filtered();list.innerHTML=l.length?l.map(cardHTML).join(''):emptyHTML()}}});
+document.addEventListener('change',function(e){if(e.target.id==='abSort'){ST.sort=e.target.value;render()}});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(q('#abLb'))closeLb();else if(q('#abModalWrap'))closeModal();else if(ST.open)closePanel();return}
+  if(q('#abLb')){if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)}
+});
+makeFab();
+})();
+
+</script>
 </body>
 </html>
