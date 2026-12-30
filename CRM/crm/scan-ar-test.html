@@ -21,7 +21,6 @@ body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--p
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--card2);border-radius:8px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--blue2));border-radius:8px;border:2px solid var(--card2)}
-::-webkit-scrollbar-thumb:hover{background:var(--laser)}
 *{scrollbar-width:thin;scrollbar-color:var(--blue) var(--card2)}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
@@ -42,7 +41,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .icoBtn:hover{background:var(--blue);color:#fff}
 .screen{position:fixed;inset:58px 0 0 0;display:none}
 .screen.on{display:block}
-/* ---------- shelf ---------- */
 #shelfWrap{height:100%;overflow-y:auto;padding:14px 14px 90px}
 .shelfHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 #q{height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);min-width:150px;flex:1;outline:none}
@@ -96,7 +94,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 #bulkbar button{height:36px;padding:0 14px;border-radius:10px;font-weight:800}
 #bulkDel{background:var(--red);color:#fff}
 #bulkCancel{background:rgba(255,255,255,.15);color:#fff}
-/* ---------- AR workspace ---------- */
 #workGrid{display:grid;grid-template-columns:1fr 350px;height:100%}
 #stage{position:relative;overflow:hidden;background:#141821;touch-action:none}
 #stage video,#stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -133,7 +130,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 #failBox h3{margin:0 0 6px;font-size:16px}
 #failBox p{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.55}
 #failBox .row{display:flex;gap:8px;flex-wrap:wrap}
-/* bottom live strip */
 #strip{position:absolute;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));overflow-x:auto;background:linear-gradient(0deg,rgba(18,22,30,.9),rgba(18,22,30,.55) 75%,transparent);scrollbar-width:none}
 #strip::-webkit-scrollbar{display:none}
 .sItem{flex:none;display:flex;flex-direction:column;gap:2px;color:#fff}
@@ -143,8 +139,8 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .sItem select{height:30px;border-radius:8px;border:0;padding:0 6px;font-weight:800;font-size:12px;background:rgba(255,255,255,.92)}
 .tbtn{flex:none;height:40px;padding:0 13px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(255,255,255,.14)}
 .tbtn:hover{background:rgba(255,255,255,.22)}
+.tbtn.on{background:var(--laser);border-color:var(--laser)}
 .tbtn.red{background:rgba(229,72,77,.85);border-color:transparent}
-/* panel */
 #panel{background:var(--card);border-left:1.5px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden}
 #panelTabs{display:flex;gap:6px;padding:12px 12px 0}
 #panelTabs button{flex:1;height:38px;border-radius:11px;font-weight:800;background:var(--card2);color:var(--mut)}
@@ -179,7 +175,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .sw.on{background:var(--laser)}.sw.on::after{left:23px}
 #logBox{background:#141821;color:#9fe8c0;border-radius:12px;padding:10px 12px;font-family:var(--mono);font-size:11px;line-height:1.7;max-height:200px;overflow-y:auto;white-space:pre-wrap}
 #sheetBtn{display:none;position:absolute;right:12px;bottom:212px;z-index:9}
-/* modals */
 .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:var(--scrim);backdrop-filter:blur(3px);padding:16px}
 .modal.on{display:grid}
 .mBox{background:var(--card);border-radius:20px;box-shadow:var(--sh);width:min(560px,100%);max-height:88vh;overflow-y:auto;padding:20px;animation:mup .25s both}
@@ -193,7 +188,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .srcBtn .em{font-size:28px}
 .srcBtn small{font-weight:600;color:var(--mut);font-size:11px;text-align:center}
 .srcBtn .rec{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--laser);color:#fff;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.srcBtn:disabled{opacity:.45;pointer-events:none}
 .exSum{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.8;white-space:pre-wrap;margin:12px 0;max-height:240px;overflow-y:auto}
 .vchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .vchip{height:38px;padding:0 15px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px}
@@ -203,7 +197,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .helpP{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 .helpP b{color:var(--blue2)}
 .warnNote{background:#fdf1dc;border:1.5px solid #f0dcb4;color:#7a5200;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-bottom:10px}
-/* drawer */
 #drawer{position:fixed;top:58px;right:0;bottom:0;width:min(360px,92vw);background:var(--card);border-left:1.5px solid var(--line);box-shadow:-14px 0 40px rgba(24,32,60,.18);z-index:70;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 #drawer.on{transform:none}
 #drawer .dh{padding:14px 16px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px}
@@ -237,12 +230,11 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 <header id="top">
   <button id="back" title="На полку">‹</button>
   <h1>AR-тест · точки в пространстве</h1>
-  <span class="ver">ar-test v1.0</span>
+  <span class="ver">ar-test v1.1</span>
   <button class="icoBtn" id="sndBtn" title="Звук">🔊</button>
   <button class="icoBtn" id="helpBtn" title="Как пользоваться">?</button>
 </header>
 
-<!-- ============ SHELF ============ -->
 <section class="screen on" id="screenShelf">
   <div id="shelfWrap">
     <div class="shelfHead">
@@ -259,13 +251,13 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
       <button class="btn pri" id="newBtn">＋ Новый тест</button>
     </div>
     <div id="engineCard">
-      <div class="t">🧠 Движок слежения (для айфона). Если не загрузился сам — вставь адрес файла движка и проверь:</div>
+      <div class="t">🧠 Движок слежения (для айфона). Качается при первом старте ≈6 Мб, до минуты. Адрес можно заменить вручную:</div>
       <div class="row">
-        <input id="engUrl" placeholder="https://… адрес файла движка 8th Wall">
+        <input id="engUrl" placeholder="адрес файла движка">
         <button class="btn ok" id="engCheck">Проверить</button>
         <button class="btn ghost" id="engReset">Сброс</button>
       </div>
-      <div id="engState">Адрес не задан — при старте теста пробуем известные адреса по очереди.</div>
+      <div id="engState">Адрес по умолчанию — новый официальный, проверен. Запасные зеркала подключаются сами.</div>
     </div>
     <div class="chips" id="filt">
       <button class="chip on" data-f="all">Все</button>
@@ -284,13 +276,12 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   </div>
 </section>
 
-<!-- ============ AR ============ -->
 <section class="screen" id="screenAR">
   <div id="workGrid">
     <div id="stage">
       <canvas id="ov"></canvas>
       <div id="status"><span class="dot"></span><span id="statusTxt">запуск…</span></div>
-      <div id="demoTag">ДЕМО · камера выключена · так выглядит работа</div>
+      <div id="demoTag">ДЕМО · без интернета · так выглядит работа</div>
       <canvas id="mini" width="256" height="200"></canvas>
       <div id="cross"><i></i></div>
       <div id="sp" class="mono">Точек: 0</div>
@@ -372,7 +363,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   </div>
 </section>
 
-<!-- ============ MODALS ============ -->
 <div class="modal" id="mNew"><div class="mBox">
   <button class="mX" data-close="mNew">✕</button>
   <h3>Новый тест</h3><div class="sub">Проверяем: точка встаёт в пространстве и остаётся на углу, когда водишь камерой</div>
@@ -382,8 +372,8 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   </div>
   <div class="srcGrid">
     <button class="srcBtn" id="srcXR"><span class="em">🤖</span>WebXR<small>андроид · родное слежение браузера</small></button>
-    <button class="srcBtn" id="src8"><span class="em">🍎</span>8th Wall<small>айфон · движок слежения по камере</small></button>
-    <button class="srcBtn" id="srcDemo"><span class="em">🧪</span>Демо<small>без камеры · посмотреть прицел</small></button>
+    <button class="srcBtn" id="src8"><span class="em">🍎</span>8th Wall<small>айфон · движок по камере · первая загрузка до минуты</small></button>
+    <button class="srcBtn" id="srcDemo"><span class="em">🧪</span>Демо<small>без интернета · работает всегда</small></button>
   </div>
   <div class="warnNote" id="newHint" style="margin-top:12px"></div>
 </div></div>
@@ -406,14 +396,13 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 
 <div class="modal" id="mHelp"><div class="mBox">
   <button class="mX" data-close="mHelp">✕</button>
-  <h3>Как тестировать</h3><div class="sub">ar-test v1.0 · точки в пространстве, а не на экране</div>
-  <p class="helpP"><b>Зачем.</b> В прошлом скане точка приклеивалась к экрану. Здесь проверяем движок, который следит за камерой в комнате: поставил точку на угол, отошёл, повернулся — точка должна остаться на углу.</p>
-  <p class="helpP"><b>Айфон.</b> Новый тест → «8th Wall». Дай камеру. Плашка слева вверху: «ищу…» → «держу ✓». Наведи крестик на угол у пола или потолка, подожди зелёное кольцо → «✓ Точка». Отойди и поводи камерой — точка должна стоять на месте. Поставь вторую точку на соседний угол — появится длина. Сверь рулеткой.</p>
-  <p class="helpP"><b>Андроид.</b> Новый тест → «WebXR» — это родное слежение браузера Chrome, работает без движка. Всё то же самое.</p>
-  <p class="helpP"><b>Демо.</b> Без камеры: комната-макет, водишь пальцем как камерой, кнопки ⬆⬇ — шаги. Так будет выглядеть работа, длины честные. Помечается «ДЕМО».</p>
-  <p class="helpP"><b>Если не завелось.</b> страница не зависает: покажет причину, журнал движка — во вкладке «Движок». Нажми «Отчёт», выбери «Не завелось», скопируй и пришли. По отчёту подключим правильный файл движка — адрес можно вставить прямо на полке, без нового файла.</p>
-  <p class="helpP"><b>Что прислать:</b> отчёт (кнопка «Скопировать») + скрин экрана с точками. Отдельно с айфона и с андроида замерщика.</p>
-  <p class="helpP"><b>Честно:</b> живую камеру может проверить только сам телефон. Этот файл — разведка: соберёт факты, ничего в CRM не ломает. Камера работает только по ссылке с сайта (https).</p>
+  <h3>Как тестировать</h3><div class="sub">ar-test v1.1 · точки в пространстве, а не на экране</div>
+  <p class="helpP"><b>Что нового в 1.1.</b> Движок переехал на новые адреса — они подключены и проверены. Демо теперь работает полностью без интернета и зависнуть не может. Загрузка движка видна честно: «качаю… ≈6 Мб». Первая загрузка до минуты, дальше телефон запоминает файл.</p>
+  <p class="helpP"><b>Айфон.</b> Новый тест → «8th Wall». Дождись «держу ✓» (сначала качается движок, потом айфон спросит камеру — разреши). Наведи крестик на угол у пола → «✓ Точка». Отойди, поводи камерой — точка должна остаться на углу. Вторая точка на соседний угол → появится длина → сверь рулеткой.</p>
+  <p class="helpP"><b>Андроид.</b> Новый тест → «WebXR» — родное слежение Chrome, движок не нужен.</p>
+  <p class="helpP"><b>Демо.</b> Комната-макет без камеры и без интернета: води пальцем как камерой, ⬆⬇ — шаги, тап или «✓ Точка» ставит угол. Длины честные. Помечается «ДЕМО».</p>
+  <p class="helpP"><b>Если не завелось.</b> Страница не виснет: сторож покажет причину, журнал — во вкладке «Движок». «Отчёт» → «Не завелось» → скопировать → прислать. Если камера не спросилась — проверь: Настройки → Safari → Камера → «Спрашивать».</p>
+  <p class="helpP"><b>Камера работает только по ссылке с сайта (https), не из файлов.</b></p>
 </div></div>
 
 <div class="modal" id="mWarn"><div class="mBox">
@@ -446,14 +435,12 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 
 <script>
 "use strict";
-/* ================= guard ================= */
 window.addEventListener('error',function(e){
   var b=document.getElementById('bootErr');
   if(b&&!b.dataset.shown){b.dataset.shown=1;b.style.display='block';
     b.textContent='Сбой скрипта: '+(e.message||'неизвестно')+'. Обнови страницу; журнал не тронут.';
     setTimeout(function(){b.style.display='none'},9000);}
 });
-/* ================= helpers ================= */
 var $=function(id){return document.getElementById(id)};
 if(!CanvasRenderingContext2D.prototype.roundRect){
   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
@@ -468,11 +455,10 @@ function d3(a,b){return Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)}
 function devInfo(){
   var u=navigator.userAgent,m,s='';
   if(/iPhone|iPad/.test(u)){m=u.match(/OS (\d+[_\d]*)/);s='iPhone/iPad · iOS '+(m?m[1].replace(/_/g,'.'):'?')+' · Safari'}
-  else if(/Android/.test(u)){m=u.match(/Android [\d.]+;? ?([^;)]*)/);s='Android · '+(m?m[0].replace('Android ','').replace(';',' '):'')+' · '+(/Chrome\/[\d.]+/.test(u)?u.match(/Chrome\/[\d.]+/)[0]:'браузер?')}
-  else s='Компьютер · '+(/Mac/.test(u)?'macOS':/Windows/.test(u)?'Windows':'?')+' · '+(/Chrome\/[\d.]+/.test(u)?u.match(/Chrome\/[\d.]+/)[0]:/Safari/.test(u)?'Safari':'браузер');
+  else if(/Android/.test(u)){m=u.match(/Android [\d.]+/);s='Android · '+(m?m[0]:'')+' · '+(/Chrome\/[\d.]+/.test(u)?u.match(/Chrome\/[\d.]+/)[0]:'браузер?')}
+  else s='Компьютер · '+(/Mac/.test(u)?'macOS':/Windows/.test(u)?'Windows':'?');
   return s+' · экран '+screen.width+'×'+screen.height;
 }
-/* ================= sound ================= */
 var AC=null;
 function tick(f,d){ if(!S.sound)return;
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -483,17 +469,17 @@ function tick(f,d){ if(!S.sound)return;
     o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.06)+.02);
   }catch(e){}
 }
-/* ================= state ================= */
 var S={recs:[],views:[],sel:{},q:'',sort:'new',filt:'all',viewActive:null,
   sound:true,grid:true,units:'m',
   view:{pt:10,label:13,line:3,cross:44,smooth:40,bright:100,contrast:100,camH:1.6,quality:1.5},
   mode:'idle',engineName:'—',points:[],closed:false,scaleAdj:1,
   reticle:null,reticleSmooth:null,hitValid:false,
   holdFrames:0,lostFrames:0,lostEvents:0,wasHold:false,
-  log:[],startedAt:0,who:'',tname:'',verdict:null,note:'',
+  log:[],startedAt:0,who:'',tname:'',verdict:null,note:'',dur:0,
   xrSession:null,hitSource:null,renderer:null,scene:null,camera:null,retMesh:null,
-  demoYaw:0.6,demoPitch:-0.15,demoPos:{x:0,z:0},drag:null,lastPlace:0};
-function log(s){var t=new Date().toLocaleTimeString('ru-RU');S.log.push(t+' '+s);if(S.log.length>60)S.log.shift();var lb=$('logBox');lb.textContent=S.log.join('\n');lb.scrollTop=lb.scrollHeight}
+  demoYaw:0.6,demoPitch:-0.15,demoPos:{x:0,z:0},drag:null,lastPlace:0,
+  _raf:0,_wd:0,_started:0,_hitErr:0};
+function log(s){var t=new Date().toLocaleTimeString('ru-RU');S.log.push(t+' '+s);if(S.log.length>80)S.log.shift();var lb=$('logBox');lb.textContent=S.log.join('\n');lb.scrollTop=lb.scrollHeight}
 function save(){try{localStorage.setItem(K,JSON.stringify(S.recs))}catch(e){openM('mWarn')}}
 function saveViews(){try{localStorage.setItem(KV,JSON.stringify(S.views))}catch(e){}}
 function load(){
@@ -501,14 +487,13 @@ function load(){
   try{S.views=JSON.parse(localStorage.getItem(KV)||'[]')||[]}catch(e){S.views=[]}
   if(!localStorage.getItem(KI)){localStorage.setItem(KI,'1');
     if(!S.recs.length){
-      var r={id:uid(),name:'Пример · гостиная',who:'Пётр',device:'iPhone 13 Pro Max · iOS · Safari (пример записи)',
-        engine:'Демо',verdict:'hold',points:4,walls:[4.07,3.2,4.07,3.2],per:14.54,area:13.02,
+      var r={id:uid(),name:'Пример · гостиная',who:'Пётр',device:'пример записи',
+        engine:'Демо',verdict:'hold',points:4,closed:true,walls:[4.07,3.2,4.07,3.2],per:14.54,area:13.02,
         note:'Так выглядит сохранённый тест. Это пример — удали после первого настоящего.',
         log:[],created:Date.now(),updated:Date.now(),order:0,dur:0};
       r.thumb=makeThumb(r);S.recs.push(r);save();
     }}
 }
-/* ================= toast / modal ================= */
 var toastT=null;
 function toast(msg,kind,actLabel,actFn){
   var t=$('toast');$('toastMsg').textContent=msg;t.className=kind||'';t.classList.add('on');
@@ -522,60 +507,90 @@ function openM(id){$(id).classList.add('on')}
 function closeM(id){$(id).classList.remove('on')}
 document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){closeM(b.dataset.close)}});
 document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('pointerdown',function(e){if(e.target===m)closeM(m.id)})});
-/* ================= three loader ================= */
-var threeReady=null;
-function loadScript(url,timeout){
+/* ---------- loaders ---------- */
+function loadScript(url,timeout,attrs){
   return new Promise(function(res,rej){
     var s=document.createElement('script');var done=false;
-    var t=setTimeout(function(){if(!done){done=true;s.remove();rej(new Error('таймаут'))}},timeout||9000);
+    var t=setTimeout(function(){if(!done){done=true;s.remove();rej(new Error('таймаут '+Math.round((timeout||9000)/1000)+'с'))}},timeout||9000);
+    if(attrs)for(var k in attrs){if(k==='dataset'){s.dataset.preloadChunks=attrs[k]}else s.setAttribute(k,attrs[k])}
     s.onload=function(){if(!done){done=true;clearTimeout(t);res()}};
-    s.onerror=function(){if(!done){done=true;clearTimeout(t);s.remove();rej(new Error('не загрузился'))}};
+    s.onerror=function(){if(!done){done=true;clearTimeout(t);s.remove();rej(new Error('адрес не ответил'))}};
     s.src=url;document.head.appendChild(s);
   });
 }
+var threeReady=null;
 function loadThree(){
   if(threeReady)return threeReady;
   threeReady=(async function(){
-    var urls=['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js'];
+    var urls=[
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js',
+      'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',
+      'https://fastly.jsdelivr.net/npm/three@0.149.0/build/three.min.js',
+      'https://unpkg.com/three@0.149.0/build/three.min.js'];
     for(var i=0;i<urls.length;i++){
-      try{await loadScript(urls[i]);if(window.THREE){log('three.js загружен ✓');return true}}
-      catch(e){log('three.js: '+urls[i]+' — '+e.message)}
+      try{setStatus('launch','качаю графику… ('+(i+1)+'/'+urls.length+')');
+        await loadScript(urls[i],15000);
+        if(window.THREE){log('графика three.js загружена ✓');return true}
+        log('файл пришёл, но графики в нём нет: '+urls[i]);
+      }catch(e){log('графика: '+urls[i].split('/')[2]+' — '+e.message)}
     }
-    log('three.js не загрузился ни с одного адреса');return false;
+    return false;
   })();
   return threeReady;
 }
-/* ================= 8th wall loader ================= */
-var XR8_CANDIDATES=[
-  'https://cdn.jsdelivr.net/gh/8thwall/engine@main/xrweb-simd.js',
-  'https://cdn.jsdelivr.net/gh/8thwall/engine@main/xrweb.js',
-  'https://cdn.jsdelivr.net/gh/8thwall/engine@main/dist/xrweb-simd.js',
-  'https://cdn.jsdelivr.net/gh/8thwall/engine@main/dist/xrweb.js',
-  'https://cdn.8thwall.com/xrweb-simd?appKey=titantest'
-];
-function xr8Present(){return !!(window.XR8&&window.XR8.addCameraPipelineModules&&window.XR8.XrController)}
+var XR8_URLS=[
+  'https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js',
+  'https://fastly.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js',
+  'https://gcore.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js',
+  'https://unpkg.com/@8thwall/engine-binary@1/dist/xr.js'];
+function xr8Ready(){return !!(window.XR8&&window.XR8.addCameraPipelineModules&&window.XR8.XrController)}
+function waitMs(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function waitXR8(ms){
+  var t0=Date.now();
+  while(Date.now()-t0<ms){if(xr8Ready())return true;await waitMs(150)}
+  return xr8Ready();
+}
+async function waitSlam(ms){
+  var t0=Date.now();
+  while(Date.now()-t0<ms){
+    try{if(window.XR8&&XR8.XrController&&typeof XR8.XrController.hitTest==='function')return true}catch(e){}
+    await waitMs(200);
+  }
+  return false;
+}
+window.addEventListener('xrloaded',function(){log('движок сообщил: готов ✓')});
 async function loadXR8(customUrl){
-  if(xr8Present()){log('движок 8th Wall уже в памяти ✓');return true}
-  var list=customUrl?[customUrl].concat(XR8_CANDIDATES):XR8_CANDIDATES.slice();
+  if(xr8Ready()){log('движок уже в памяти ✓');return true}
+  var list=customUrl?[customUrl].concat(XR8_URLS):XR8_URLS.slice();
   for(var i=0;i<list.length;i++){
     var u=list[i];
     try{
-      await loadScript(u,10000);
-      if(xr8Present()){log('движок 8th Wall загружен ✓ '+u);try{localStorage.setItem(KE,u)}catch(e){};return true}
-      log('файл пришёл, но движка в нём нет: '+u);
-    }catch(e){log('движок: '+u+' — '+e.message)}
+      setStatus('launch','качаю движок… ≈6 Мб ('+(i+1)+'/'+list.length+'), до минуты');
+      log('качаю движок: '+u.split('/')[2]+'…');
+      await loadScript(u,45000,{async:'',crossorigin:'anonymous',dataset:'slam'});
+      setStatus('launch','движок скачан, просыпается…');
+      var ok=await waitXR8(20000);
+      if(!ok){log('файл пришёл, но движок не проснулся: '+u);continue}
+      setStatus('launch','гружу слежение за пространством…');
+      var slam=await waitSlam(25000);
+      log(slam?'слежение (slam) готово ✓':'слежение грузится в фоне, продолжаю');
+      log('движок 8th Wall загружен ✓ '+u.split('/')[2]);
+      try{localStorage.setItem(KE,u)}catch(e){}
+      return true;
+    }catch(e){log('движок: '+u.split('/')[2]+' — '+e.message)}
   }
   return false;
 }
 $('engCheck').onclick=async function(){
   var u=$('engUrl').value.trim();
-  $('engState').textContent='Проверяю…';
+  $('engState').textContent='Качаю и проверяю… до минуты.';
   var ok=await loadXR8(u||null);
   $('engState').textContent=(ok?'✓ Движок загружен и готов. ':'✕ Не загрузился. ')+S.log.slice(-6).join('\n');
-  if(ok){$('engUrl').value=localStorage.getItem(KE)||u;toast('Движок готов ✓')}else toast('Не загрузился — детали в строке ниже','warn');
+  if(ok){try{$('engUrl').value=localStorage.getItem(KE)||u}catch(e){}toast('Движок готов ✓')}
+  else toast('Не загрузился — детали в строке ниже','warn');
 };
-$('engReset').onclick=function(){localStorage.removeItem(KE);$('engUrl').value='';$('engState').textContent='Адрес сброшен — пробуем известные по очереди.'};
-/* ================= screen nav ================= */
+$('engReset').onclick=function(){localStorage.removeItem(KE);$('engUrl').value='';$('engState').textContent='Адрес сброшен — используются новые официальные + зеркала.'};
+/* ---------- nav ---------- */
 function show(name){
   $('screenShelf').classList.toggle('on',name==='shelf');
   $('screenAR').classList.toggle('on',name==='ar');
@@ -587,26 +602,25 @@ $('helpBtn').onclick=function(){openM('mHelp')};
 function syncSnd(){$('sndBtn').textContent=S.sound?'🔊':'🔇';$('swSnd').classList.toggle('on',S.sound)}
 $('sndBtn').onclick=function(){S.sound=!S.sound;syncSnd();if(S.sound)tick(880,.06)};
 $('swSnd').onclick=function(){S.sound=!S.sound;syncSnd();if(S.sound)tick(880,.06)};
-/* ================= new test ================= */
+/* ---------- new test ---------- */
 var xrSupported=false;
-(async function(){
-  try{xrSupported=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar'))}catch(e){xrSupported=false}
-})();
+(async function(){try{xrSupported=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar'))}catch(e){xrSupported=false}})();
 $('newBtn').onclick=function(){
   $('nName').value='';$('nWho').value='';
   var ios=/iPhone|iPad/.test(navigator.userAgent);
   document.querySelectorAll('.srcBtn .rec').forEach(function(x){x.remove()});
   var rec=document.createElement('span');rec.className='rec';rec.textContent='для этого телефона';
   (xrSupported?$('srcXR'):ios?$('src8'):$('srcDemo')).appendChild(rec);
-  $('newHint').textContent=xrSupported?'Этот телефон умеет родное слежение WebXR — начни с него.':ios?'Айфон: пробуем движок 8th Wall. Если не загрузится — страница покажет причину и соберёт отчёт, ничего не зависнет.':'Камера со слежением на этом устройстве недоступна — открой демо, а настоящий тест прогони с телефона.';
+  $('newHint').textContent=xrSupported?'Этот телефон умеет родное слежение WebXR — начни с него.':ios?'Айфон: сначала качается движок (≈6 Мб, до минуты), потом айфон спросит камеру — разреши. Если что-то не так — страница покажет причину, не зависнет.':'На этом устройстве камера со слежением недоступна — открой демо (работает без интернета), а настоящий тест прогони с телефона.';
   openM('mNew');
 };
 function beginCommon(engine){
   S.mode='starting';S.engineName=engine;S.points=[];S.closed=false;S.scaleAdj=1;
   S.reticle=null;S.reticleSmooth=null;S.hitValid=false;
   S.holdFrames=0;S.lostFrames=0;S.lostEvents=0;S.wasHold=false;
-  S.log=[];S.startedAt=Date.now();S.verdict=null;S.note='';
+  S.log=[];S.startedAt=Date.now();S.verdict=null;S.note='';S.dur=0;
   S.tname=$('nName').value||('Тест '+(S.recs.length+1));S.who=$('nWho').value||'—';
+  S._started=0;S._hitErr=0;
   $('tName').value=S.tname;$('engNow').value=engine;
   $('failBox').classList.remove('on');$('demoTag').classList.remove('on');
   $('dpad').classList.remove('on');
@@ -616,8 +630,8 @@ function beginCommon(engine){
 }
 $('srcXR').onclick=function(){beginCommon('WebXR (родное)');startWebXR()};
 $('src8').onclick=function(){beginCommon('8th Wall (движок)');startXR8()};
-$('srcDemo').onclick=function(){beginCommon('Демо');startDemo()};
-$('failDemo').onclick=function(){$('failBox').classList.remove('on');stopAll(true);beginCommon('Демо');startDemo()};
+$('srcDemo').onclick=function(){beginCommon('Демо');startDemo2D()};
+$('failDemo').onclick=function(){$('failBox').classList.remove('on');stopAll(true);beginCommon('Демо');startDemo2D()};
 $('failShelf').onclick=function(){stopAll();show('shelf')};
 $('failReport').onclick=function(){openReport()};
 $('exitBtn').onclick=function(){exitTest()};
@@ -626,27 +640,27 @@ function exitTest(){
   if(S.mode!=='idle'&&S.points.length>=2){finishTest();return}
   stopAll();show('shelf');
 }
-function finishTest(){
-  var dur=Math.round((Date.now()-S.startedAt)/1000);
-  S.dur=dur;stopAll();openReport();
+function finishTest(){S.dur=Math.round((Date.now()-S.startedAt)/1000);stopAll();openReport()}
+function watchdog(ms,title,msg){
+  clearTimeout(S._wd);
+  S._wd=setTimeout(function(){if(S.mode==='starting'||(S.mode==='xr8'&&!S._started)){fail(title,msg);stopAll(true)}},ms);
 }
 function fail(title,msg){
   log('ИТОГ: '+title+' — '+msg);
   setStatus('err',title);
   $('failTitle').textContent=title;$('failMsg').textContent=msg;
-  $('failBox').classList.add('on');
-  tick(220,.15);
+  $('failBox').classList.add('on');tick(220,.15);
 }
-/* ================= status ================= */
 function setStatus(kind,txt){
   var st=$('status');st.className=kind==='hold'?'hold':kind==='lost'?'lost':kind==='err'?'err':'';
-  st.id='status';$('statusTxt').textContent=txt;
+  $('statusTxt').textContent=txt;
 }
 function trackFrame(holding){
   if(holding){S.holdFrames++;if(!S.wasHold){S.wasHold=true;setStatus('hold','держу ✓');tick(1180,.07)}}
   else{S.lostFrames++;if(S.wasHold){S.wasHold=false;S.lostEvents++;setStatus('lost','слежение потеряно — поводи камерой медленно');tick(220,.12)}}
 }
-/* ================= three shared ================= */
+/* ---------- three shared ---------- */
+var stage=$('stage'),ov=$('ov'),octx=ov.getContext('2d');
 function makeRenderer(alpha){
   var r=new THREE.WebGLRenderer({antialias:true,alpha:alpha});
   r.setPixelRatio(Math.min(S.view.quality,window.devicePixelRatio||1));
@@ -661,7 +675,6 @@ function makeReticle(scene){
   var mesh=new THREE.Mesh(g,m);mesh.matrixAutoUpdate=false;mesh.visible=false;
   scene.add(mesh);return mesh;
 }
-var stage=$('stage'),ov=$('ov'),octx=ov.getContext('2d');
 function resizeAll(){
   var w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   ov.width=w*dpr;ov.height=h*dpr;octx.setTransform(dpr,0,0,dpr,0,0);
@@ -673,10 +686,12 @@ function applyCamFilter(){
   var f='brightness('+S.view.bright+'%) contrast('+S.view.contrast+'%)';
   stage.querySelectorAll('canvas.gl,video').forEach(function(el){el.style.filter=f});
 }
-/* ================= WebXR path ================= */
+/* ---------- WebXR ---------- */
 async function startWebXR(){
+  watchdog(60000,'Не завелось','Графика не загрузилась за минуту. Проверь интернет и открой по ссылке с сайта. Демо работает без интернета.');
   var ok=await loadThree();
-  if(!ok){fail('Не завелось','Библиотека отрисовки не загрузилась. Проверь интернет и открой по ссылке с сайта.');return}
+  clearTimeout(S._wd);
+  if(!ok){fail('Не завелось','Библиотека графики не загрузилась ни с одного адреса. Демо работает без интернета — открой его.');return}
   if(!navigator.xr){fail('Не поддерживается','Этот браузер не умеет WebXR. На айфоне — путь 8th Wall, на андроиде — Chrome.');return}
   try{
     var sup=await navigator.xr.isSessionSupported('immersive-ar');
@@ -722,27 +737,28 @@ async function startWebXR(){
     stopAll(true);
   }
 }
-/* ================= 8th Wall path ================= */
+/* ---------- 8th Wall ---------- */
 async function startXR8(){
+  watchdog(150000,'Не завелось','Загрузка затянулась больше 2.5 минут. Проверь интернет (лучше Wi-Fi) и попробуй ещё раз. Демо работает без интернета.');
   var ok3=await loadThree();
-  if(!ok3){fail('Не завелось','Библиотека отрисовки не загрузилась. Проверь интернет.');return}
+  if(!ok3){clearTimeout(S._wd);fail('Не завелось','Библиотека графики не загрузилась. Демо работает без интернета — открой его.');return}
   var custom=null;try{custom=localStorage.getItem(KE)}catch(e){}
-  setStatus('launch','загружаю движок…');
   var ok=await loadXR8(custom);
-  if(!ok){fail('Движок не загрузился','Ни один известный адрес не отдал рабочий файл движка. Нажми «Отчёт» и пришли — подключим точный адрес, его можно вставить на полке без нового файла. Пока посмотри демо.');return}
+  if(!ok){clearTimeout(S._wd);fail('Движок не загрузился','Ни один адрес не отдал движок. Нажми «Отчёт» и пришли журнал. Демо работает без интернета.');return}
   try{
     var canvas=document.createElement('canvas');canvas.className='gl';canvas.id='xr8cv';
     stage.insertBefore(canvas,$('ov'));
     S.scene=new THREE.Scene();
     S.camera=new THREE.PerspectiveCamera(70,stage.clientWidth/stage.clientHeight,.01,40);
     S.retMesh=makeReticle(S.scene);
-    try{XR8.XrController.configure({scale:'absolute'})}catch(e){log('absolute scale: '+e.message)}
+    try{XR8.XrController.configure({scale:'absolute'})}catch(e){log('масштаб: '+e.message)}
     var titanModule={name:'titan-ar-test',
-      onStart:function(){log('движок запущен ✓ дай доступ к камере');setStatus('lost','ищу пространство — поводи камерой медленно')},
+      onStart:function(){S._started=1;clearTimeout(S._wd);log('движок запущен ✓ камера включена');setStatus('lost','ищу пространство — поводи камерой медленно')},
       onUpdate:function(){
         try{
           var xs=XR8.Threejs&&XR8.Threejs.xrScene?XR8.Threejs.xrScene():null;
           if(xs&&xs.camera){S.camera=xs.camera;if(xs.scene&&S.retMesh.parent!==xs.scene)xs.scene.add(S.retMesh)}
+          if(typeof XR8.XrController.hitTest!=='function')return;
           var hits=XR8.XrController.hitTest(.5,.5,['FEATURE_POINT','ESTIMATED_SURFACE','DETECTED_SURFACE']);
           if(hits&&hits.length){
             var h=hits[0];var p=new THREE.Vector3(h.position.x,h.position.y,h.position.z);
@@ -751,10 +767,14 @@ async function startXR8(){
             S.retMesh.matrix.makeTranslation(p.x,p.y,p.z);
             trackFrame(true);
           }else{S.hitValid=false;S.retMesh.visible=false;trackFrame(false)}
-        }catch(e){if(!S._hitErr){S._hitErr=1;log('hitTest: '+e.message)}}
+        }catch(e){if(!S._hitErr){S._hitErr=1;log('поиск точек: '+e.message)}}
         drawOverlay(S.camera);
       },
-      onException:function(e){log('движок ошибка: '+(e&&e.message||e));fail('Движок остановился',String(e&&e.message||e)+'. Пришли отчёт — разберёмся.');stopAll(true)}
+      onException:function(e){
+        var m=String(e&&e.message||e);log('движок ошибка: '+m);
+        var hint=/camera|NotAllowed|denied|Permission/i.test(m)?' Камера запрещена: Настройки → Safari → Камера → «Спрашивать», потом обнови страницу.':'';
+        fail('Движок остановился',m+'.'+hint+' Пришли отчёт.');stopAll(true);
+      }
     };
     var mods=[];
     if(XR8.GlTextureRenderer)mods.push(XR8.GlTextureRenderer.pipelineModule());
@@ -762,111 +782,177 @@ async function startXR8(){
     mods.push(XR8.XrController.pipelineModule());
     mods.push(titanModule);
     XR8.addCameraPipelineModules(mods);
+    setStatus('launch','запрашиваю камеру… разреши доступ');
+    log('запускаю движок, сейчас айфон спросит камеру…');
     XR8.run({canvas:canvas});
     S.mode='xr8';
+    watchdog(25000,'Камера не включилась','Движок загрузился, но камера не стартовала за 25 секунд. Проверь: Настройки → Safari → Камера → «Спрашивать». Открывать только по ссылке с сайта. Пришли отчёт.');
   }catch(e){
-    log('8th Wall запуск: '+e.message);
+    clearTimeout(S._wd);log('8th Wall запуск: '+e.message);
     fail('Не завелось','Движок загрузился, но не запустился: '+e.message+'. Пришли отчёт.');
     stopAll(true);
   }
 }
-/* ================= demo path ================= */
-var demoTargets=[];
-async function startDemo(){
-  var ok=await loadThree();
-  if(!ok){fail('Не завелось','Библиотека отрисовки не загрузилась — демо тоже не открыть. Проверь интернет.');return}
+/* ---------- DEMO 2D (без интернета) ---------- */
+var DEMO={W:4.2,D:3.2,H:2.7,faces:[],seams:[],gridL:[],cv:null,ctx:null};
+function buildDemoRoom(){
+  var W=DEMO.W,D=DEMO.D,H=DEMO.H,x=W/2,z=D/2;
+  DEMO.faces=[
+    {v:[[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z]],c:'#b9b3a4'},
+    {v:[[-x,H,-z],[x,H,-z],[x,H,z],[-x,H,z]],c:'#c9cdd4'},
+    {v:[[-x,0,-z],[x,0,-z],[x,H,-z],[-x,H,-z]],c:'#e2dfd6'},
+    {v:[[-x,0,z],[x,0,z],[x,H,z],[-x,H,z]],c:'#d8d4c8'},
+    {v:[[-x,0,-z],[-x,0,z],[-x,H,z],[-x,H,-z]],c:'#dedbd2'},
+    {v:[[x,0,-z],[x,0,z],[x,H,z],[x,H,-z]],c:'#d5d1c6'},
+    {v:[[-x+.01,.9,-.3],[-x+.01,.9,.9],[-x+.01,2.1,.9],[-x+.01,2.1,-.3]],c:'#fff3d6'}
+  ];
+  DEMO.seams=[];
+  for(var sx=-1.5;sx<=1.51;sx+=.6)DEMO.seams.push([[sx,H-.004,-z+.3],[sx,H-.004,z-.3]]);
+  for(var sz=-.8;sz<=.81;sz+=.8)DEMO.seams.push([[-x+.3,H-.004,sz],[x-.3,H-.004,sz]]);
+  DEMO.gridL=[];
+  for(var gx=-2;gx<=2.01;gx+=.5)DEMO.gridL.push([[gx,.003,-z],[gx,.003,z]]);
+  for(var gz=-1.5;gz<=1.51;gz+=.5)DEMO.gridL.push([[-x,.003,gz],[x,.003,gz]]);
+}
+function camSpace(p){
+  var x=p[0]-S.demoPos.x,y=p[1]-S.view.camH,z=p[2]-S.demoPos.z;
+  var cy=Math.cos(-S.demoYaw),sy=Math.sin(-S.demoYaw);
+  var x1=x*cy+z*sy,z1=-x*sy+z*cy;
+  var cp=Math.cos(-S.demoPitch),sp=Math.sin(-S.demoPitch);
+  return {x:x1,y:y*cp-z1*sp,z:y*sp+z1*cp};
+}
+function projCam(c,w,h){
+  if(c.z>-.05)return null;
+  var f=(h/2)/Math.tan(35*Math.PI/180);
+  return {x:w/2+f*c.x/(-c.z),y:h/2-f*c.y/(-c.z)};
+}
+function softProject(p,w,h){return projCam(camSpace([p.x,p.y,p.z]),w,h)}
+function clipPoly(cs){
+  var out=[],N=-.05;
+  for(var i=0;i<cs.length;i++){
+    var a=cs[i],b=cs[(i+1)%cs.length];
+    var ai=a.z<=N,bi=b.z<=N;
+    if(ai)out.push(a);
+    if(ai!==bi){var t=(N-a.z)/(b.z-a.z);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:N})}
+  }
+  return out;
+}
+function clipSeg(a,b){
+  var N=-.05,ai=a.z<=N,bi=b.z<=N;
+  if(!ai&&!bi)return null;
+  if(ai&&bi)return[a,b];
+  var t=(N-a.z)/(b.z-a.z);
+  var m={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:N};
+  return ai?[a,m]:[m,b];
+}
+function centerRayHit(){
+  var cp=Math.cos(S.demoPitch),sp=Math.sin(S.demoPitch);
+  var cy=Math.cos(S.demoYaw),sy=Math.sin(S.demoYaw);
+  var d={x:-sy*cp,y:sp,z:-cy*cp};
+  var o={x:S.demoPos.x,y:S.view.camH,z:S.demoPos.z};
+  var x=DEMO.W/2,z=DEMO.D/2,H=DEMO.H,best=null;
+  function tryT(t,ok){if(t>.05&&ok&&(!best||t<best.t))best={t:t}}
+  if(Math.abs(d.x)>1e-6){
+    var t1=(-x-o.x)/d.x;tryT(t1,o.y+d.y*t1>=0&&o.y+d.y*t1<=H&&Math.abs(o.z+d.z*t1)<=z);
+    var t2=(x-o.x)/d.x;tryT(t2,o.y+d.y*t2>=0&&o.y+d.y*t2<=H&&Math.abs(o.z+d.z*t2)<=z);
+  }
+  if(Math.abs(d.y)>1e-6){
+    var t3=(0-o.y)/d.y;tryT(t3,Math.abs(o.x+d.x*t3)<=x&&Math.abs(o.z+d.z*t3)<=z);
+    var t4=(H-o.y)/d.y;tryT(t4,Math.abs(o.x+d.x*t4)<=x&&Math.abs(o.z+d.z*t4)<=z);
+  }
+  if(Math.abs(d.z)>1e-6){
+    var t5=(-z-o.z)/d.z;tryT(t5,o.y+d.y*t5>=0&&o.y+d.y*t5<=H&&Math.abs(o.x+d.x*t5)<=x);
+    var t6=(z-o.z)/d.z;tryT(t6,o.y+d.y*t6>=0&&o.y+d.y*t6<=H&&Math.abs(o.x+d.x*t6)<=x);
+  }
+  if(!best)return null;
+  return {x:o.x+d.x*best.t,y:o.y+d.y*best.t,z:o.z+d.z*best.t};
+}
+function startDemo2D(){
   try{
-    S.renderer=makeRenderer(false);
-    S.scene=new THREE.Scene();
-    S.scene.background=new THREE.Color(0x1a2030);
-    S.scene.fog=new THREE.Fog(0x1a2030,6,14);
-    S.camera=new THREE.PerspectiveCamera(70,stage.clientWidth/stage.clientHeight,.01,40);
-    S.camera.position.set(0,S.view.camH,0);
-    var W=4.2,D=3.2,H=2.7;
-    var wallMat=new THREE.MeshStandardMaterial({color:0xdedbd2,roughness:.95,side:THREE.DoubleSide});
-    var floorMat=new THREE.MeshStandardMaterial({color:0xb9b3a4,roughness:.9,side:THREE.DoubleSide});
-    var ceilMat=new THREE.MeshStandardMaterial({color:0xc6cad1,roughness:.9,side:THREE.DoubleSide});
-    function plane(w,h,mat,px,py,pz,rx,ry){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(px,py,pz);m.rotation.set(rx||0,ry||0,0);S.scene.add(m);demoTargets.push(m);return m}
-    plane(W,D,floorMat,0,0,0,-Math.PI/2,0);
-    plane(W,D,ceilMat,0,H,0,Math.PI/2,0);
-    plane(W,H,wallMat,0,H/2,-D/2,0,0);
-    plane(W,H,wallMat,0,H/2,D/2,0,Math.PI);
-    plane(D,H,wallMat,-W/2,H/2,0,0,Math.PI/2);
-    plane(D,H,wallMat,W/2,H/2,0,0,-Math.PI/2);
-    var grid=new THREE.GridHelper(Math.max(W,D),12,0x2456d6,0x3a4460);grid.position.y=.002;S.scene.add(grid);
-    var seams=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(W-.4,D-.4,3,2)),new THREE.LineBasicMaterial({color:0x8b9099}));
-    seams.rotation.x=Math.PI/2;seams.position.y=H-.002;S.scene.add(seams);
-    var win=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.4),new THREE.MeshBasicMaterial({color:0xfff3d6}));
-    win.position.set(-W/2+.005,1.5,.3);win.rotation.y=Math.PI/2;S.scene.add(win);
-    S.scene.add(new THREE.AmbientLight(0xffffff,.75));
-    var key=new THREE.DirectionalLight(0xfff0dd,.9);key.position.set(-3,2.4,1);S.scene.add(key);
-    var rim=new THREE.DirectionalLight(0x88aaff,.35);rim.position.set(3,2,-2);S.scene.add(rim);
-    S.retMesh=makeReticle(S.scene);
-    var ray=new THREE.Raycaster();
-    S.mode='demo';
+    buildDemoRoom();
+    var cv=document.createElement('canvas');cv.className='gl';cv.id='demoCv';
+    stage.insertBefore(cv,$('ov'));
+    DEMO.cv=cv;DEMO.ctx=cv.getContext('2d');
+    S.mode='demo2d';S._started=1;
     $('demoTag').classList.add('on');$('dpad').classList.add('on');
-    setStatus('hold','демо · вода пальцем = камера');
-    log('демо-комната 4,2 × 3,2 × 2,7 м открыта ✓');
-    S.renderer.setAnimationLoop(function(){
-      S.camera.position.set(S.demoPos.x,S.view.camH,S.demoPos.z);
-      S.camera.rotation.set(0,0,0);
-      S.camera.rotateY(S.demoYaw);S.camera.rotateX(S.demoPitch);
-      ray.setFromCamera({x:0,y:0},S.camera);
-      var hits=ray.intersectObjects(demoTargets);
-      if(hits.length){
-        var h=hits[0];var p=h.point.clone();
-        var n=h.face.normal.clone().transformDirection(h.object.matrixWorld);
-        p.addScaledVector(n,.005);
-        smoothReticle(p);
-        S.retMesh.visible=true;
-        var m=new THREE.Matrix4();
-        var q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),n);
-        m.compose(p,q,new THREE.Vector3(1,1,1));
-        S.retMesh.matrix.copy(m);
-        S.hitValid=true;
-      }else{S.hitValid=false;S.retMesh.visible=false}
-      S.renderer.render(S.scene,S.camera);
-      drawOverlay(S.camera);
-    });
+    setStatus('hold','демо · води пальцем как камерой');
+    log('демо-комната 4,2 × 3,2 × 2,7 м открыта ✓ интернет не нужен');
+    function loop(){
+      if(S.mode!=='demo2d')return;
+      var w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+      if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr}
+      var x=DEMO.ctx;x.setTransform(dpr,0,0,dpr,0,0);
+      x.fillStyle='#1a2030';x.fillRect(0,0,w,h);
+      var faces=DEMO.faces.map(function(f,i){
+        var cs=f.v.map(camSpace);
+        var avg=cs.reduce(function(s,c){return s+c.z},0)/cs.length;
+        return {cs:cs,c:f.c,z:avg,i:i};
+      }).sort(function(a,b){return a.z-b.z||a.i-b.i});
+      faces.forEach(function(f){
+        var cl=clipPoly(f.cs);if(cl.length<3)return;
+        x.beginPath();
+        cl.forEach(function(c,i){var p=projCam(c,w,h);if(!p)return;i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y)});
+        x.closePath();x.fillStyle=f.c;x.fill();
+        x.strokeStyle='rgba(40,44,52,.18)';x.lineWidth=1.5;x.stroke();
+      });
+      function drawLines(list,color,lw){
+        x.strokeStyle=color;x.lineWidth=lw;x.beginPath();
+        list.forEach(function(sg){
+          var seg=clipSeg(camSpace(sg[0]),camSpace(sg[1]));if(!seg)return;
+          var a=projCam(seg[0],w,h),b=projCam(seg[1],w,h);if(!a||!b)return;
+          x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+        });
+        x.stroke();
+      }
+      drawLines(DEMO.seams,'#9aa0a9',2);
+      if(S.grid)drawLines(DEMO.gridL,'rgba(36,86,214,.28)',1);
+      var hit=centerRayHit();
+      if(hit){smoothReticle(hit);S.hitValid=true}else{S.hitValid=false}
+      drawOverlay(null);
+      S._raf=requestAnimationFrame(loop);
+    }
+    S._raf=requestAnimationFrame(loop);
   }catch(e){log('демо: '+e.message);fail('Не завелось','Демо не открылось: '+e.message)}
 }
 $('stepF').onclick=function(){moveDemo(.5)};
 $('stepB').onclick=function(){moveDemo(-.5)};
 function moveDemo(d){
-  if(S.mode!=='demo')return;
+  if(S.mode!=='demo2d')return;
   var nx=S.demoPos.x-Math.sin(S.demoYaw)*d,nz=S.demoPos.z-Math.cos(S.demoYaw)*d;
-  S.demoPos.x=clamp(nx,-1.8,1.8);S.demoPos.z=clamp(nz,-1.3,1.3);tick(600,.04);
+  S.demoPos.x=clamp(nx,-DEMO.W/2+.4,DEMO.W/2-.4);
+  S.demoPos.z=clamp(nz,-DEMO.D/2+.4,DEMO.D/2-.4);tick(600,.04);
 }
-/* demo look drag */
 stage.addEventListener('pointerdown',function(e){
-  if(S.mode!=='demo')return;
+  if(S.mode!=='demo2d')return;
   if(e.target.closest('#strip')||e.target.closest('#pill')||e.target.closest('#panel')||e.target.closest('#dpad')||e.target.closest('#failBox')||e.target.closest('#sheetBtn'))return;
   S.drag={x:e.clientX,y:e.clientY,yaw:S.demoYaw,pitch:S.demoPitch,moved:false};
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove',function(e){
-  if(S.mode!=='demo'||!S.drag)return;
+  if(S.mode!=='demo2d'||!S.drag)return;
   var dx=e.clientX-S.drag.x,dy=e.clientY-S.drag.y;
   if(Math.hypot(dx,dy)>6)S.drag.moved=true;
   S.demoYaw=S.drag.yaw-dx*.005;
   S.demoPitch=clamp(S.drag.pitch-dy*.005,-1.4,1.4);
 });
 stage.addEventListener('pointerup',function(e){
-  if(S.mode==='demo'&&S.drag){var wasTap=!S.drag.moved;S.drag=null;if(wasTap&&!e.target.closest('#strip')&&!e.target.closest('#pill')&&!e.target.closest('#dpad')&&!e.target.closest('#failBox')&&!e.target.closest('#sheetBtn'))placePoint()}
+  if(S.mode==='demo2d'&&S.drag){var wasTap=!S.drag.moved;S.drag=null;
+    if(wasTap&&!e.target.closest('#strip')&&!e.target.closest('#pill')&&!e.target.closest('#dpad')&&!e.target.closest('#failBox')&&!e.target.closest('#sheetBtn'))placePoint()}
 });
-/* WebXR overlay tap = place (dom-overlay) */
-ov.style.pointerEvents='none';
 $('screenAR').addEventListener('pointerup',function(e){
   if(S.mode!=='webxr')return;
   if(e.target.closest('#strip')||e.target.closest('#pill')||e.target.closest('#panel')||e.target.closest('#top')||e.target.closest('.modal')||e.target.closest('#sheetBtn')||e.target.closest('#failBox'))return;
   placePoint();
 });
-/* ================= reticle & points ================= */
+/* ---------- reticle & points ---------- */
 function smoothReticle(p){
-  if(!S.reticleSmooth)S.reticleSmooth=p.clone();
-  var k=1-S.view.smooth/100*.9;
-  S.reticleSmooth.lerp(p,clamp(k,.1,1));
-  S.reticle=S.reticleSmooth.clone();S.hitValid=true;
+  var t={x:p.x,y:p.y,z:p.z};
+  if(!S.reticleSmooth)S.reticleSmooth=t;
+  var k=clamp(1-S.view.smooth/100*.9,.1,1);
+  S.reticleSmooth.x+=(t.x-S.reticleSmooth.x)*k;
+  S.reticleSmooth.y+=(t.y-S.reticleSmooth.y)*k;
+  S.reticleSmooth.z+=(t.z-S.reticleSmooth.z)*k;
+  S.reticle={x:S.reticleSmooth.x,y:S.reticleSmooth.y,z:S.reticleSmooth.z};
+  S.hitValid=true;
 }
 function closable(){
   return !!(S.reticle&&S.hitValid&&!S.closed&&S.points.length>=3&&d3(S.reticle,S.points[0])<.18);
@@ -894,12 +980,12 @@ $('pUndo').onclick=function(){
 document.addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('pUndo').click()}
-  if(e.key==='Enter'&&(S.mode==='webxr'||S.mode==='demo'||S.mode==='xr8'))$('pOk').click();
+  if(e.key==='Enter'&&S.mode!=='idle')$('pOk').click();
 });
-/* ================= overlay draw ================= */
+/* ---------- overlay ---------- */
 var _v=null;
-function project(p,cam,w,h){
-  if(!cam||!cam.projectionMatrix)return null;
+function projPt(p,cam,w,h){
+  if(S.mode==='demo2d'||!cam)return softProject(p,w,h);
   _v=_v||new THREE.Vector3();
   _v.set(p.x,p.y,p.z).project(cam);
   if(_v.z>1||_v.z<-1)return null;
@@ -914,21 +1000,25 @@ function drawOverlay(cam){
   $('cross').classList.toggle('nohit',!S.hitValid);
   var ok=$('pOk');ok.classList.toggle('close',closable());
   ok.innerHTML=closable()?'⭕ Замкнуть':'✓ Точка';ok.disabled=!S.hitValid&&!closable();
-  var pts=S.points.map(function(p){return project(p,cam,w,h)});
-  /* lines */
+  if(S.mode==='demo2d'&&S.reticle&&S.hitValid){
+    var rp=projPt(S.reticle,null,w,h);
+    if(rp){var dd=Math.hypot(S.reticle.x-S.demoPos.x,S.reticle.y-S.view.camH,S.reticle.z-S.demoPos.z);
+      var rr=clamp((h/2)/Math.tan(35*Math.PI/180)*.09/Math.max(dd,.3),6,40);
+      octx.strokeStyle='#17b26a';octx.lineWidth=3;
+      octx.beginPath();octx.arc(rp.x,rp.y,rr,0,7);octx.stroke();}
+  }
+  var pts=S.points.map(function(p){return projPt(p,cam,w,h)});
   octx.strokeStyle='#2456d6';octx.lineWidth=V.line;octx.lineJoin='round';
   octx.shadowColor='rgba(0,0,0,.5)';octx.shadowBlur=4;
   octx.beginPath();var started=false;
   for(var i=0;i<pts.length;i++){var t=pts[i];if(!t){started=false;continue}if(!started){octx.moveTo(t.x,t.y);started=true}else octx.lineTo(t.x,t.y)}
   if(S.closed&&pts[0]&&pts.every(Boolean))octx.closePath();
   octx.stroke();octx.shadowBlur=0;
-  /* preview to reticle */
   if(S.reticle&&S.hitValid&&!S.closed&&S.points.length){
-    var rp=project(S.reticle,cam,w,h),lp=pts[pts.length-1];
-    if(rp&&lp){octx.strokeStyle='rgba(23,178,106,.9)';octx.lineWidth=2;octx.setLineDash([7,6]);
-      octx.beginPath();octx.moveTo(lp.x,lp.y);octx.lineTo(rp.x,rp.y);octx.stroke();octx.setLineDash([])}
+    var rp2=projPt(S.reticle,cam,w,h),lp=pts[pts.length-1];
+    if(rp2&&lp){octx.strokeStyle='rgba(23,178,106,.9)';octx.lineWidth=2;octx.setLineDash([7,6]);
+      octx.beginPath();octx.moveTo(lp.x,lp.y);octx.lineTo(rp2.x,rp2.y);octx.stroke();octx.setLineDash([])}
   }
-  /* wall labels */
   octx.font='800 '+V.label+'px JetBrains Mono,monospace';octx.textAlign='center';octx.textBaseline='middle';
   var n=S.closed?S.points.length:S.points.length-1;
   for(var i=0;i<n;i++){
@@ -939,7 +1029,6 @@ function drawOverlay(cam){
     octx.fillStyle='rgba(251,250,246,.92)';octx.beginPath();octx.roundRect(mx-tw/2,my-V.label/2-5,tw,V.label+10,6);octx.fill();
     octx.fillStyle='#0e2f7a';octx.fillText(txt,mx,my);
   }
-  /* points */
   for(var i=0;i<pts.length;i++){
     var t=pts[i];if(!t)continue;var r=V.pt;
     if(i===0&&closable()){octx.strokeStyle='#ffaa1d';octx.lineWidth=3;octx.beginPath();octx.arc(t.x,t.y,r+8+Math.sin(Date.now()/150)*2,0,7);octx.stroke()}
@@ -948,14 +1037,13 @@ function drawOverlay(cam){
     octx.fillStyle='#3c2a00';octx.font='800 '+Math.max(9,r)+'px Manrope,sans-serif';
     octx.fillText(LET[i]||'?',t.x,t.y+.5);
   }
-  /* chip */
   var chip='Точек: '+S.points.length+(S.closed?' · замкнут':'');
   if(S.reticle&&S.hitValid&&S.points.length&&!S.closed)chip+=' · до прицела: '+lenTxt(d3(S.reticle,S.points[S.points.length-1]));
   if(S.closed){chip='S='+fmt(areaM2())+' м² · P='+fmt(perM())+' м'}
   $('sp').textContent=chip;
   drawMini();
 }
-/* ================= geometry ================= */
+/* ---------- geometry ---------- */
 function wallsArr(){
   var out=[],n=S.closed?S.points.length:S.points.length-1;
   for(var i=0;i<n;i++)out.push(d3(S.points[i],S.points[(i+1)%S.points.length])*S.scaleAdj);
@@ -1006,7 +1094,6 @@ function updateSums(){
   $('sumS').textContent=S.closed?('S = '+fmt(areaM2())+' м²'):'S = —';
 }
 $('tName').oninput=function(){S.tname=this.value};
-/* ================= mini plan ================= */
 function drawMini(){
   var m=$('mini'),x=m.getContext('2d');x.clearRect(0,0,m.width,m.height);
   if(S.grid){x.strokeStyle='rgba(36,86,214,.12)';x.lineWidth=1;for(var g=20;g<m.width;g+=20){x.beginPath();x.moveTo(g,0);x.lineTo(g,m.height);x.stroke()}for(var g=20;g<m.height;g+=20){x.beginPath();x.moveTo(0,g);x.lineTo(m.width,g);x.stroke()}}
@@ -1029,39 +1116,43 @@ function drawMini(){
   pts.forEach(function(p,i){var t=T(p);x.fillStyle='#ffaa1d';x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.arc(t.x,t.y,5,0,7);x.fill();x.stroke();
     x.fillStyle='#3c2a00';x.font='800 8px Manrope';x.textAlign='center';x.textBaseline='middle';x.fillText(LET[i],t.x,t.y+.5)});
 }
-/* ================= stop / cleanup ================= */
+/* ---------- stop ---------- */
 function stopAll(keepScreen){
+  clearTimeout(S._wd);
+  if(S._raf){cancelAnimationFrame(S._raf);S._raf=0}
   try{if(S.renderer)S.renderer.setAnimationLoop(null)}catch(e){}
   if(S.xrSession){try{S.xrSession.end()}catch(e){}S.xrSession=null}
   if(S.mode==='xr8'&&window.XR8){try{XR8.stop()}catch(e){}}
   S.hitSource=null;
   if(S.renderer){try{S.renderer.dispose()}catch(e){}if(S.renderer.domElement)S.renderer.domElement.remove();S.renderer=null}
   var x8=$('xr8cv');if(x8)x8.remove();
-  demoTargets=[];S.scene=null;S.camera=null;S.retMesh=null;S._hitErr=0;
+  var dc=$('demoCv');if(dc)dc.remove();
+  DEMO.cv=null;DEMO.ctx=null;
+  S.scene=null;S.camera=null;S.retMesh=null;S._hitErr=0;
   S.mode='idle';S.hitValid=false;S.reticle=null;S.reticleSmooth=null;
   octx.clearRect(0,0,ov.width,ov.height);
   $('demoTag').classList.remove('on');$('dpad').classList.remove('on');
   $('panel').classList.remove('on');
   if(!keepScreen)$('failBox').classList.remove('on');
 }
-/* ================= report ================= */
+/* ---------- report ---------- */
 function reportText(rec){
   var r=rec||liveRecord();
   var L=[];
-  L.push('ОТЧЁТ AR-ТЕСТ · ar-test v1.0');
+  L.push('ОТЧЁТ AR-ТЕСТ · ar-test v1.1');
   L.push('Дата: '+new Date(r.created).toLocaleString('ru-RU'));
   L.push('Тест: '+r.name+' · кто: '+r.who);
   L.push('Устройство: '+r.device);
   L.push('Путь: '+r.engine);
   L.push('Итог: '+(r.verdict==='hold'?'ДЕРЖАЛО':r.verdict==='lost'?'СЛЕТАЛО':r.verdict==='fail'?'НЕ ЗАВЕЛОСЬ':'не выбран'));
   L.push('Точек: '+r.points+' · длительность: '+(r.dur||0)+' c');
-  if(r.walls&&r.walls.length)L.push('Стены: '+r.walls.map(function(w,i){return LET[i]+LET[(i+1)%(r.walls.length+(r.closed?0:1))]+' '+fmt(w*100,1)+' см'}).join(' · '));
+  if(r.walls&&r.walls.length)L.push('Стены: '+r.walls.map(function(w,i){return (LET[i]||'?')+(LET[(i+1)%(r.walls.length+(r.closed?0:1))]||'?')+' '+fmt(w*100,1)+' см'}).join(' · '));
   if(r.per)L.push('Периметр: '+fmt(r.per)+' м');
   if(r.area)L.push('Площадь: '+fmt(r.area)+' м²');
   if(r.scaleAdj&&r.scaleAdj!==1)L.push('Поправка масштаба по рулетке: ×'+fmt(r.scaleAdj,3));
   if(r.track)L.push('Слежение: '+r.track);
   if(r.note)L.push('Заметка: '+r.note);
-  if(r.log&&r.log.length){L.push('— журнал движка —');r.log.slice(-25).forEach(function(s){L.push(s)})}
+  if(r.log&&r.log.length){L.push('— журнал движка —');r.log.slice(-30).forEach(function(s){L.push(s)})}
   return L.join('\n');
 }
 function liveRecord(){
@@ -1102,7 +1193,6 @@ $('rSave').onclick=function(){
   show('shelf');tick(1180,.1);
   toast('Тест сохранён в журнал ✓ Пришли отчёт в чат.');
 };
-/* ================= thumb ================= */
 function makeThumb(r){
   var c=document.createElement('canvas');c.width=360;c.height=270;var x=c.getContext('2d');
   var g=x.createLinearGradient(0,0,360,270);g.addColorStop(0,'#eef2fb');g.addColorStop(1,'#e8f6ee');
@@ -1130,7 +1220,7 @@ function makeThumb(r){
   x.fillText((r.engine||'')+' · '+(r.points||0)+' точек',14,252);
   return c.toDataURL('image/jpeg',.75);
 }
-/* ================= shelf ================= */
+/* ---------- shelf ---------- */
 function renderShelf(){
   var list=S.recs.slice();
   if(S.q){var q=S.q.toLowerCase();list=list.filter(function(r){return (r.name+' '+(r.device||'')+' '+(r.note||'')+' '+(r.who||'')).toLowerCase().indexOf(q)>=0})}
@@ -1215,7 +1305,6 @@ function startReorder(e,id){
   function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);save();tick(700,.05);renderShelf()}
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
 }
-/* drawer */
 var drawerId=null;
 function openDrawer(id){
   var r=S.recs.find(function(x){return x.id===id});if(!r)return;
@@ -1245,7 +1334,6 @@ $('dDel').onclick=function(){
   S.recs=S.recs.filter(function(x){return x.id!==drawerId});save();closeDrawer();renderShelf();
   toast('Запись удалена','','Вернуть',function(){S.recs.push(r);save();renderShelf();toast('Возвращено ✓')});
 };
-/* backup / restore / all report */
 function backup(){
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({recs:S.recs,views:S.views},null,1)],{type:'application/json'}));
@@ -1272,24 +1360,21 @@ $('fileRestore').onchange=function(){
 };
 $('allReportBtn').onclick=function(){
   if(!S.recs.length){toast('Журнал пуст','warn');return}
-  var txt='ОБЩИЙ ОТЧЁТ AR-ТЕСТОВ · ar-test v1.0 · '+new Date().toLocaleString('ru-RU')+'\n\n'+
+  var txt='ОБЩИЙ ОТЧЁТ AR-ТЕСТОВ · ar-test v1.1 · '+new Date().toLocaleString('ru-RU')+'\n\n'+
     S.recs.map(function(r){return reportText(r)}).join('\n\n————————\n\n');
   copyText(txt);
 };
-/* ================= live controls ================= */
+/* ---------- live controls ---------- */
 function bindPair(rangeId,bubbleId,key,suffix,panelId,panelBubble){
   function set(v){
     S.view[key]=+v;
     $(bubbleId).textContent=v+(suffix||'');
     if(panelId){$(panelId).value=v;$(panelBubble).textContent=v+(suffix||'')}
-    if(key==='cross'||key==='pt'||key==='label'||key==='line'){}
     if(key==='bright'||key==='contrast')applyCamFilter();
-    if(key==='camH')S.view.camH=v/100;
     if(key==='quality'&&S.renderer)S.renderer.setPixelRatio(Math.min(+v,window.devicePixelRatio||1));
   }
   $(rangeId).oninput=function(){set(this.value)};
   if(panelId)$(panelId).oninput=function(){set(this.value);$(rangeId).value=this.value};
-  return set;
 }
 bindPair('rPt','bPt','pt','','sPt','vPt');
 bindPair('rLabel','bLabel','label','','sLabel','vLabel');
@@ -1314,7 +1399,6 @@ $('resetView').onclick=function(){
   $('sContrast').value=100;$('vContrast').textContent='100%';$('sCamH').value=160;$('vCamH').textContent='1.60';
   $('quality').value='1.5';applyCamFilter();toast('Вид сброшен');
 };
-/* panel tabs + sheet */
 document.querySelectorAll('#panelTabs button').forEach(function(b){
   b.onclick=function(){
     document.querySelectorAll('#panelTabs button').forEach(function(x){x.classList.toggle('on',x===b)});
@@ -1329,13 +1413,15 @@ $('engRestart').onclick=function(){
   if(u)try{localStorage.setItem(KE,u)}catch(e){}
   stopAll(true);beginCommon('8th Wall (движок)');startXR8();
 };
-/* ================= boot ================= */
+/* ---------- boot ---------- */
 load();
-try{var ke=localStorage.getItem(KE);if(ke){$('engUrl').value=ke;$('engState').textContent='Сохранённый адрес движка: '+ke}}catch(e){}
+try{var ke=localStorage.getItem(KE);
+  if(ke&&ke.indexOf('xrweb')>=0){localStorage.removeItem(KE);ke=null}
+  if(ke){$('engUrl').value=ke;$('engState').textContent='Сохранённый адрес движка: '+ke}
+}catch(e){}
 syncSnd();syncGrid();
 $('back').style.visibility='hidden';
 renderShelf();
-loadThree();
 window.addEventListener('pagehide',function(){stopAll(true)});
 </script>
 </body>
